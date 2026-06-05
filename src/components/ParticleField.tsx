@@ -30,9 +30,11 @@ export function ParticleField() {
     let particles: Particle[] = []
     const mouse = { x: -9999, y: -9999 }
 
-    const LINK_DISTANCE = 138
+    const LINK_DISTANCE = 175
     const SPEED = 0.22
     const DENSITY = 0.00009
+    const DOT_RADIUS = 3.2
+    const LINE_WIDTH = 1.9
 
     // Arrow expressions (declared after the null-guards) so TypeScript keeps
     // `canvas` / `ctx` narrowed to non-null inside these closures.
@@ -90,7 +92,7 @@ export function ParticleField() {
           if (dist < LINK_DISTANCE) {
             const alpha = (1 - dist / LINK_DISTANCE) * 0.6
             ctx.strokeStyle = `rgba(196, 154, 46, ${alpha})`
-            ctx.lineWidth = 1
+            ctx.lineWidth = LINE_WIDTH
             ctx.beginPath()
             ctx.moveTo(a.x, a.y)
             ctx.lineTo(b.x, b.y)
@@ -101,7 +103,7 @@ export function ParticleField() {
 
       for (const p of particles) {
         ctx.beginPath()
-        ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2)
+        ctx.arc(p.x, p.y, DOT_RADIUS, 0, Math.PI * 2)
         ctx.fillStyle = 'rgba(184, 144, 42, 0.9)'
         ctx.fill()
       }
