@@ -1,0 +1,18 @@
+.track {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 200;
+  height: 3px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: var(--grad);
+  box-shadow: 0 0 12px rgba(218, 177, 62, 0.7);
+  will-change: transform;
+}

@@ -1,0 +1,136 @@
+.footer {
+  position: relative;
+  border-top: 1px solid var(--border);
+  background: var(--bg-2);
+  padding-block: clamp(48px, 6vw, 72px) 28px;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: 1.2fr 1.8fr;
+  gap: clamp(36px, 5vw, 80px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  color: var(--gold);
+}
+
+.brandLogo {
+  height: 64px;
+  width: 64px;
+}
+
+.tagline {
+  margin-top: 16px;
+  max-width: 38ch;
+  font-size: 0.92rem;
+  color: var(--text-dim);
+  line-height: 1.65;
+}
+
+.socials {
+  margin-top: 22px;
+  display: flex;
+  gap: 10px;
+}
+
+.social {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  color: var(--text-soft);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+
+.social:hover {
+  color: var(--gold-deep);
+  border-color: var(--border-strong);
+  background: var(--surface-strong);
+  transform: translateY(-2px);
+}
+
+.linkCols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.linkCol {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.colTitle {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.colList {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.colLink {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  transition: color 0.2s ease;
+}
+
+.colLink:hover {
+  color: var(--gold-deep);
+}
+
+.contactText {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  margin-bottom: 2px;
+}
+
+.linkCol .btn {
+  align-self: flex-start;
+  padding: 11px 20px;
+  font-size: 0.9rem;
+}
+
+.bottom {
+  margin-top: clamp(36px, 4vw, 56px);
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  color: var(--text-dim);
+}
+
+.engineered {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+@media (max-width: 880px) {
+  .top {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .linkCols {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bottom {
+    flex-direction: column;
+  }
+}
