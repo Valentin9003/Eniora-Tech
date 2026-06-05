@@ -1,7 +1,16 @@
 import { useI18n } from '../i18n/I18nContext'
+import { CountUp } from './CountUp'
 import { ParticleField } from './ParticleField'
 import { IconArrowDown, IconArrowRight } from './icons'
 import styles from './Hero.module.css'
+
+/** Renders an animated counter when the value is numeric (e.g. "99.9%"). */
+function StatValue({ value }: { value: string }) {
+  const match = value.match(/^([\d.]+)(.*)$/)
+  if (!match) return <>{value}</>
+  const decimals = match[1].includes('.') ? 1 : 0
+  return <CountUp end={parseFloat(match[1])} decimals={decimals} suffix={match[2]} />
+}
 
 export function Hero() {
   const { t } = useI18n()
@@ -34,7 +43,9 @@ export function Hero() {
         <ul className={styles.stats}>
           {t.hero.stats.map((stat) => (
             <li key={stat.label} className={styles.stat}>
-              <span className={styles.statValue}>{stat.value}</span>
+              <span className={styles.statValue}>
+                <StatValue value={stat.value} />
+              </span>
               <span className={styles.statLabel}>{stat.label}</span>
             </li>
           ))}

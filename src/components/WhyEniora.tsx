@@ -3,12 +3,12 @@ import { useI18n } from '../i18n/I18nContext'
 import { CountUp } from './CountUp'
 import { Reveal } from './Reveal'
 import {
-  IconCleanCode,
   IconMaintain,
   IconPerformance,
   IconQuality,
   IconScalable,
   IconSecurity,
+  IconSpark,
 } from './icons'
 import styles from './WhyEniora.module.css'
 
@@ -17,7 +17,7 @@ type IconComponent = ComponentType<SVGProps<SVGSVGElement>>
 const icons: Record<string, IconComponent> = {
   quality: IconQuality,
   scalable: IconScalable,
-  clean: IconCleanCode,
+  value: IconSpark,
   performance: IconPerformance,
   security: IconSecurity,
   maintain: IconMaintain,

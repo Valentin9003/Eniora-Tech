@@ -56,8 +56,7 @@ export interface Dict {
     titleStart: string
     titleHighlight: string
     subtitle: string
-    tag: string
-    items: { id: string; title: string; description: string; featured?: boolean }[]
+    items: { id: string; title: string; description: string }[]
   }
   contact: {
     eyebrow: string
@@ -191,10 +190,10 @@ const bg: Dict = {
           'Системи, проектирани да растат. Ясни граници, event-driven комуникация и stateless услуги, които мащабират хоризонтално без пренаписване.',
       },
       {
-        id: 'clean',
-        title: 'Чист код',
+        id: 'value',
+        title: 'Реален бизнес фокус',
         description:
-          'Четим, последователен и осмислен. Clean Architecture и DDD изолират бизнес логиката, така че кодът остава разбираем с растежа.',
+          'Започваме от целта ви, не от технологията. Всяка функция е там, защото носи стойност — повече приходи, по-малко ръчна работа и по-доволни клиенти.',
       },
       {
         id: 'performance',
@@ -221,16 +220,68 @@ const bg: Dict = {
     titleStart: 'Модерна, доказана',
     titleHighlight: 'технологична основа',
     subtitle:
-      'Избираме технологии за надеждност и дълголетие — фокусиран стек, който познаваме в дълбочина и прилагаме с дисциплина, вместо да гоним моди.',
+      'Избираме доказани технологии, които правят продукта ви бърз, сигурен и готов да расте — без излишна сложност.',
     items: [
-      { short: '.NET', name: '.NET / ASP.NET Core', description: 'Високопроизводителен backend' },
-      { short: 'Vue', name: 'Vue 3', description: 'Реактивен, композируем frontend' },
-      { short: 'Q', name: 'Quasar', description: 'Корпоративна UI рамка' },
-      { short: 'TS', name: 'TypeScript', description: 'Типово-безопасен, мащабируем код' },
-      { short: 'SQL', name: 'SQL Server', description: 'Надеждна релационна база' },
-      { short: 'PG', name: 'PostgreSQL', description: 'Мощна open-source база' },
-      { short: 'MQ', name: 'RabbitMQ', description: 'Устойчив брокер на съобщения' },
-      { short: '⬢', name: 'Docker', description: 'Контейнеризирана доставка' },
+      {
+        short: '.NET',
+        name: '.NET / ASP.NET Core',
+        description: 'Бърз и надежден backend, който издържа голямо натоварване.',
+      },
+      {
+        short: 'Vue',
+        name: 'Vue 3',
+        description: 'Модерен интерфейс, който потребителите усещат бърз и отзивчив.',
+      },
+      {
+        short: 'Q',
+        name: 'Quasar',
+        description: 'Изглежда и работи отлично на телефон, таблет и компютър.',
+      },
+      {
+        short: 'TS',
+        name: 'TypeScript',
+        description: 'По-малко грешки и по-предвидим, сигурен код.',
+      },
+      {
+        short: 'SQL',
+        name: 'SQL Server',
+        description: 'Сигурно и надеждно съхранение на вашите данни.',
+      },
+      {
+        short: 'PG',
+        name: 'PostgreSQL',
+        description: 'Мощна база данни без лицензни разходи.',
+      },
+      {
+        short: 'MQ',
+        name: 'RabbitMQ',
+        description: 'Частите на системата обменят данни надеждно, без загуби.',
+      },
+      {
+        short: 'Rd',
+        name: 'Redis',
+        description: 'Светкавично кеширане за по-бързо зареждане.',
+      },
+      {
+        short: '⬢',
+        name: 'Docker',
+        description: 'Еднакво поведение навсякъде — от теста до реалната работа.',
+      },
+      {
+        short: 'K8s',
+        name: 'Kubernetes',
+        description: 'Автоматично мащабиране, когато потребителите станат повече.',
+      },
+      {
+        short: 'µ',
+        name: 'Микроуслуги',
+        description: 'Системата е от независими части, които растат поотделно.',
+      },
+      {
+        short: 'API',
+        name: 'REST & API',
+        description: 'Лесно свързване с други системи, приложения и услуги.',
+      },
     ],
     marquee: [
       '.NET',
@@ -241,11 +292,11 @@ const bg: Dict = {
       'SQL Server',
       'PostgreSQL',
       'RabbitMQ',
+      'Redis',
       'Docker',
-      'Clean Architecture',
-      'DDD',
+      'Kubernetes',
       'Микроуслуги',
-      'Event-driven',
+      'REST API',
       'CI/CD',
     ],
   },
@@ -298,46 +349,54 @@ const bg: Dict = {
     titleStart: 'Какво може да изгради',
     titleHighlight: 'ENIORA за вас',
     subtitle:
-      'От платформи към клиента до системите, които работят тихо зад кулисите — един партньор за софтуера, на който разчита бизнесът ви.',
-    tag: 'Най-търсено',
+      'От малки сайтове до сложни разпределени системи — изграждаме решението, което отговаря на нуждите ви, а не на готов шаблон.',
     items: [
       {
         id: 'store',
         title: 'Онлайн магазини',
         description:
-          'Цялостни e-commerce платформи с каталог, количка, checkout, плащания и управление на поръчки — бързи, сигурни и готови да мащабират.',
-        featured: true,
+          'E-commerce платформи с каталог, количка, плащания и управление на поръчки — бързи и сигурни.',
+      },
+      {
+        id: 'corporate',
+        title: 'Фирмени сайтове',
+        description:
+          'Представителни сайтове, които изграждат доверие и силно онлайн присъствие на бизнеса ви.',
+      },
+      {
+        id: 'portfolio',
+        title: 'Портфолио сайтове',
+        description: 'Стилни сайтове, които показват вашата работа, продукти и услуги.',
       },
       {
         id: 'system',
         title: 'Вътрешни бизнес системи',
-        description: 'Приложения, които дигитализират и оптимизират ключовите операции.',
+        description: 'Приложения, които дигитализират и улесняват ежедневните ви операции.',
       },
       {
         id: 'crm',
-        title: 'CRM-подобни системи',
-        description: 'Платформи за клиенти, лийдове и взаимоотношения, съобразени с вашия процес.',
+        title: 'CRM системи',
+        description: 'Управление на клиенти, контакти и продажби на едно място.',
       },
       {
-        id: 'link',
-        title: 'Системни интеграции',
-        description: 'Надеждни мостове между ERP, CRM, платежни и куриерски услуги.',
+        id: 'integrations',
+        title: 'Интеграции между системи',
+        description: 'Свързваме различни системи да работят като едно — ERP, CRM, плащания, куриери.',
       },
       {
         id: 'dashboard',
         title: 'Табла и репортинг',
-        description: 'Анализи и отчети в реално време, които превръщат данните в решения.',
+        description: 'Справки и анализи в реално време, които помагат за бързи решения.',
       },
       {
-        id: 'bot',
-        title: 'Инструменти за автоматизация',
-        description: 'Фонови задачи и потоци, които премахват повтарящата се ръчна работа.',
+        id: 'automation',
+        title: 'Автоматизация',
+        description: 'Автоматизираме повтарящи се задачи и спестяваме ръчна работа.',
       },
       {
         id: 'api',
         title: 'API и услуги',
-        description:
-          'Добре документирани, сигурни API и микроуслуги, на които други системи могат да разчитат.',
+        description: 'Изграждаме API-та, чрез които други системи и приложения се свързват лесно.',
       },
     ],
   },
@@ -499,10 +558,10 @@ const en: Dict = {
           'Systems designed to grow. Clear boundaries, event-driven communication and stateless services that scale horizontally without rewrites.',
       },
       {
-        id: 'clean',
-        title: 'Clean code',
+        id: 'value',
+        title: 'Real business focus',
         description:
-          'Readable, consistent and intentional. Clean Architecture and DDD keep business logic isolated, so the codebase stays understandable as it grows.',
+          'We start from your goal, not the tech. Every feature exists because it adds value — more revenue, less manual work and happier customers.',
       },
       {
         id: 'performance',
@@ -529,16 +588,68 @@ const en: Dict = {
     titleStart: 'A modern, proven',
     titleHighlight: 'technology foundation',
     subtitle:
-      'We choose technology for reliability and longevity — a focused stack we know deeply, applied with discipline rather than chasing trends.',
+      'We choose proven technology that makes your product fast, secure and ready to grow — without needless complexity.',
     items: [
-      { short: '.NET', name: '.NET / ASP.NET Core', description: 'High-performance backend runtime' },
-      { short: 'Vue', name: 'Vue 3', description: 'Reactive, composable frontend' },
-      { short: 'Q', name: 'Quasar', description: 'Enterprise-grade UI framework' },
-      { short: 'TS', name: 'TypeScript', description: 'Type-safe, scalable codebases' },
-      { short: 'SQL', name: 'SQL Server', description: 'Reliable relational data store' },
-      { short: 'PG', name: 'PostgreSQL', description: 'Advanced open-source database' },
-      { short: 'MQ', name: 'RabbitMQ', description: 'Resilient message broker' },
-      { short: '⬢', name: 'Docker', description: 'Containerized, portable delivery' },
+      {
+        short: '.NET',
+        name: '.NET / ASP.NET Core',
+        description: 'A fast, reliable backend that handles heavy load.',
+      },
+      {
+        short: 'Vue',
+        name: 'Vue 3',
+        description: 'A modern interface that feels fast and responsive.',
+      },
+      {
+        short: 'Q',
+        name: 'Quasar',
+        description: 'Looks and works great on phone, tablet and desktop.',
+      },
+      {
+        short: 'TS',
+        name: 'TypeScript',
+        description: 'Fewer bugs and safer, more predictable code.',
+      },
+      {
+        short: 'SQL',
+        name: 'SQL Server',
+        description: 'Secure, dependable storage for your data.',
+      },
+      {
+        short: 'PG',
+        name: 'PostgreSQL',
+        description: 'A powerful database with no licensing costs.',
+      },
+      {
+        short: 'MQ',
+        name: 'RabbitMQ',
+        description: 'Parts of the system exchange data reliably, with nothing lost.',
+      },
+      {
+        short: 'Rd',
+        name: 'Redis',
+        description: 'Lightning-fast caching for quicker load times.',
+      },
+      {
+        short: '⬢',
+        name: 'Docker',
+        description: 'The same behaviour everywhere — from test to production.',
+      },
+      {
+        short: 'K8s',
+        name: 'Kubernetes',
+        description: 'Automatic scaling as your traffic grows.',
+      },
+      {
+        short: 'µ',
+        name: 'Microservices',
+        description: 'Built from independent parts that grow separately.',
+      },
+      {
+        short: 'API',
+        name: 'REST & API',
+        description: 'Easy to connect with other systems, apps and services.',
+      },
     ],
     marquee: [
       '.NET',
@@ -549,11 +660,11 @@ const en: Dict = {
       'SQL Server',
       'PostgreSQL',
       'RabbitMQ',
+      'Redis',
       'Docker',
-      'Clean Architecture',
-      'DDD',
+      'Kubernetes',
       'Microservices',
-      'Event-driven',
+      'REST API',
       'CI/CD',
     ],
   },
@@ -606,45 +717,53 @@ const en: Dict = {
     titleStart: 'What ENIORA can',
     titleHighlight: 'build for you',
     subtitle:
-      'From customer-facing platforms to the systems that run quietly behind the scenes — a single partner for the software your business depends on.',
-    tag: 'Most requested',
+      'From small websites to complex distributed systems — we build the solution that fits your needs, not a ready-made template.',
     items: [
       {
         id: 'store',
         title: 'Online Stores',
         description:
-          'Complete e-commerce platforms with catalog, cart, checkout, payments and order management — fast, secure and ready to scale.',
-        featured: true,
+          'E-commerce platforms with catalog, cart, payments and order management — fast and secure.',
+      },
+      {
+        id: 'corporate',
+        title: 'Corporate Websites',
+        description: 'Polished websites that build trust and a strong online presence for your business.',
+      },
+      {
+        id: 'portfolio',
+        title: 'Portfolio Sites',
+        description: 'Stylish sites that showcase your work, products and services.',
       },
       {
         id: 'system',
         title: 'Internal Business Systems',
-        description: 'Line-of-business applications that digitize and streamline core operations.',
+        description: 'Apps that digitize and simplify your day-to-day operations.',
       },
       {
         id: 'crm',
-        title: 'CRM-like Systems',
-        description: 'Customer, lead and relationship platforms tailored to your sales process.',
+        title: 'CRM Systems',
+        description: 'Manage customers, contacts and sales in one place.',
       },
       {
-        id: 'link',
+        id: 'integrations',
         title: 'System Integrations',
-        description: 'Reliable bridges between ERPs, CRMs, payment and courier services.',
+        description: 'We connect different systems so they work as one — ERP, CRM, payments, couriers.',
       },
       {
         id: 'dashboard',
         title: 'Dashboards & Reporting',
-        description: 'Real-time analytics and reporting that turn raw data into decisions.',
+        description: 'Real-time reports and analytics that support fast decisions.',
       },
       {
-        id: 'bot',
-        title: 'Automation Tools',
-        description: 'Background jobs and workflows that eliminate repetitive manual work.',
+        id: 'automation',
+        title: 'Automation',
+        description: 'We automate repetitive tasks and save manual work.',
       },
       {
         id: 'api',
         title: 'APIs & Services',
-        description: 'Well-documented, secure APIs and microservices other systems can trust.',
+        description: 'We build APIs that let other systems and apps connect easily.',
       },
     ],
   },

@@ -196,6 +196,17 @@ textarea {
   border-radius: 50%;
   background: var(--gold);
   box-shadow: 0 0 10px 1px rgba(218, 177, 62, 0.9);
+  animation: dotPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 8px 0 rgba(218, 177, 62, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 16px 3px rgba(218, 177, 62, 1);
+  }
 }
 
 .section-title {
@@ -216,9 +227,21 @@ textarea {
 
 .grad {
   background: var(--grad);
+  background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: gradShift 7s ease-in-out infinite;
+}
+
+@keyframes gradShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 /* =========================================================================
@@ -247,15 +270,40 @@ textarea {
 }
 
 .btn-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   color: var(--ink);
   background: var(--grad);
   box-shadow: 0 14px 34px -14px rgba(184, 144, 42, 0.75);
   font-weight: 700;
 }
 
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+
 .btn-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 20px 44px -14px rgba(184, 144, 42, 0.9);
+}
+
+.btn-primary:hover::after {
+  animation: btnShine 0.9s ease;
+}
+
+@keyframes btnShine {
+  to {
+    left: 135%;
+  }
 }
 
 .btn-ghost {

@@ -33,6 +33,37 @@
   text-align: center;
 }
 
+/* Staggered entrance on load */
+.inner > * {
+  animation: heroIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.inner > *:nth-child(1) {
+  animation-delay: 0.05s;
+}
+.inner > *:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.inner > *:nth-child(3) {
+  animation-delay: 0.27s;
+}
+.inner > *:nth-child(4) {
+  animation-delay: 0.38s;
+}
+.inner > *:nth-child(5) {
+  animation-delay: 0.49s;
+}
+
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .title {
   margin-top: 26px;
   max-width: 16ch;

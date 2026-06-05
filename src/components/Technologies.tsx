@@ -4,7 +4,8 @@ import styles from './Technologies.module.css'
 
 export function Technologies() {
   const { t } = useI18n()
-  const marquee = [...t.tech.marquee, ...t.tech.marquee]
+  const rowOne = [...t.tech.marquee, ...t.tech.marquee]
+  const rowTwo = [...[...t.tech.marquee].reverse(), ...[...t.tech.marquee].reverse()]
 
   return (
     <section id="technologies" className="section">
@@ -17,15 +18,26 @@ export function Technologies() {
           <p className="section-subtitle">{t.tech.subtitle}</p>
         </Reveal>
 
-        <Reveal className={styles.marquee}>
-          <div className={styles.track}>
-            {marquee.map((item, index) => (
-              <span key={`${item}-${index}`} className={styles.chip}>
-                {item}
-              </span>
-            ))}
+        <div className={styles.marquees}>
+          <div className={styles.marquee}>
+            <div className={styles.track}>
+              {rowOne.map((item, index) => (
+                <span key={`a-${item}-${index}`} className={styles.chip}>
+                  {item}
+                </span>
+              ))}
+            </div>
           </div>
-        </Reveal>
+          <div className={styles.marquee}>
+            <div className={`${styles.track} ${styles.trackReverse}`}>
+              {rowTwo.map((item, index) => (
+                <span key={`b-${item}-${index}`} className={styles.chip}>
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
 
         <div className={styles.grid}>
           {t.tech.items.map((tech, index) => (
