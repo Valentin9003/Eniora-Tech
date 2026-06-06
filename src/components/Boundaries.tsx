@@ -22,7 +22,7 @@ export function Boundaries() {
             <Reveal key={item} delay={index * 70}>
               <article className={styles.card}>
                 <span className={styles.x}>
-                  <IconClose />
+                  <IconClose width={18} height={18} />
                 </span>
                 <p className={styles.text}>{item}</p>
               </article>

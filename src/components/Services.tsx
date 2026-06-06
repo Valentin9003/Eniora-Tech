@@ -30,7 +30,7 @@ export function Services() {
     <section id="services" className={`section ${styles.section}`}>
       <span className={styles.blobs} aria-hidden="true" />
       <div className={`container ${styles.inner}`}>
-        <Reveal className="section-head">
+        <Reveal className="section-head center">
           <span className="eyebrow">{t.services.eyebrow}</span>
           <h2 className="section-title">
             {t.services.titleStart} <span className="grad">{t.services.titleHighlight}</span>

@@ -170,7 +170,7 @@ textarea {
 .section {
   position: relative;
   padding-block: clamp(72px, 9vw, 130px);
-  scroll-margin-top: var(--nav-h);
+  scroll-margin-top: calc(var(--nav-h) + 18px);
 }
 
 .section-head {
