@@ -25,6 +25,13 @@ export const IconCode = (p: IconProps) => (
   </svg>
 )
 
+export const IconGlobe = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18M12 3c2.6 2.6 3.9 5.8 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.8-3.9-9S9.4 5.6 12 3z" />
+  </svg>
+)
+
 export const IconCart = (p: IconProps) => (
   <svg {...base} {...p}>
     <path d="M3 3h2l2.4 12.3a2 2 0 0 0 2 1.7h7.7a2 2 0 0 0 2-1.6L21 8H6" />
@@ -186,6 +193,19 @@ export const IconMail = (p: IconProps) => (
   <svg {...base} {...p}>
     <rect x="2.5" y="4.5" width="19" height="15" rx="2.4" />
     <path d="m3 6.5 9 6 9-6" />
+  </svg>
+)
+
+export const IconPhone = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M6.5 3.5h3l1.5 4.5-2.2 1.5a12 12 0 0 0 5.7 5.7l1.5-2.2 4.5 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z" />
+  </svg>
+)
+
+export const IconViber = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M12 3.2c-5 0-8 2.9-8 7.3 0 2.1.9 3.9 2.4 5.2v3.6l3.1-1.7c.8.2 1.6.2 2.5.2 5 0 8-2.9 8-7.3S17 3.2 12 3.2z" />
+    <path d="M9.2 8.1c.3-.2.7-.1.9.2l.7 1c.2.3.2.6 0 .9l-.4.4c-.1.2-.1.3 0 .5.4.8 1 1.4 1.8 1.8.2.1.4.1.5 0l.4-.4c.3-.2.6-.2.9 0l1 .7c.3.2.4.6.2.9-.4.8-1.2 1.1-2 .9-2.5-.7-4.4-2.6-5.1-5.1-.2-.8.1-1.5.9-1.9z" />
   </svg>
 )
 

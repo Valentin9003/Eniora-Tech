@@ -1,6 +1,13 @@
 .section {
+  position: relative;
+  overflow: hidden;
   border-top: 1px solid var(--border);
   background: linear-gradient(180deg, transparent, rgba(218, 177, 62, 0.06));
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
 }
 
 .layout {
@@ -59,6 +66,11 @@
   font-size: 0.98rem;
   font-weight: 500;
   color: var(--text);
+  transition: color 0.2s ease;
+}
+
+.detailValue:hover {
+  color: var(--gold-deep);
 }
 
 /* ------------------------------------------------------------- Form */
@@ -141,6 +153,32 @@
 .submit {
   margin-top: 4px;
   width: 100%;
+}
+
+.submit:disabled {
+  opacity: 0.7;
+  cursor: default;
+  transform: none;
+}
+
+.formError {
+  font-size: 0.85rem;
+  color: #c43b34;
+  text-align: center;
+  background: rgba(224, 86, 79, 0.1);
+  border: 1px solid rgba(224, 86, 79, 0.32);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+/* Honeypot — hidden from users, catches bots */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .note {

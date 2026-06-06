@@ -3,12 +3,12 @@ import { useI18n } from '../i18n/I18nContext'
 import { Reveal } from './Reveal'
 import { SpotlightCard } from './SpotlightCard'
 import {
-  IconAutomation,
   IconCart,
   IconCode,
+  IconDashboard,
+  IconGlobe,
   IconIntegration,
   IconMicroservices,
-  IconPayment,
 } from './icons'
 import styles from './Services.module.css'
 
@@ -16,20 +16,21 @@ type IconComponent = ComponentType<SVGProps<SVGSVGElement>>
 
 const icons: Record<string, IconComponent> = {
   custom: IconCode,
+  web: IconGlobe,
   ecommerce: IconCart,
   integrations: IconIntegration,
-  payments: IconPayment,
-  microservices: IconMicroservices,
-  automation: IconAutomation,
+  systems: IconDashboard,
+  architecture: IconMicroservices,
 }
 
 export function Services() {
   const { t } = useI18n()
 
   return (
-    <section id="services" className="section">
-      <div className="container">
-        <Reveal className="section-head">
+    <section id="services" className={`section ${styles.section}`}>
+      <span className={styles.blobs} aria-hidden="true" />
+      <div className={`container ${styles.inner}`}>
+        <Reveal className="section-head center">
           <span className="eyebrow">{t.services.eyebrow}</span>
           <h2 className="section-title">
             {t.services.titleStart} <span className="grad">{t.services.titleHighlight}</span>

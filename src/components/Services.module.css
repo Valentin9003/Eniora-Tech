@@ -1,3 +1,67 @@
+.section {
+  position: relative;
+  overflow: hidden;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* Drifting soft gold blobs */
+.blobs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.blobs::before,
+.blobs::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(26px);
+  background: radial-gradient(circle, rgba(218, 177, 62, 0.18), transparent 70%);
+}
+
+.blobs::before {
+  width: 520px;
+  height: 520px;
+  top: -140px;
+  left: -120px;
+  animation: drift1 18s ease-in-out infinite;
+}
+
+.blobs::after {
+  width: 460px;
+  height: 460px;
+  bottom: -160px;
+  right: -100px;
+  animation: drift2 22s ease-in-out infinite;
+}
+
+@keyframes drift1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(90px, 50px) scale(1.18);
+  }
+}
+
+@keyframes drift2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-80px, -60px) scale(1.12);
+  }
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

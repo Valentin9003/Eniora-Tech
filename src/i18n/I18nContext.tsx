@@ -14,14 +14,15 @@ const DEFAULT_LANG: Lang = 'bg'
 
 const I18nContext = createContext<I18nValue | null>(null)
 
-function readInitialLang(): Lang {
-  if (typeof window === 'undefined') return DEFAULT_LANG
-  const stored = window.localStorage.getItem(STORAGE_KEY)
-  return stored === 'bg' || stored === 'en' ? stored : DEFAULT_LANG
-}
-
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(readInitialLang)
+  // Start from the default so server-rendered HTML and the first client render
+  // match (no hydration mismatch); adopt the stored language right after mount.
+  const [lang, setLangState] = useState<Lang>(DEFAULT_LANG)
+
+  useEffect(() => {
+    const stored = window.localStorage.getItem(STORAGE_KEY)
+    if (stored === 'bg' || stored === 'en') setLangState(stored)
+  }, [])
 
   useEffect(() => {
     document.documentElement.lang = lang

@@ -14,6 +14,7 @@ export interface Dict {
     titleStart: string
     titleHighlight: string
     lead: string
+    lead2: string
     ctaStart: string
     ctaServices: string
     badge: string
@@ -56,15 +57,26 @@ export interface Dict {
     titleStart: string
     titleHighlight: string
     subtitle: string
-    tag: string
-    items: { id: string; title: string; description: string; featured?: boolean }[]
+    items: { id: string; title: string; description: string }[]
+  }
+  audience: {
+    eyebrow: string
+    titleStart: string
+    titleHighlight: string
+    items: { id: string; title: string; desc: string }[]
+  }
+  boundaries: {
+    eyebrow: string
+    titleStart: string
+    titleHighlight: string
+    items: string[]
   }
   contact: {
     eyebrow: string
     titleStart: string
     titleHighlight: string
     subtitle: string
-    details: { id: string; label: string; value: string }[]
+    details: { id: string; label: string; value: string; href?: string }[]
     nameLabel: string
     namePlaceholder: string
     emailLabel: string
@@ -74,11 +86,13 @@ export interface Dict {
     messageLabel: string
     messagePlaceholder: string
     submit: string
+    sending: string
     note: string
     errName: string
     errEmailRequired: string
     errEmailInvalid: string
     errMessage: string
+    errSend: string
     successTitle: string
     successText: string
     successAgain: string
@@ -104,17 +118,21 @@ const bg: Dict = {
     startProject: 'Започни проект',
   },
   hero: {
-    eyebrow: 'Корпоративен софтуерен инженеринг',
-    titleStart: 'Изграждаме софтуер, който',
-    titleHighlight: 'работи под напрежение',
-    lead: 'ENIORA проектира и изгражда високопроизводителни .NET системи, мащабируеми архитектури и модерни уеб платформи — стъпили на чист код, доказани подходи и безкомпромисен фокус върху надеждност, сигурност и дългосрочна стойност.',
+    eyebrow: 'Софтуер, проектиран да расте заедно с бизнеса ви.',
+    titleStart: 'Изграждаме архитектури, създадени да издържат',
+    titleHighlight: 'там, където други достигат границите си',
+    lead: 'Изграждаме софтуер, който се адаптира към вашия бизнес, а не обратното.',
+    lead2: 'Всеки проект се разработва със собствен програмен код, съобразен с вашите цели, процеси и бъдещо развитие.',
     ctaStart: 'Започни проект',
     ctaServices: 'Виж услугите',
     badge: 'Проектиран за продукция',
     stats: [
-      { value: 'Clean Architecture', label: 'DDD и слоеста архитектура по подразбиране' },
-      { value: 'Event-driven', label: 'Съобщения и микроуслуги' },
-      { value: '99.9%', label: 'Доставка, ориентирана към ъптайм' },
+      { value: 'Собствено решение', label: 'Софтуер, който се развива заедно с бизнеса ви.' },
+      { value: 'Пълен контрол', label: 'Съобразено с начина, по който работите.' },
+      {
+        value: 'Стабилност без компромиси',
+        label: 'Проектирано за високи изисквания и реално натоварване.',
+      },
     ],
   },
   services: {
@@ -122,49 +140,49 @@ const bg: Dict = {
     titleStart: 'Услуги, създадени за',
     titleHighlight: 'реална бизнес стойност',
     subtitle:
-      'Пълноцикъл софтуерен инженеринг — от единична интеграция до цялостна разпределена платформа. Всяка услуга се доставя по корпоративни стандарти.',
+      'От единична интеграция до цялостна платформа - изградено по високи стандарти.',
     items: [
       {
         id: 'custom',
-        title: 'Разработка на custom софтуер',
+        title: 'Софтуер по поръчка',
         description:
-          'Бизнес системи, моделирани спрямо вашата област — не натъпкани в шаблон. Изградени с Clean Architecture и DDD, така че кодът отразява как реално работи бизнесът ви.',
-        points: ['Domain-driven design', 'Поддръжаем и тестваем', 'Изграден да се развива'],
+          'Създаваме софтуерни решения, съобразени с вашите цели, процеси и начин на работа - от малки бизнес приложения до мащабни корпоративни системи.',
+        points: ['По ваши изисквания', 'Без готови ограничения', 'Подготвено за растеж'],
+      },
+      {
+        id: 'web',
+        title: 'Уеб платформи и онлайн присъствие',
+        description:
+          'Изграждаме модерни уебсайтове, клиентски портали, онлайн платформи и дигитални продукти, които съчетават висока производителност, отлично потребителско изживяване и дългосрочна надеждност.',
+        points: ['Модерен дизайн', 'Бърза работа', 'Готово за развитие'],
       },
       {
         id: 'ecommerce',
-        title: 'E-commerce платформи',
+        title: 'Онлайн магазини',
         description:
-          'Бързи онлайн магазини с фокус върху реализациите — стабилни каталог, checkout и поръчки, които остават бързи и надеждни с растежа на трафика и асортимента.',
-        points: ['Каталог и checkout', 'Готов за разплащания', 'Мащабира с търсенето'],
+          'Разработваме онлайн магазини и платформи за електронна търговия, създадени да осигурят безпроблемно пазаруване, ефективно управление и устойчив растеж.',
+        points: ['Повече продажби', 'Сигурни плащания', 'Мащабируемо решение'],
       },
       {
         id: 'integrations',
-        title: 'API и системни интеграции',
+        title: 'Интеграции и автоматизация',
         description:
-          'Свързваме ERP, CRM и външни услуги в единен поток. Проектираме устойчиви интеграции с повторни опити, идемпотентност и ясни договори — без чупливи връзки.',
-        points: ['REST и съобщения', 'Устойчиви по дизайн', 'Ясни API договори'],
+          'Свързваме системи, услуги и процеси в единна екосистема, която намалява ръчната работа и подобрява ефективността на бизнеса.',
+        points: ['Свързани системи', 'Автоматизирани процеси', 'По-висока ефективност'],
       },
       {
-        id: 'payments',
-        title: 'Разплащания и куриерски интеграции',
+        id: 'systems',
+        title: 'Бизнес системи и вътрешни платформи',
         description:
-          'Сигурни платежни шлюзове и куриерска логистика, вградени директно в операциите ви — от авторизация и webhooks до генериране на товарителници и проследяване.',
-        points: ['Сигурни плащания', 'Куриерска логистика', 'Автоматизация чрез webhooks'],
+          'Разработваме решения за управление, анализ и оптимизация на процесите - от административни панели до специализирани бизнес системи.',
+        points: ['Пълен контрол', 'Реални данни', 'По-добри решения'],
       },
       {
-        id: 'microservices',
-        title: 'Микроуслуги и backend архитектура',
+        id: 'architecture',
+        title: 'Архитектура и дългосрочно развитие',
         description:
-          'Event-driven системи, базирани на RabbitMQ и чист EventBus. Независимо разгръщаеми услуги със силни граници и вградена наблюдаемост.',
-        points: ['Event-driven', 'Независимо разгръщане', 'Готови за облак'],
-      },
-      {
-        id: 'automation',
-        title: 'Admin панели и бизнес автоматизация',
-        description:
-          'Оперативни табла и автоматизация, които премахват ръчната работа. Роли, фонови задачи и работни потоци, които дават реален контрол над данните.',
-        points: ['Контрол на достъпа', 'Автоматизация на потоци', 'Действени табла'],
+          'Проектираме решения с мисъл за бъдещето, така че системите да останат стабилни, сигурни и готови за развитие с растежа на вашите нужди.',
+        points: ['Надеждна основа', 'Сигурност', 'Дългосрочна стойност'],
       },
     ],
   },
@@ -173,46 +191,40 @@ const bg: Dict = {
     titleStart: 'Разликата е в',
     titleHighlight: 'инженеринга',
     subtitle:
-      'Всеки може да достави функции. Ние изграждаме софтуер, който остава бърз, сигурен и поддръжаем дълго след старта — качествата, които определят реалната цена на притежание.',
-    statLabel1: 'Пълна собственост на кода — за вас',
-    statLabel2: 'Толеранс към технически дълг',
-    statValue2: 'Нула',
+      'Изграждаме софтуер, който остава бърз, сигурен и поддръжаем дълго след старта.',
+    statLabel1: 'Пълна собственост на кода - за вас',
+    statLabel2: 'без скрити компромиси',
+    statValue2: 'Ясни решения',
     items: [
       {
         id: 'quality',
         title: 'Премиум качество',
-        description:
-          'Инженеринг на високо ниво — ревюиран, тестван и документиран. Софтуер, който усещате обмислен във всеки детайл.',
+        description: 'Ревюиран, тестван, документиран - обмислен във всеки детайл.',
       },
       {
         id: 'scalable',
         title: 'Мащабируема архитектура',
-        description:
-          'Системи, проектирани да растат. Ясни граници, event-driven комуникация и stateless услуги, които мащабират хоризонтално без пренаписване.',
+        description: 'Системи, проектирани да растат - без пренаписване.',
       },
       {
-        id: 'clean',
-        title: 'Чист код',
-        description:
-          'Четим, последователен и осмислен. Clean Architecture и DDD изолират бизнес логиката, така че кодът остава разбираем с растежа.',
+        id: 'value',
+        title: 'Реален бизнес фокус',
+        description: 'Започваме от целта ви, не от технологията.',
       },
       {
         id: 'performance',
         title: 'Производителност на първо място',
-        description:
-          'Високопроизводителен .NET, ефективни заявки и обмислено кеширане. Измерваме, профилираме и оптимизираме там, където има значение.',
+        description: 'Бърза и надеждна работа дори при растеж на натоварването.',
       },
       {
         id: 'security',
         title: 'Фокус върху сигурността',
-        description:
-          'Сигурността е изискване, не добавка — коректна автентикация, оторизация, валидация и безопасна работа с чувствителни данни.',
+        description: 'Сигурността е изискване, не добавка накрая.',
       },
       {
         id: 'maintain',
         title: 'Дългосрочна поддръжаемост',
-        description:
-          'Изграждаме за годините след старта: ясна структура, автоматизирани тестове и CI/CD-готова доставка, които пазят цената на промяната ниска.',
+        description: 'Чиста структура и тестове - ниска цена на промяната.',
       },
     ],
   },
@@ -221,31 +233,107 @@ const bg: Dict = {
     titleStart: 'Модерна, доказана',
     titleHighlight: 'технологична основа',
     subtitle:
-      'Избираме технологии за надеждност и дълголетие — фокусиран стек, който познаваме в дълбочина и прилагаме с дисциплина, вместо да гоним моди.',
+      'Скалируем, качествен софтуер с доказани технологии - бърз, сигурен и готов да расте.',
     items: [
-      { short: '.NET', name: '.NET / ASP.NET Core', description: 'Високопроизводителен backend' },
-      { short: 'Vue', name: 'Vue 3', description: 'Реактивен, композируем frontend' },
-      { short: 'Q', name: 'Quasar', description: 'Корпоративна UI рамка' },
-      { short: 'TS', name: 'TypeScript', description: 'Типово-безопасен, мащабируем код' },
-      { short: 'SQL', name: 'SQL Server', description: 'Надеждна релационна база' },
-      { short: 'PG', name: 'PostgreSQL', description: 'Мощна open-source база' },
-      { short: 'MQ', name: 'RabbitMQ', description: 'Устойчив брокер на съобщения' },
-      { short: '⬢', name: 'Docker', description: 'Контейнеризирана доставка' },
+      {
+        short: '.NET',
+        name: '.NET / ASP.NET Core',
+        description: 'Бърз и надежден backend, който издържа голямо натоварване.',
+      },
+      {
+        short: 'Bl',
+        name: 'Blazor',
+        description: 'Интерактивен уеб на C# - единен език за целия екип.',
+      },
+      {
+        short: 'Rz',
+        name: 'Razor',
+        description: 'Бързи, server-rendered страници в .NET.',
+      },
+      {
+        short: 'Vue',
+        name: 'Vue 3',
+        description: 'Модерен интерфейс, който потребителите усещат бърз и отзивчив.',
+      },
+      {
+        short: 'Re',
+        name: 'React',
+        description: 'Гъвкав, популярен frontend за модерни интерфейси.',
+      },
+      {
+        short: 'Ng',
+        name: 'Angular',
+        description: 'Структуриран frontend за големи, сложни приложения.',
+      },
+      {
+        short: 'Q',
+        name: 'Quasar',
+        description: 'Изглежда и работи отлично на телефон, таблет и компютър.',
+      },
+      {
+        short: 'TS',
+        name: 'TypeScript',
+        description: 'По-малко грешки и по-предвидим, сигурен код.',
+      },
+      {
+        short: 'SQL',
+        name: 'SQL Server',
+        description: 'Сигурно и надеждно съхранение на вашите данни.',
+      },
+      {
+        short: 'PG',
+        name: 'PostgreSQL',
+        description: 'Мощна база данни без лицензни разходи.',
+      },
+      {
+        short: 'MQ',
+        name: 'RabbitMQ',
+        description: 'Частите на системата обменят данни надеждно, без загуби.',
+      },
+      {
+        short: 'Rd',
+        name: 'Redis',
+        description: 'Светкавично кеширане за по-бързо зареждане.',
+      },
+      {
+        short: '⬢',
+        name: 'Docker',
+        description: 'Еднакво поведение навсякъде - от теста до реалната работа.',
+      },
+      {
+        short: 'K8s',
+        name: 'Kubernetes',
+        description: 'Автоматично мащабиране, когато потребителите станат повече.',
+      },
+      {
+        short: 'µ',
+        name: 'Микроуслуги',
+        description: 'Системата е от независими части, които растат поотделно.',
+      },
+      {
+        short: 'API',
+        name: 'REST & API',
+        description: 'Лесно свързване с други системи, приложения и услуги.',
+      },
     ],
     marquee: [
       '.NET',
       'ASP.NET Core',
+      'Blazor',
+      'Razor',
       'Vue 3',
+      'React',
+      'Angular',
       'Quasar',
       'TypeScript',
       'SQL Server',
       'PostgreSQL',
       'RabbitMQ',
+      'Redis',
       'Docker',
-      'Clean Architecture',
-      'DDD',
+      'Kubernetes',
       'Микроуслуги',
-      'Event-driven',
+      'REST API',
       'CI/CD',
     ],
   },
@@ -253,44 +341,83 @@ const bg: Dict = {
     eyebrow: 'Как работим',
     titleStart: 'Дисциплиниран процес,',
     titleHighlight: 'от край до край',
-    subtitle:
-      'Прозрачен път от идея до продукция и след това — всеки етап е планиран, комуникиран и изпълнен на ниво, на което можете да разчитате.',
+    subtitle: 'Прозрачен път от идея до продукция - и след това.',
     items: [
       {
         title: 'Откриване',
-        description:
-          'Картографираме областта, целите и ограниченията — превръщаме бизнес проблема в ясни, приоритизирани изисквания.',
+        description: 'Превръщаме целта в ясни, приоритизирани изисквания.',
       },
       {
         title: 'Архитектура',
-        description:
-          'Проектираме системата: граници, модел на данните, интеграции и стратегия за мащабиране — документирани преди първия ред код.',
+        description: 'Проектираме системата преди първия ред код.',
       },
       {
         title: 'UI / UX',
-        description:
-          'Интерфейси за яснота и скорост — потоци и визуален дизайн, които пасват на начина, по който работят потребителите ви.',
+        description: 'Интерфейси за яснота и скорост.',
       },
       {
         title: 'Разработка',
-        description:
-          'Итеративна доставка с Clean Architecture, code review и автоматизирани тестове. Виждате работещ софтуер рано и често.',
+        description: 'Итеративно, с тестове и code review.',
       },
       {
         title: 'Интеграция',
-        description:
-          'Разплащания, куриери, ERP и външни API, свързани с устойчиви, добре тествани връзки и ясни договори.',
+        description: 'Свързваме плащания, куриери, ERP и API.',
       },
       {
         title: 'Внедряване',
-        description:
-          'Контейнеризирани, CI/CD-готови релийзи към облак или on-prem — повторяеми, наблюдаеми и безопасни за пускане.',
+        description: 'Контейнеризирани, CI/CD-готови релийзи.',
       },
       {
         title: 'Поддръжка',
-        description:
-          'Непрекъснат мониторинг, поддръжка и развитие. Оставаме ангажирани с производителността, сигурността и стабилността.',
+        description: 'Мониторинг, поддръжка и развитие след старта.',
       },
+    ],
+  },
+  audience: {
+    eyebrow: 'За кого',
+    titleStart: 'За кого е',
+    titleHighlight: 'ENIORA',
+    items: [
+      {
+        id: 'startups',
+        title: 'Стартиращи бизнеси',
+        desc: 'Бърз старт с основа, готова да расте.',
+      },
+      {
+        id: 'smb',
+        title: 'Малки и средни компании',
+        desc: 'Софтуер, който расте заедно с вас.',
+      },
+      {
+        id: 'ecommerce',
+        title: 'Онлайн магазини',
+        desc: 'Бързи и сигурни решения за продажби онлайн.',
+      },
+      {
+        id: 'professionals',
+        title: 'Професионалисти и брандове',
+        desc: 'Сайтове и платформи, които представят бизнеса ви.',
+      },
+      {
+        id: 'multisystem',
+        title: 'Компании с множество системи',
+        desc: 'Свързваме всичко в една екосистема.',
+      },
+      {
+        id: 'manual',
+        title: 'Бизнеси с ръчни процеси',
+        desc: 'Автоматизираме рутината и пестим време.',
+      },
+    ],
+  },
+  boundaries: {
+    eyebrow: 'Прозрачност',
+    titleStart: 'Какво',
+    titleHighlight: 'НЕ правим',
+    items: [
+      'Не продаваме готови шаблони като custom система.',
+      'Не предлагаме универсални решения за уникални проблеми.',
+      'Не обещаваме невъзможни срокове само за да започнем.',
     ],
   },
   showcase: {
@@ -298,46 +425,52 @@ const bg: Dict = {
     titleStart: 'Какво може да изгради',
     titleHighlight: 'ENIORA за вас',
     subtitle:
-      'От платформи към клиента до системите, които работят тихо зад кулисите — един партньор за софтуера, на който разчита бизнесът ви.',
-    tag: 'Най-търсено',
+      'От малки сайтове до сложни системи - решение по вашите нужди, не готов шаблон.',
     items: [
       {
         id: 'store',
         title: 'Онлайн магазини',
-        description:
-          'Цялостни e-commerce платформи с каталог, количка, checkout, плащания и управление на поръчки — бързи, сигурни и готови да мащабират.',
-        featured: true,
+        description: 'Бързи и сигурни e-commerce платформи.',
+      },
+      {
+        id: 'corporate',
+        title: 'Фирмени сайтове',
+        description: 'Представителни сайтове, които изграждат доверие.',
+      },
+      {
+        id: 'portfolio',
+        title: 'Портфолио сайтове',
+        description: 'Стилни сайтове за вашата работа и услуги.',
       },
       {
         id: 'system',
         title: 'Вътрешни бизнес системи',
-        description: 'Приложения, които дигитализират и оптимизират ключовите операции.',
+        description: 'Приложения, които улесняват ежедневните операции.',
       },
       {
         id: 'crm',
-        title: 'CRM-подобни системи',
-        description: 'Платформи за клиенти, лийдове и взаимоотношения, съобразени с вашия процес.',
+        title: 'CRM системи',
+        description: 'Клиенти, контакти и продажби на едно място.',
       },
       {
-        id: 'link',
-        title: 'Системни интеграции',
-        description: 'Надеждни мостове между ERP, CRM, платежни и куриерски услуги.',
+        id: 'integrations',
+        title: 'Интеграции между системи',
+        description: 'Свързваме различни системи да работят като едно.',
       },
       {
         id: 'dashboard',
         title: 'Табла и репортинг',
-        description: 'Анализи и отчети в реално време, които превръщат данните в решения.',
+        description: 'Анализи в реално време за бързи решения.',
       },
       {
-        id: 'bot',
-        title: 'Инструменти за автоматизация',
-        description: 'Фонови задачи и потоци, които премахват повтарящата се ръчна работа.',
+        id: 'automation',
+        title: 'Автоматизация',
+        description: 'Премахваме повтарящата се ръчна работа.',
       },
       {
         id: 'api',
-        title: 'API и услуги',
-        description:
-          'Добре документирани, сигурни API и микроуслуги, на които други системи могат да разчитат.',
+        title: 'API платформи и интеграционни слоеве',
+        description: 'Стабилни API и слоеве за свързване между системи.',
       },
     ],
   },
@@ -345,35 +478,47 @@ const bg: Dict = {
     eyebrow: 'Започни проект',
     titleStart: 'Нека изградим нещо',
     titleHighlight: 'създадено да трае',
-    subtitle:
-      'Разкажете ни какво планирате — нова платформа, критична интеграция или система, която трябва да мащабира. Ще отговорим с ясна и честна оценка как ENIORA може да помогне.',
+    subtitle: 'Разкажете накратко какво планирате - ще отговорим с ясна, честна оценка.',
     details: [
-      { id: 'mail', label: 'Имейл', value: 'hello@eniora.dev' },
+      { id: 'phone', label: 'Телефон', value: '0894 434 762', href: 'tel:+359894434762' },
+      {
+        id: 'viber',
+        label: 'Viber',
+        value: '0894 434 762',
+        href: 'viber://chat?number=%2B359894434762',
+      },
+      {
+        id: 'mail',
+        label: 'Имейл',
+        value: 'office.eniora@gmail.com',
+        href: 'mailto:office.eniora@gmail.com',
+      },
       { id: 'clock', label: 'Време за отговор', value: 'До 1 работен ден' },
       { id: 'location', label: 'Ангажименти', value: 'Дистанционно · Глобално' },
     ],
     nameLabel: 'Име',
-    namePlaceholder: 'Вашето пълно име',
+    namePlaceholder: 'Вашето име',
     emailLabel: 'Имейл',
     emailPlaceholder: 'you@company.com',
     companyLabel: 'Компания',
     companyPlaceholder: 'Име на компанията (по избор)',
     messageLabel: 'Детайли за проекта',
-    messagePlaceholder: 'Разкажете за проекта, целите и сроковете…',
+    messagePlaceholder: 'Накратко за проекта и целите…',
     submit: 'Изпрати съобщение',
-    note: 'Третираме информацията ви като поверителна и никога не я споделяме.',
+    sending: 'Изпращане…',
+    note: 'Информацията ви е поверителна.',
     errName: 'Моля, въведете името си.',
     errEmailRequired: 'Имейлът е задължителен.',
     errEmailInvalid: 'Въведете валиден имейл адрес.',
     errMessage: 'Още малко детайли, моля (поне 10 символа).',
+    errSend: 'Нещо се обърка. Опитайте пак или ни пишете директно на имейл.',
     successTitle: 'Съобщението е получено',
     successText:
       'Благодарим, че се свързахте с ENIORA. Ще прегледаме проекта ви и ще отговорим до един работен ден.',
     successAgain: 'Изпрати ново съобщение',
   },
   footer: {
-    tagline:
-      'Корпоративен софтуерен инженеринг — високопроизводителни .NET системи, мащабируеми архитектури и модерни уеб платформи, изградени да траят.',
+    tagline: 'Софтуер по поръчка, създаден за дългосрочна стойност, надеждност и растеж.',
     columns: [
       {
         title: 'Услуги',
@@ -412,17 +557,21 @@ const en: Dict = {
     startProject: 'Start a Project',
   },
   hero: {
-    eyebrow: 'Enterprise Software Engineering',
-    titleStart: 'We engineer software that',
-    titleHighlight: 'performs under pressure',
-    lead: 'ENIORA designs and builds high-performance .NET systems, scalable architectures and modern web platforms — grounded in clean code, proven patterns and an uncompromising focus on reliability, security and long-term value.',
+    eyebrow: 'Software designed to grow with your business.',
+    titleStart: 'We build architectures designed to endure',
+    titleHighlight: 'where others hit their limits',
+    lead: 'We build software that adapts to your business, not the other way around.',
+    lead2: 'Every project is developed with its own custom code, tailored to your goals, processes and future growth.',
     ctaStart: 'Start a Project',
     ctaServices: 'View Services',
     badge: 'Production-grade by design',
     stats: [
-      { value: 'Clean Architecture', label: 'DDD & layered by default' },
-      { value: 'Event-driven', label: 'Messaging & microservices' },
-      { value: '99.9%', label: 'Uptime-oriented delivery' },
+      { value: 'Your own solution', label: 'Software that evolves with your business.' },
+      { value: 'Full control', label: 'Tailored to the way you work.' },
+      {
+        value: 'Stability without compromise',
+        label: 'Built for high demands and real load.',
+      },
     ],
   },
   services: {
@@ -430,49 +579,49 @@ const en: Dict = {
     titleStart: 'Services engineered for',
     titleHighlight: 'real business value',
     subtitle:
-      'Full-cycle software engineering — from a single integration to a complete distributed platform. Every service we offer is delivered to enterprise standards.',
+      'From a single integration to a complete platform - built to a high standard.',
     items: [
       {
         id: 'custom',
-        title: 'Custom Software Development',
+        title: 'Custom Software',
         description:
-          'Bespoke business systems modelled around your domain — not forced into a template. Built with Clean Architecture and DDD so the code mirrors how your business actually works.',
-        points: ['Domain-driven design', 'Maintainable & testable', 'Built to evolve'],
+          'We create software solutions tailored to your goals, processes and way of working - from small business apps to large enterprise systems.',
+        points: ['Built to your requirements', 'No off-the-shelf limits', 'Ready to grow'],
+      },
+      {
+        id: 'web',
+        title: 'Web Platforms & Online Presence',
+        description:
+          'We build modern websites, client portals, online platforms and digital products that combine high performance, great user experience and long-term reliability.',
+        points: ['Modern design', 'Fast performance', 'Ready to evolve'],
       },
       {
         id: 'ecommerce',
-        title: 'E-commerce Platforms',
+        title: 'Online Stores',
         description:
-          'Fast, conversion-focused online stores with robust catalog, checkout and order flows — engineered to stay quick and reliable as traffic and product range grow.',
-        points: ['Catalog & checkout', 'Payment-ready', 'Scales with demand'],
+          'We develop online stores and e-commerce platforms built for seamless shopping, efficient management and sustainable growth.',
+        points: ['More sales', 'Secure payments', 'Scalable solution'],
       },
       {
         id: 'integrations',
-        title: 'API & System Integrations',
+        title: 'Integrations & Automation',
         description:
-          'Connect ERPs, CRMs and third-party services into one coherent flow. We design resilient integrations with retries, idempotency and clear contracts — no brittle glue.',
-        points: ['REST & messaging', 'Resilient by design', 'Clear API contracts'],
+          'We connect systems, services and processes into one ecosystem that reduces manual work and improves business efficiency.',
+        points: ['Connected systems', 'Automated processes', 'Higher efficiency'],
       },
       {
-        id: 'payments',
-        title: 'Payment & Courier Integrations',
+        id: 'systems',
+        title: 'Business Systems & Internal Platforms',
         description:
-          'Secure payment gateways and courier logistics wired directly into your operations — from authorization and webhooks to label generation and shipment tracking.',
-        points: ['Secure payments', 'Courier logistics', 'Webhook automation'],
+          'We build solutions for managing, analyzing and optimizing processes - from admin panels to specialized business systems.',
+        points: ['Full control', 'Real data', 'Better decisions'],
       },
       {
-        id: 'microservices',
-        title: 'Microservices & Backend Architecture',
+        id: 'architecture',
+        title: 'Architecture & Long-term Growth',
         description:
-          'Event-driven, message-based systems built on RabbitMQ and a clean EventBus. Independently deployable services with strong boundaries and observability built in.',
-        points: ['Event-driven', 'Independently deployable', 'Cloud-ready'],
-      },
-      {
-        id: 'automation',
-        title: 'Admin Panels & Business Automation',
-        description:
-          'Operational dashboards and automation that remove manual work. Role-based admin panels, background jobs and workflows that give teams real control over their data.',
-        points: ['Role-based access', 'Workflow automation', 'Actionable dashboards'],
+          'We design with the future in mind, so systems stay stable, secure and ready to evolve as your needs grow.',
+        points: ['Reliable foundation', 'Security', 'Long-term value'],
       },
     ],
   },
@@ -481,46 +630,40 @@ const en: Dict = {
     titleStart: 'The difference is in the',
     titleHighlight: 'engineering',
     subtitle:
-      'Anyone can ship features. We build software that stays fast, secure and maintainable long after launch — the qualities that decide the real cost of ownership.',
+      'We build software that stays fast, secure and maintainable long after launch.',
     statLabel1: 'Code ownership handed to you',
-    statLabel2: 'Tolerance for technical debt',
-    statValue2: 'Zero',
+    statLabel2: 'no hidden compromises',
+    statValue2: 'Clear decisions',
     items: [
       {
         id: 'quality',
         title: 'Premium quality',
-        description:
-          'Engineering held to a high bar — reviewed, tested and documented. Software that feels considered in every detail, not rushed to a deadline.',
+        description: 'Reviewed, tested, documented - considered in every detail.',
       },
       {
         id: 'scalable',
         title: 'Scalable architecture',
-        description:
-          'Systems designed to grow. Clear boundaries, event-driven communication and stateless services that scale horizontally without rewrites.',
+        description: 'Systems designed to grow - without rewrites.',
       },
       {
-        id: 'clean',
-        title: 'Clean code',
-        description:
-          'Readable, consistent and intentional. Clean Architecture and DDD keep business logic isolated, so the codebase stays understandable as it grows.',
+        id: 'value',
+        title: 'Real business focus',
+        description: 'We start from your goal, not the tech.',
       },
       {
         id: 'performance',
         title: 'Performance-first',
-        description:
-          'High-performance .NET, efficient queries and thoughtful caching. We measure, profile and optimize where it actually matters.',
+        description: 'Fast, reliable performance even as load grows.',
       },
       {
         id: 'security',
         title: 'Security-focused',
-        description:
-          'Security treated as a requirement, not an afterthought — proper authentication, authorization, validation and safe handling of sensitive data.',
+        description: 'Security is a requirement, not an afterthought.',
       },
       {
         id: 'maintain',
         title: 'Long-term maintainability',
-        description:
-          'We build for the years after launch: clear structure, automated tests and CI/CD-ready delivery that keep the cost of change low.',
+        description: 'Clean structure and tests - a low cost of change.',
       },
     ],
   },
@@ -529,31 +672,107 @@ const en: Dict = {
     titleStart: 'A modern, proven',
     titleHighlight: 'technology foundation',
     subtitle:
-      'We choose technology for reliability and longevity — a focused stack we know deeply, applied with discipline rather than chasing trends.',
+      'Scalable, quality software with proven technologies - fast, secure and ready to grow.',
     items: [
-      { short: '.NET', name: '.NET / ASP.NET Core', description: 'High-performance backend runtime' },
-      { short: 'Vue', name: 'Vue 3', description: 'Reactive, composable frontend' },
-      { short: 'Q', name: 'Quasar', description: 'Enterprise-grade UI framework' },
-      { short: 'TS', name: 'TypeScript', description: 'Type-safe, scalable codebases' },
-      { short: 'SQL', name: 'SQL Server', description: 'Reliable relational data store' },
-      { short: 'PG', name: 'PostgreSQL', description: 'Advanced open-source database' },
-      { short: 'MQ', name: 'RabbitMQ', description: 'Resilient message broker' },
-      { short: '⬢', name: 'Docker', description: 'Containerized, portable delivery' },
+      {
+        short: '.NET',
+        name: '.NET / ASP.NET Core',
+        description: 'A fast, reliable backend that handles heavy load.',
+      },
+      {
+        short: 'Bl',
+        name: 'Blazor',
+        description: 'Interactive web in C# - one language across the team.',
+      },
+      {
+        short: 'Rz',
+        name: 'Razor',
+        description: 'Fast, server-rendered pages in .NET.',
+      },
+      {
+        short: 'Vue',
+        name: 'Vue 3',
+        description: 'A modern interface that feels fast and responsive.',
+      },
+      {
+        short: 'Re',
+        name: 'React',
+        description: 'A flexible, popular frontend for modern interfaces.',
+      },
+      {
+        short: 'Ng',
+        name: 'Angular',
+        description: 'A structured frontend for large, complex apps.',
+      },
+      {
+        short: 'Q',
+        name: 'Quasar',
+        description: 'Looks and works great on phone, tablet and desktop.',
+      },
+      {
+        short: 'TS',
+        name: 'TypeScript',
+        description: 'Fewer bugs and safer, more predictable code.',
+      },
+      {
+        short: 'SQL',
+        name: 'SQL Server',
+        description: 'Secure, dependable storage for your data.',
+      },
+      {
+        short: 'PG',
+        name: 'PostgreSQL',
+        description: 'A powerful database with no licensing costs.',
+      },
+      {
+        short: 'MQ',
+        name: 'RabbitMQ',
+        description: 'Parts of the system exchange data reliably, with nothing lost.',
+      },
+      {
+        short: 'Rd',
+        name: 'Redis',
+        description: 'Lightning-fast caching for quicker load times.',
+      },
+      {
+        short: '⬢',
+        name: 'Docker',
+        description: 'The same behaviour everywhere - from test to production.',
+      },
+      {
+        short: 'K8s',
+        name: 'Kubernetes',
+        description: 'Automatic scaling as your traffic grows.',
+      },
+      {
+        short: 'µ',
+        name: 'Microservices',
+        description: 'Built from independent parts that grow separately.',
+      },
+      {
+        short: 'API',
+        name: 'REST & API',
+        description: 'Easy to connect with other systems, apps and services.',
+      },
     ],
     marquee: [
       '.NET',
       'ASP.NET Core',
+      'Blazor',
+      'Razor',
       'Vue 3',
+      'React',
+      'Angular',
       'Quasar',
       'TypeScript',
       'SQL Server',
       'PostgreSQL',
       'RabbitMQ',
+      'Redis',
       'Docker',
-      'Clean Architecture',
-      'DDD',
+      'Kubernetes',
       'Microservices',
-      'Event-driven',
+      'REST API',
       'CI/CD',
     ],
   },
@@ -561,44 +780,83 @@ const en: Dict = {
     eyebrow: 'How we work',
     titleStart: 'A disciplined process,',
     titleHighlight: 'end to end',
-    subtitle:
-      'A transparent path from idea to production and beyond — every stage planned, communicated and built to a standard you can rely on.',
+    subtitle: 'A transparent path from idea to production - and beyond.',
     items: [
       {
         title: 'Discovery',
-        description:
-          'We map your domain, goals and constraints — turning a business problem into clear, prioritized requirements.',
+        description: 'We turn your goal into clear, prioritized requirements.',
       },
       {
         title: 'Architecture',
-        description:
-          'We design the system: boundaries, data model, integrations and scaling strategy, documented before a line of code.',
+        description: 'We design the system before a line of code.',
       },
       {
         title: 'UI / UX',
-        description:
-          'Interfaces designed for clarity and speed — interaction flows and visual design that fit how your users work.',
+        description: 'Interfaces designed for clarity and speed.',
       },
       {
         title: 'Development',
-        description:
-          'Iterative delivery with Clean Architecture, code review and automated tests. You see working software early and often.',
+        description: 'Iterative, with tests and code review.',
       },
       {
         title: 'Integration',
-        description:
-          'Payments, couriers, ERPs and external APIs wired in with resilient, well-tested connections and clear contracts.',
+        description: 'We wire in payments, couriers, ERPs and APIs.',
       },
       {
         title: 'Deployment',
-        description:
-          'Containerized, CI/CD-ready releases to cloud or on-prem — repeatable, observable and safe to ship.',
+        description: 'Containerized, CI/CD-ready releases.',
       },
       {
         title: 'Support',
-        description:
-          'Ongoing monitoring, maintenance and evolution. We stay invested in performance, security and long-term stability.',
+        description: 'Monitoring, maintenance and evolution after launch.',
       },
+    ],
+  },
+  audience: {
+    eyebrow: 'Who it’s for',
+    titleStart: 'Who ENIORA is',
+    titleHighlight: 'built for',
+    items: [
+      {
+        id: 'startups',
+        title: 'Startups',
+        desc: 'A fast start on a foundation ready to grow.',
+      },
+      {
+        id: 'smb',
+        title: 'Small & medium companies',
+        desc: 'Software that grows together with you.',
+      },
+      {
+        id: 'ecommerce',
+        title: 'Online stores',
+        desc: 'Fast, secure solutions for selling online.',
+      },
+      {
+        id: 'professionals',
+        title: 'Professionals & brands',
+        desc: 'Sites and platforms that present your business.',
+      },
+      {
+        id: 'multisystem',
+        title: 'Companies with multiple systems',
+        desc: 'We connect everything into one ecosystem.',
+      },
+      {
+        id: 'manual',
+        title: 'Businesses with manual processes',
+        desc: 'We automate the routine and save time.',
+      },
+    ],
+  },
+  boundaries: {
+    eyebrow: 'Transparency',
+    titleStart: 'What we',
+    titleHighlight: 'don’t do',
+    items: [
+      'We don’t sell ready-made templates as custom systems.',
+      'We don’t offer one-size-fits-all solutions for unique problems.',
+      'We don’t promise impossible deadlines just to start.',
     ],
   },
   showcase: {
@@ -606,45 +864,52 @@ const en: Dict = {
     titleStart: 'What ENIORA can',
     titleHighlight: 'build for you',
     subtitle:
-      'From customer-facing platforms to the systems that run quietly behind the scenes — a single partner for the software your business depends on.',
-    tag: 'Most requested',
+      'From small sites to complex systems - a solution for your needs, not a template.',
     items: [
       {
         id: 'store',
         title: 'Online Stores',
-        description:
-          'Complete e-commerce platforms with catalog, cart, checkout, payments and order management — fast, secure and ready to scale.',
-        featured: true,
+        description: 'Fast, secure e-commerce platforms.',
+      },
+      {
+        id: 'corporate',
+        title: 'Corporate Websites',
+        description: 'Polished websites that build trust.',
+      },
+      {
+        id: 'portfolio',
+        title: 'Portfolio Sites',
+        description: 'Stylish sites for your work and services.',
       },
       {
         id: 'system',
         title: 'Internal Business Systems',
-        description: 'Line-of-business applications that digitize and streamline core operations.',
+        description: 'Apps that simplify your day-to-day operations.',
       },
       {
         id: 'crm',
-        title: 'CRM-like Systems',
-        description: 'Customer, lead and relationship platforms tailored to your sales process.',
+        title: 'CRM Systems',
+        description: 'Customers, contacts and sales in one place.',
       },
       {
-        id: 'link',
+        id: 'integrations',
         title: 'System Integrations',
-        description: 'Reliable bridges between ERPs, CRMs, payment and courier services.',
+        description: 'We connect different systems to work as one.',
       },
       {
         id: 'dashboard',
         title: 'Dashboards & Reporting',
-        description: 'Real-time analytics and reporting that turn raw data into decisions.',
+        description: 'Real-time analytics for fast decisions.',
       },
       {
-        id: 'bot',
-        title: 'Automation Tools',
-        description: 'Background jobs and workflows that eliminate repetitive manual work.',
+        id: 'automation',
+        title: 'Automation',
+        description: 'We remove repetitive manual work.',
       },
       {
         id: 'api',
-        title: 'APIs & Services',
-        description: 'Well-documented, secure APIs and microservices other systems can trust.',
+        title: 'API platforms & integration layers',
+        description: 'Solid APIs and layers that connect systems.',
       },
     ],
   },
@@ -652,35 +917,47 @@ const en: Dict = {
     eyebrow: 'Start a project',
     titleStart: 'Let’s build something',
     titleHighlight: 'built to last',
-    subtitle:
-      'Tell us what you’re planning — a new platform, a critical integration, or a system that needs to scale. We’ll respond with a clear, honest assessment of how ENIORA can help.',
+    subtitle: 'Tell us briefly what you’re planning - we’ll reply with a clear, honest assessment.',
     details: [
-      { id: 'mail', label: 'Email', value: 'hello@eniora.dev' },
+      { id: 'phone', label: 'Phone', value: '0894 434 762', href: 'tel:+359894434762' },
+      {
+        id: 'viber',
+        label: 'Viber',
+        value: '0894 434 762',
+        href: 'viber://chat?number=%2B359894434762',
+      },
+      {
+        id: 'mail',
+        label: 'Email',
+        value: 'office.eniora@gmail.com',
+        href: 'mailto:office.eniora@gmail.com',
+      },
       { id: 'clock', label: 'Response time', value: 'Within 1 business day' },
       { id: 'location', label: 'Engagements', value: 'Remote · Worldwide' },
     ],
     nameLabel: 'Name',
-    namePlaceholder: 'Your full name',
+    namePlaceholder: 'Your name',
     emailLabel: 'Email',
     emailPlaceholder: 'you@company.com',
     companyLabel: 'Company',
     companyPlaceholder: 'Company name (optional)',
     messageLabel: 'Project details',
-    messagePlaceholder: 'Tell us about your project, goals and timeline…',
+    messagePlaceholder: 'Briefly about your project and goals…',
     submit: 'Send message',
-    note: 'We treat your information as confidential and never share it.',
+    sending: 'Sending…',
+    note: 'Your information stays confidential.',
     errName: 'Please tell us your name.',
     errEmailRequired: 'An email is required.',
     errEmailInvalid: 'Enter a valid email address.',
     errMessage: 'A few more details, please (10+ characters).',
+    errSend: 'Something went wrong. Please try again or email us directly.',
     successTitle: 'Message received',
     successText:
       'Thank you for reaching out to ENIORA. We’ll review your project and get back to you within one business day.',
     successAgain: 'Send another message',
   },
   footer: {
-    tagline:
-      'Enterprise software engineering — high-performance .NET systems, scalable architectures and modern web platforms, built to last.',
+    tagline: 'Custom software, built for long-term value, reliability and growth.',
     columns: [
       {
         title: 'Services',

@@ -7,12 +7,14 @@
   box-shadow: var(--shadow-sm);
   overflow: hidden;
   isolation: isolate;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease,
-    border-color 0.4s ease;
+  transform-style: preserve-3d;
+  transform: perspective(900px) translateY(var(--ty, 0)) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  transition: transform 0.2s ease, box-shadow 0.4s ease, border-color 0.4s ease;
 }
 
 .card:hover {
-  transform: translateY(-6px);
+  --ty: -6px;
   border-color: var(--border-strong);
   box-shadow: var(--shadow);
 }
@@ -37,20 +39,39 @@
   opacity: 1;
 }
 
-/* Top accent line revealed on hover */
+/* Rotating conic "light" that travels around the border on hover */
 .border {
   position: absolute;
-  inset: 0 0 auto 0;
+  inset: 0;
   z-index: 0;
-  height: 3px;
+  border-radius: inherit;
+  padding: 1.6px;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.4s ease;
-  background: var(--grad);
+  background: conic-gradient(
+    from var(--angle),
+    transparent 0deg,
+    var(--gold) 55deg,
+    var(--gold-strong) 90deg,
+    transparent 150deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
 }
 
 .card:hover .border {
   opacity: 1;
+  animation: borderSpin 4s linear infinite;
+}
+
+@keyframes borderSpin {
+  to {
+    --angle: 360deg;
+  }
 }
 
 .content {

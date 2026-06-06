@@ -1,8 +1,17 @@
 import type { ChangeEvent, ComponentType, FormEvent, SVGProps } from 'react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useI18n } from '../i18n/I18nContext'
+import { CodeBackdrop } from './CodeBackdrop'
 import { Reveal } from './Reveal'
-import { IconArrowRight, IconCheck, IconClock, IconLocation, IconMail } from './icons'
+import {
+  IconArrowRight,
+  IconCheck,
+  IconClock,
+  IconLocation,
+  IconMail,
+  IconPhone,
+  IconViber,
+} from './icons'
 import styles from './Contact.module.css'
 
 interface FormState {
@@ -15,8 +24,17 @@ interface FormState {
 const empty: FormState = { name: '', email: '', company: '', message: '' }
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+// Free, serverless email delivery via Web3Forms. The access key is public by
+// design — it only allows sending to the email registered with Web3Forms.
+const WEB3FORMS_KEY = '91125d36-c8e8-4b1c-866f-5095c546e151'
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit'
+
+type Status = 'idle' | 'sending' | 'sent' | 'error'
+
 type IconComponent = ComponentType<SVGProps<SVGSVGElement>>
 const detailIcons: Record<string, IconComponent> = {
+  phone: IconPhone,
+  viber: IconViber,
   mail: IconMail,
   clock: IconClock,
   location: IconLocation,
@@ -26,7 +44,8 @@ export function Contact() {
   const { t } = useI18n()
   const [form, setForm] = useState<FormState>(empty)
   const [errors, setErrors] = useState<Partial<FormState>>({})
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState<Status>('idle')
+  const botRef = useRef<HTMLInputElement>(null)
 
   function handleChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     const { name, value } = event.target
@@ -34,6 +53,7 @@ export function Contact() {
     if (errors[name as keyof FormState]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }))
     }
+    if (status === 'error') setStatus('idle')
   }
 
   function validate(): boolean {
@@ -46,18 +66,47 @@ export function Contact() {
     return Object.keys(next).length === 0
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!validate()) return
-    // No backend wired in this template — surface a success state locally.
-    // Replace with a POST to your API / email service when integrating.
-    setSent(true)
-    setForm(empty)
+    // Honeypot: if a bot filled the hidden field, silently drop it.
+    if (botRef.current?.value) {
+      setStatus('sent')
+      setForm(empty)
+      return
+    }
+
+    setStatus('sending')
+    try {
+      const res = await fetch(WEB3FORMS_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `Ново запитване от сайта ENIORA — ${form.name}`,
+          from_name: 'ENIORA website',
+          name: form.name,
+          email: form.email,
+          company: form.company || '—',
+          message: form.message,
+        }),
+      })
+      const data = (await res.json()) as { success?: boolean }
+      if (data.success) {
+        setStatus('sent')
+        setForm(empty)
+      } else {
+        setStatus('error')
+      }
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
     <section id="contact" className={`section ${styles.section}`}>
-      <div className="container">
+      <CodeBackdrop />
+      <div className={`container ${styles.inner}`}>
         <div className={styles.layout}>
           <Reveal className={styles.intro}>
             <span className="eyebrow">{t.contact.eyebrow}</span>
@@ -76,7 +125,13 @@ export function Contact() {
                     </span>
                     <span className={styles.detailText}>
                       <span className={styles.detailLabel}>{detail.label}</span>
-                      <span className={styles.detailValue}>{detail.value}</span>
+                      {detail.href ? (
+                        <a className={styles.detailValue} href={detail.href}>
+                          {detail.value}
+                        </a>
+                      ) : (
+                        <span className={styles.detailValue}>{detail.value}</span>
+                      )}
                     </span>
                   </li>
                 )
@@ -85,19 +140,28 @@ export function Contact() {
           </Reveal>
 
           <Reveal className={styles.formWrap} delay={80}>
-            {sent ? (
+            {status === 'sent' ? (
               <div className={styles.success} role="status">
                 <span className={styles.successIcon}>
                   <IconCheck width={28} height={28} />
                 </span>
                 <h3 className={styles.successTitle}>{t.contact.successTitle}</h3>
                 <p className={styles.successText}>{t.contact.successText}</p>
-                <button type="button" className="btn btn-ghost" onClick={() => setSent(false)}>
+                <button type="button" className="btn btn-ghost" onClick={() => setStatus('idle')}>
                   {t.contact.successAgain}
                 </button>
               </div>
             ) : (
               <form className={styles.form} onSubmit={handleSubmit} noValidate>
+                <input
+                  ref={botRef}
+                  type="text"
+                  name="botcheck"
+                  className={styles.hp}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
                 <div className={styles.row}>
                   <Field
                     id="name"
@@ -144,8 +208,20 @@ export function Contact() {
                   {errors.message && <span className={styles.errorMsg}>{errors.message}</span>}
                 </div>
 
-                <button type="submit" className={`btn btn-primary ${styles.submit}`}>
-                  {t.contact.submit} <IconArrowRight width={18} height={18} />
+                {status === 'error' && <p className={styles.formError}>{t.contact.errSend}</p>}
+
+                <button
+                  type="submit"
+                  className={`btn btn-primary ${styles.submit}`}
+                  disabled={status === 'sending'}
+                >
+                  {status === 'sending' ? (
+                    t.contact.sending
+                  ) : (
+                    <>
+                      {t.contact.submit} <IconArrowRight width={18} height={18} />
+                    </>
+                  )}
                 </button>
                 <p className={styles.note}>{t.contact.note}</p>
               </form>

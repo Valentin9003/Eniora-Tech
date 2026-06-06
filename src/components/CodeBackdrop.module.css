@@ -1,0 +1,47 @@
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.token {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--size, 3rem);
+  line-height: 1;
+  color: var(--gold-strong);
+  opacity: 0.16;
+  white-space: nowrap;
+  user-select: none;
+  text-shadow: 0 0 26px rgba(218, 177, 62, 0.5);
+  transform: rotate(var(--rot, 0deg));
+  animation-name: codeFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes codeFloat {
+  0% {
+    transform: translate(0, 0) rotate(var(--rot, 0deg));
+    opacity: 0.12;
+  }
+  50% {
+    transform: translate(10px, -42px) rotate(var(--rot, 0deg));
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate(0, 0) rotate(var(--rot, 0deg));
+    opacity: 0.12;
+  }
+}
+
+@media (max-width: 760px) {
+  .token {
+    font-size: 1.9rem;
+    text-shadow: 0 0 16px rgba(218, 177, 62, 0.45);
+  }
+}

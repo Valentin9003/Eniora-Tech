@@ -1,15 +1,12 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { ViteReactSSG } from 'vite-react-ssg/single-page'
 import App from './App'
 import { I18nProvider } from './i18n/I18nContext'
 import './styles/global.css'
 
-const container = document.getElementById('root')
-if (!container) {
-  throw new Error('Root element #root was not found in the document.')
-}
-
-createRoot(container).render(
+// Static-site generation: the page is pre-rendered to HTML at build time
+// (great for SEO) and hydrated in the browser.
+export const createRoot = ViteReactSSG(
   <StrictMode>
     <I18nProvider>
       <App />

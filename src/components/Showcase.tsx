@@ -5,9 +5,11 @@ import { SpotlightCard } from './SpotlightCard'
 import {
   IconApi,
   IconBot,
+  IconCode,
   IconCrm,
   IconDashboard,
-  IconLink,
+  IconIntegration,
+  IconSpark,
   IconStore,
   IconSystem,
 } from './icons'
@@ -17,11 +19,13 @@ type IconComponent = ComponentType<SVGProps<SVGSVGElement>>
 
 const icons: Record<string, IconComponent> = {
   store: IconStore,
-  system: IconSystem,
+  corporate: IconSystem,
+  portfolio: IconSpark,
+  system: IconCode,
   crm: IconCrm,
-  link: IconLink,
+  integrations: IconIntegration,
   dashboard: IconDashboard,
-  bot: IconBot,
+  automation: IconBot,
   api: IconApi,
 }
 
@@ -29,8 +33,9 @@ export function Showcase() {
   const { t } = useI18n()
 
   return (
-    <section id="work" className="section">
-      <div className="container">
+    <section id="work" className={`section ${styles.section}`}>
+      <span className={styles.mesh} aria-hidden="true" />
+      <div className={`container ${styles.inner}`}>
         <Reveal className="section-head center">
           <span className="eyebrow">{t.showcase.eyebrow}</span>
           <h2 className="section-title">
@@ -43,18 +48,13 @@ export function Showcase() {
           {t.showcase.items.map((item, index) => {
             const Icon = icons[item.id] ?? IconStore
             return (
-              <Reveal
-                key={item.id}
-                delay={index * 60}
-                className={item.featured ? styles.featuredCell : undefined}
-              >
+              <Reveal key={item.id} delay={index * 50}>
                 <SpotlightCard>
                   <span className={styles.icon}>
                     <Icon />
                   </span>
                   <h3 className={styles.title}>{item.title}</h3>
                   <p className={styles.text}>{item.description}</p>
-                  {item.featured && <span className={styles.tag}>{t.showcase.tag}</span>}
                 </SpotlightCard>
               </Reveal>
             )

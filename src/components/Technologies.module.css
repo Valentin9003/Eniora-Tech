@@ -1,6 +1,21 @@
+.section {
+  position: relative;
+  overflow: hidden;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.marquees {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
 .marquee {
   position: relative;
-  margin-bottom: 44px;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
@@ -13,6 +28,11 @@
   animation: scroll 38s linear infinite;
 }
 
+.trackReverse {
+  animation-direction: reverse;
+  animation-duration: 32s;
+}
+
 .marquee:hover .track {
   animation-play-state: paused;
 }
@@ -20,14 +40,21 @@
 .chip {
   flex-shrink: 0;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.96rem;
   font-weight: 500;
   color: var(--text-soft);
-  padding: 9px 18px;
+  padding: 13px 24px;
   border-radius: 999px;
   background: var(--surface);
   border: 1px solid var(--border);
   white-space: nowrap;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.chip:hover {
+  color: var(--gold-deep);
+  border-color: var(--border-strong);
+  background: var(--grad-soft);
 }
 
 @keyframes scroll {
@@ -75,6 +102,12 @@
   color: var(--gold-deep);
   background: var(--grad-soft);
   border: 1px solid var(--border-strong);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.card:hover .badge {
+  transform: translateY(-2px) scale(1.08);
+  box-shadow: 0 10px 22px -10px rgba(218, 177, 62, 0.7);
 }
 
 .name {

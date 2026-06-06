@@ -69,15 +69,18 @@ export function Navbar() {
           </a>
         </div>
 
-        <button
-          type="button"
-          className={styles.menuBtn}
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <IconClose /> : <IconMenu />}
-        </button>
+        <div className={styles.mobileActions}>
+          <LanguageToggle />
+          <button
+            type="button"
+            className={styles.menuBtn}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <IconClose /> : <IconMenu />}
+          </button>
+        </div>
       </nav>
 
       <div className={[styles.mobilePanel, open ? styles.mobileOpen : ''].filter(Boolean).join(' ')}>
@@ -91,7 +94,6 @@ export function Navbar() {
           ))}
         </ul>
         <div className={styles.mobileFooter}>
-          <LanguageToggle />
           <a href="#contact" className="btn btn-primary" onClick={() => setOpen(false)}>
             {t.nav.startProject}
           </a>
