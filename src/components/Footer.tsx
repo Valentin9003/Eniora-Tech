@@ -1,5 +1,5 @@
 import { useI18n } from '../i18n/I18nContext'
-import { IconGithub, IconLinkedin, IconMail, IconPhone, IconViber } from './icons'
+import { IconLinkedin, IconMail, IconPhone, IconViber } from './icons'
 import { Logo } from './Logo'
 import styles from './Footer.module.css'
 
@@ -38,10 +38,13 @@ export function Footer() {
               >
                 <IconMail width={20} height={20} />
               </a>
-              <a className={styles.social} href="#top" aria-label="ENIORA on GitHub">
-                <IconGithub width={20} height={20} />
-              </a>
-              <a className={styles.social} href="#top" aria-label="ENIORA on LinkedIn">
+              {/* LinkedIn — скрит за момента; махни style-а, за да го покажеш */}
+              <a
+                className={styles.social}
+                href="#top"
+                aria-label="ENIORA on LinkedIn"
+                style={{ display: 'none' }}
+              >
                 <IconLinkedin width={20} height={20} />
               </a>
             </div>

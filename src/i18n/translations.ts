@@ -525,7 +525,7 @@ const bg: Dict = {
       {
         title: 'Услуги',
         links: [
-          { label: 'Custom софтуер', href: '#services' },
+          { label: 'Софтуер по поръчка', href: '#services' },
           { label: 'E-commerce', href: '#services' },
           { label: 'Интеграции', href: '#services' },
           { label: 'Микроуслуги', href: '#services' },
