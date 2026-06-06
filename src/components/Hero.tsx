@@ -31,6 +31,7 @@ export function Hero() {
         </h1>
 
         <p className={styles.lead}>{t.hero.lead}</p>
+        <p className={styles.lead2}>{t.hero.lead2}</p>
 
         <div className={styles.ctas}>
           <Magnetic>

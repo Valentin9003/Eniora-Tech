@@ -14,6 +14,7 @@ export interface Dict {
     titleStart: string
     titleHighlight: string
     lead: string
+    lead2: string
     ctaStart: string
     ctaServices: string
     badge: string
@@ -115,10 +116,11 @@ const bg: Dict = {
     startProject: 'Започни проект',
   },
   hero: {
-    eyebrow: 'Премиум софтуерен инженеринг за бизнеси, които искат стабилност',
-    titleStart: 'Изграждаме софтуер, който',
-    titleHighlight: 'работи под напрежение',
-    lead: 'Проектираме и изграждаме високопроизводителни .NET системи, мащабируеми архитектури и модерни уеб платформи — стабилни, сигурни и готови да растат.',
+    eyebrow: 'Софтуер, проектиран да расте заедно с бизнеса ви.',
+    titleStart: 'Изграждаме архитектури, създадени да издържат',
+    titleHighlight: 'там, където други достигат границите си',
+    lead: 'Изграждаме софтуер, който пасва на бизнеса ви от първия ден, вместо да ви принуждава да се съобразявате с него.',
+    lead2: 'Всеки проект е разработен изцяло със собствен програмен код, създаден според вашите нужди, процеси и цели — без готови шаблони и ограниченията на универсалните решения.',
     ctaStart: 'Започни проект',
     ctaServices: 'Виж услугите',
     badge: 'Проектиран за продукция',
@@ -516,10 +518,11 @@ const en: Dict = {
     startProject: 'Start a Project',
   },
   hero: {
-    eyebrow: 'Premium software engineering for businesses that want stability',
-    titleStart: 'We engineer software that',
-    titleHighlight: 'performs under pressure',
-    lead: 'We design and build high-performance .NET systems, scalable architectures and modern web platforms — stable, secure and ready to grow.',
+    eyebrow: 'Software designed to grow with your business.',
+    titleStart: 'We build architectures designed to endure',
+    titleHighlight: 'where others hit their limits',
+    lead: 'We build software that fits your business from day one, instead of forcing you to adapt to it.',
+    lead2: 'Every project is developed entirely with its own custom code, created around your needs, processes and goals — with no ready-made templates and none of the limits of one-size-fits-all solutions.',
     ctaStart: 'Start a Project',
     ctaServices: 'View Services',
     badge: 'Production-grade by design',
