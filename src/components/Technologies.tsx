@@ -40,20 +40,6 @@ export function Technologies() {
             </div>
           </div>
         </div>
-
-        <div className={styles.grid}>
-          {t.tech.items.map((tech, index) => (
-            <Reveal key={tech.name} delay={index * 50}>
-              <article className={styles.card}>
-                <span className={styles.badge} aria-hidden="true">
-                  {tech.short}
-                </span>
-                <h3 className={styles.name}>{tech.name}</h3>
-                <p className={styles.desc}>{tech.description}</p>
-              </article>
-            </Reveal>
-          ))}
-        </div>
       </div>
     </section>
   )

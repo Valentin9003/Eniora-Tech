@@ -29,6 +29,24 @@
   line-height: 1.65;
 }
 
+.phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--gold-deep);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.phone:hover {
+  color: var(--gold);
+  transform: translateX(2px);
+}
+
 .socials {
   margin-top: 22px;
   display: flex;

@@ -66,6 +66,11 @@
   font-size: 0.98rem;
   font-weight: 500;
   color: var(--text);
+  transition: color 0.2s ease;
+}
+
+.detailValue:hover {
+  color: var(--gold-deep);
 }
 
 /* ------------------------------------------------------------- Form */

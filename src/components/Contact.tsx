@@ -3,7 +3,15 @@ import { useState } from 'react'
 import { useI18n } from '../i18n/I18nContext'
 import { CodeBackdrop } from './CodeBackdrop'
 import { Reveal } from './Reveal'
-import { IconArrowRight, IconCheck, IconClock, IconLocation, IconMail } from './icons'
+import {
+  IconArrowRight,
+  IconCheck,
+  IconClock,
+  IconLocation,
+  IconMail,
+  IconPhone,
+  IconViber,
+} from './icons'
 import styles from './Contact.module.css'
 
 interface FormState {
@@ -18,6 +26,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 type IconComponent = ComponentType<SVGProps<SVGSVGElement>>
 const detailIcons: Record<string, IconComponent> = {
+  phone: IconPhone,
+  viber: IconViber,
   mail: IconMail,
   clock: IconClock,
   location: IconLocation,
@@ -78,7 +88,13 @@ export function Contact() {
                     </span>
                     <span className={styles.detailText}>
                       <span className={styles.detailLabel}>{detail.label}</span>
-                      <span className={styles.detailValue}>{detail.value}</span>
+                      {detail.href ? (
+                        <a className={styles.detailValue} href={detail.href}>
+                          {detail.value}
+                        </a>
+                      ) : (
+                        <span className={styles.detailValue}>{detail.value}</span>
+                      )}
                     </span>
                   </li>
                 )

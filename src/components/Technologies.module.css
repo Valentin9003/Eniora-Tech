@@ -11,8 +11,7 @@
 .marquees {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-bottom: 44px;
+  gap: 18px;
 }
 
 .marquee {
@@ -41,10 +40,10 @@
 .chip {
   flex-shrink: 0;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.96rem;
   font-weight: 500;
   color: var(--text-soft);
-  padding: 9px 18px;
+  padding: 13px 24px;
   border-radius: 999px;
   background: var(--surface);
   border: 1px solid var(--border);

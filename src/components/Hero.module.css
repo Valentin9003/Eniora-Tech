@@ -64,6 +64,13 @@
   }
 }
 
+.eyebrow {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 0.84rem;
+  max-width: 90vw;
+}
+
 .title {
   margin-top: 26px;
   max-width: 16ch;

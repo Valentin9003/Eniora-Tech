@@ -24,7 +24,7 @@ export function Hero() {
       </div>
 
       <div className={`container ${styles.inner}`}>
-        <span className="eyebrow">{t.hero.eyebrow}</span>
+        <span className={`eyebrow ${styles.eyebrow}`}>{t.hero.eyebrow}</span>
 
         <h1 className={styles.title}>
           {t.hero.titleStart} <span className="grad">{t.hero.titleHighlight}</span>.
