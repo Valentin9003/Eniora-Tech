@@ -314,6 +314,49 @@ textarea {
   }
 }
 
+/* Reaction when the falling star crashes into the CTA — blink black-yellow */
+.cta-hit {
+  animation: ctaHit 0.9s ease;
+}
+
+@keyframes ctaHit {
+  0% {
+    transform: scale(1);
+    background: var(--grad);
+    color: var(--ink);
+  }
+  10% {
+    transform: translateY(2px) scale(0.95);
+    box-shadow: 0 0 0 8px rgba(218, 177, 62, 0.5), 0 14px 34px -14px rgba(184, 144, 42, 0.9);
+  }
+  20% {
+    background: #16161a;
+    color: #ffd24a;
+  }
+  35% {
+    background: #ffd24a;
+    color: #16161a;
+    transform: translateY(-4px) scale(1.05);
+  }
+  50% {
+    background: #16161a;
+    color: #ffd24a;
+  }
+  65% {
+    background: #ffd24a;
+    color: #16161a;
+  }
+  80% {
+    background: #16161a;
+    color: #ffd24a;
+  }
+  100% {
+    transform: scale(1);
+    background: var(--grad);
+    color: var(--ink);
+  }
+}
+
 .btn-ghost {
   color: var(--text);
   background: var(--bg);

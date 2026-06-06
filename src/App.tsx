@@ -10,12 +10,14 @@ import { Boundaries } from './components/Boundaries'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 import { ScrollProgress } from './components/ScrollProgress'
+import { FallingStar } from './components/FallingStar'
 
 export default function App() {
   return (
     <>
       <div className="ambient" aria-hidden="true" />
       <ScrollProgress />
+      <FallingStar />
       <Navbar />
       <main>
         <Hero />

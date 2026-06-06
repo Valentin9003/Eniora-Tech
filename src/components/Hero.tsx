@@ -34,7 +34,7 @@ export function Hero() {
 
         <div className={styles.ctas}>
           <Magnetic>
-            <a href="#contact" className="btn btn-primary">
+            <a href="#contact" id="start-project-cta" className="btn btn-primary">
               {t.hero.ctaStart} <IconArrowRight width={18} height={18} />
             </a>
           </Magnetic>
