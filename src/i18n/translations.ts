@@ -125,9 +125,12 @@ const bg: Dict = {
     ctaServices: 'Виж услугите',
     badge: 'Проектиран за продукция',
     stats: [
-      { value: 'Clean Architecture', label: 'DDD и слоеста архитектура по подразбиране' },
-      { value: 'Event-driven', label: 'Съобщения и микроуслуги' },
-      { value: '99.9%', label: 'Доставка, ориентирана към ъптайм' },
+      { value: 'Собствено решение', label: 'Софтуер, който се развива заедно с бизнеса ви.' },
+      { value: 'Пълен контрол', label: 'Съобразено с начина, по който работите.' },
+      {
+        value: 'Стабилност без компромиси',
+        label: 'Проектирано за високи изисквания и реално натоварване.',
+      },
     ],
   },
   services: {
@@ -527,9 +530,12 @@ const en: Dict = {
     ctaServices: 'View Services',
     badge: 'Production-grade by design',
     stats: [
-      { value: 'Clean Architecture', label: 'DDD & layered by default' },
-      { value: 'Event-driven', label: 'Messaging & microservices' },
-      { value: '99.9%', label: 'Uptime-oriented delivery' },
+      { value: 'Your own solution', label: 'Software that evolves with your business.' },
+      { value: 'Full control', label: 'Tailored to the way you work.' },
+      {
+        value: 'Stability without compromise',
+        label: 'Built for high demands and real load.',
+      },
     ],
   },
   services: {
