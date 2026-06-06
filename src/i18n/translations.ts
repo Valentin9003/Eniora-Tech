@@ -81,6 +81,8 @@ export interface Dict {
     namePlaceholder: string
     emailLabel: string
     emailPlaceholder: string
+    phoneLabel: string
+    phonePlaceholder: string
     companyLabel: string
     companyPlaceholder: string
     messageLabel: string
@@ -91,6 +93,8 @@ export interface Dict {
     errName: string
     errEmailRequired: string
     errEmailInvalid: string
+    errPhone: string
+    errPhoneInvalid: string
     errMessage: string
     errSend: string
     errLimit: string
@@ -499,6 +503,8 @@ const bg: Dict = {
     namePlaceholder: 'Вашето име',
     emailLabel: 'Имейл',
     emailPlaceholder: 'you@company.com',
+    phoneLabel: 'Телефон',
+    phonePlaceholder: '08XX XXX XXX',
     companyLabel: 'Компания',
     companyPlaceholder: 'Име на компанията (по избор)',
     messageLabel: 'Детайли за проекта',
@@ -509,6 +515,8 @@ const bg: Dict = {
     errName: 'Моля, въведете името си.',
     errEmailRequired: 'Имейлът е задължителен.',
     errEmailInvalid: 'Въведете валиден имейл адрес.',
+    errPhone: 'Моля, въведете телефон.',
+    errPhoneInvalid: 'Въведете валиден телефонен номер.',
     errMessage: 'Още малко детайли, моля (поне 10 символа).',
     errSend: 'Нещо се обърка. Опитайте пак или ни пишете директно на имейл.',
     errLimit: 'Достигнахте лимита за съобщения от този браузър. Опитайте по-късно или ни пишете директно на телефон/имейл.',
@@ -524,9 +532,11 @@ const bg: Dict = {
         title: 'Услуги',
         links: [
           { label: 'Софтуер по поръчка', href: '#services' },
-          { label: 'E-commerce', href: '#services' },
-          { label: 'Интеграции', href: '#services' },
-          { label: 'Микроуслуги', href: '#services' },
+          { label: 'Уеб платформи', href: '#services' },
+          { label: 'Онлайн магазини', href: '#services' },
+          { label: 'Интеграции и автоматизация', href: '#services' },
+          { label: 'Бизнес системи', href: '#services' },
+          { label: 'Архитектура и развитие', href: '#services' },
         ],
       },
       {
@@ -937,6 +947,8 @@ const en: Dict = {
     namePlaceholder: 'Your name',
     emailLabel: 'Email',
     emailPlaceholder: 'you@company.com',
+    phoneLabel: 'Phone',
+    phonePlaceholder: '+359 ...',
     companyLabel: 'Company',
     companyPlaceholder: 'Company name (optional)',
     messageLabel: 'Project details',
@@ -947,6 +959,8 @@ const en: Dict = {
     errName: 'Please tell us your name.',
     errEmailRequired: 'An email is required.',
     errEmailInvalid: 'Enter a valid email address.',
+    errPhone: 'Please enter a phone number.',
+    errPhoneInvalid: 'Enter a valid phone number.',
     errMessage: 'A few more details, please (10+ characters).',
     errSend: 'Something went wrong. Please try again or email us directly.',
     errLimit: 'You’ve reached the message limit from this browser. Please try later or contact us by phone/email.',
@@ -962,9 +976,11 @@ const en: Dict = {
         title: 'Services',
         links: [
           { label: 'Custom Software', href: '#services' },
-          { label: 'E-commerce', href: '#services' },
-          { label: 'Integrations', href: '#services' },
-          { label: 'Microservices', href: '#services' },
+          { label: 'Web Platforms', href: '#services' },
+          { label: 'Online Stores', href: '#services' },
+          { label: 'Integrations & Automation', href: '#services' },
+          { label: 'Business Systems', href: '#services' },
+          { label: 'Architecture & Growth', href: '#services' },
         ],
       },
       {

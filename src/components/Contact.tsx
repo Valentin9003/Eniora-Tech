@@ -17,12 +17,21 @@ import styles from './Contact.module.css'
 interface FormState {
   name: string
   email: string
+  phone: string
   company: string
   message: string
 }
 
-const empty: FormState = { name: '', email: '', company: '', message: '' }
+const empty: FormState = { name: '', email: '', phone: '', company: '', message: '' }
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+// Lenient phone check — accepts mobile & landline, BG or international, so it
+// never blocks a real visitor. Allows digits, spaces, +, -, () and 6–15 digits.
+const PHONE_RE = /^[+()\d\s-]{6,}$/
+function isValidPhone(value: string): boolean {
+  const digits = value.replace(/\D/g, '')
+  return PHONE_RE.test(value.trim()) && digits.length >= 6 && digits.length <= 15
+}
 
 // Free, serverless email delivery via Web3Forms. The access key is public by
 // design — it only allows sending to the email registered with Web3Forms.
@@ -89,6 +98,8 @@ export function Contact() {
     if (!form.name.trim()) next.name = t.contact.errName
     if (!form.email.trim()) next.email = t.contact.errEmailRequired
     else if (!EMAIL_RE.test(form.email)) next.email = t.contact.errEmailInvalid
+    if (!form.phone.trim()) next.phone = t.contact.errPhone
+    else if (!isValidPhone(form.phone)) next.phone = t.contact.errPhoneInvalid
     if (form.message.trim().length < 10) next.message = t.contact.errMessage
     setErrors(next)
     return Object.keys(next).length === 0
@@ -117,11 +128,12 @@ export function Contact() {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `Ново запитване от сайта ENIORA — ${form.name}`,
+          subject: `Ново запитване от сайта ENIORA - ${form.name}`,
           from_name: 'ENIORA website',
           name: form.name,
           email: form.email,
-          company: form.company || '—',
+          phone: form.phone,
+          company: form.company || '-',
           message: form.message,
         }),
       })
@@ -217,13 +229,24 @@ export function Contact() {
                   />
                 </div>
 
-                <Field
-                  id="company"
-                  label={t.contact.companyLabel}
-                  placeholder={t.contact.companyPlaceholder}
-                  value={form.company}
-                  onChange={handleChange}
-                />
+                <div className={styles.row}>
+                  <Field
+                    id="phone"
+                    label={t.contact.phoneLabel}
+                    type="tel"
+                    placeholder={t.contact.phonePlaceholder}
+                    value={form.phone}
+                    error={errors.phone}
+                    onChange={handleChange}
+                  />
+                  <Field
+                    id="company"
+                    label={t.contact.companyLabel}
+                    placeholder={t.contact.companyPlaceholder}
+                    value={form.company}
+                    onChange={handleChange}
+                  />
+                </div>
 
                 <div className={styles.field}>
                   <label htmlFor="message" className={styles.label}>
