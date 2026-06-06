@@ -93,6 +93,7 @@ export interface Dict {
     errEmailInvalid: string
     errMessage: string
     errSend: string
+    errLimit: string
     successTitle: string
     successText: string
     successAgain: string
@@ -512,6 +513,7 @@ const bg: Dict = {
     errEmailInvalid: 'Въведете валиден имейл адрес.',
     errMessage: 'Още малко детайли, моля (поне 10 символа).',
     errSend: 'Нещо се обърка. Опитайте пак или ни пишете директно на имейл.',
+    errLimit: 'Достигнахте лимита за съобщения от този браузър. Опитайте по-късно или ни пишете директно на телефон/имейл.',
     successTitle: 'Съобщението е получено',
     successText:
       'Благодарим, че се свързахте с ENIORA. Ще прегледаме проекта ви и ще отговорим до един работен ден.',
@@ -951,6 +953,7 @@ const en: Dict = {
     errEmailInvalid: 'Enter a valid email address.',
     errMessage: 'A few more details, please (10+ characters).',
     errSend: 'Something went wrong. Please try again or email us directly.',
+    errLimit: 'You’ve reached the message limit from this browser. Please try later or contact us by phone/email.',
     successTitle: 'Message received',
     successText:
       'Thank you for reaching out to ENIORA. We’ll review your project and get back to you within one business day.',

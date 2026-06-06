@@ -29,7 +29,35 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const WEB3FORMS_KEY = '91125d36-c8e8-4b1c-866f-5095c546e151'
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit'
 
-type Status = 'idle' | 'sending' | 'sent' | 'error'
+// Lightweight client-side rate limit: max 2 sends per 24h per browser.
+// Deters casual abuse so a bot can't burn the free email quota. (Not real
+// security — for that, enable a captcha in the Web3Forms dashboard.)
+const RATE_KEY = 'eniora_contact_submits'
+const RATE_LIMIT = 2
+const RATE_WINDOW = 24 * 60 * 60 * 1000
+
+function getRecentSubmits(): number[] {
+  try {
+    const raw = localStorage.getItem(RATE_KEY)
+    const arr = raw ? (JSON.parse(raw) as number[]) : []
+    const cutoff = Date.now() - RATE_WINDOW
+    return arr.filter((time) => time > cutoff)
+  } catch {
+    return []
+  }
+}
+
+function recordSubmit() {
+  try {
+    const recent = getRecentSubmits()
+    recent.push(Date.now())
+    localStorage.setItem(RATE_KEY, JSON.stringify(recent))
+  } catch {
+    /* ignore storage errors */
+  }
+}
+
+type Status = 'idle' | 'sending' | 'sent' | 'error' | 'limited'
 
 type IconComponent = ComponentType<SVGProps<SVGSVGElement>>
 const detailIcons: Record<string, IconComponent> = {
@@ -76,6 +104,12 @@ export function Contact() {
       return
     }
 
+    // Rate limit: max RATE_LIMIT submissions per 24h from this browser.
+    if (getRecentSubmits().length >= RATE_LIMIT) {
+      setStatus('limited')
+      return
+    }
+
     setStatus('sending')
     try {
       const res = await fetch(WEB3FORMS_ENDPOINT, {
@@ -93,6 +127,7 @@ export function Contact() {
       })
       const data = (await res.json()) as { success?: boolean }
       if (data.success) {
+        recordSubmit()
         setStatus('sent')
         setForm(empty)
       } else {
@@ -209,6 +244,7 @@ export function Contact() {
                 </div>
 
                 {status === 'error' && <p className={styles.formError}>{t.contact.errSend}</p>}
+                {status === 'limited' && <p className={styles.formError}>{t.contact.errLimit}</p>}
 
                 <button
                   type="submit"
