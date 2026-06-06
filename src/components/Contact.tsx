@@ -18,11 +18,10 @@ interface FormState {
   name: string
   email: string
   phone: string
-  company: string
   message: string
 }
 
-const empty: FormState = { name: '', email: '', phone: '', company: '', message: '' }
+const empty: FormState = { name: '', email: '', phone: '', message: '' }
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 // Lenient phone check — accepts mobile & landline, BG or international, so it
@@ -93,14 +92,33 @@ export function Contact() {
     if (status === 'error') setStatus('idle')
   }
 
+  function fieldError(field: keyof FormState, value: string): string | undefined {
+    const v = value.trim()
+    switch (field) {
+      case 'name':
+        return v ? undefined : t.contact.errName
+      case 'email':
+        return !v
+          ? t.contact.errEmailRequired
+          : EMAIL_RE.test(v)
+            ? undefined
+            : t.contact.errEmailInvalid
+      case 'phone':
+        return !v ? t.contact.errPhone : isValidPhone(v) ? undefined : t.contact.errPhoneInvalid
+      case 'message':
+        return v.length < 10 ? t.contact.errMessage : undefined
+      default:
+        return undefined // company is optional
+    }
+  }
+
   function validate(): boolean {
+    const required: (keyof FormState)[] = ['name', 'email', 'phone', 'message']
     const next: Partial<FormState> = {}
-    if (!form.name.trim()) next.name = t.contact.errName
-    if (!form.email.trim()) next.email = t.contact.errEmailRequired
-    else if (!EMAIL_RE.test(form.email)) next.email = t.contact.errEmailInvalid
-    if (!form.phone.trim()) next.phone = t.contact.errPhone
-    else if (!isValidPhone(form.phone)) next.phone = t.contact.errPhoneInvalid
-    if (form.message.trim().length < 10) next.message = t.contact.errMessage
+    for (const field of required) {
+      const err = fieldError(field, form[field])
+      if (err) next[field] = err
+    }
     setErrors(next)
     return Object.keys(next).length === 0
   }
@@ -133,7 +151,6 @@ export function Contact() {
           name: form.name,
           email: form.email,
           phone: form.phone,
-          company: form.company || '-',
           message: form.message,
         }),
       })
@@ -216,8 +233,7 @@ export function Contact() {
                     placeholder={t.contact.namePlaceholder}
                     value={form.name}
                     error={errors.name}
-                    onChange={handleChange}
-                  />
+                    onChange={handleChange}                  />
                   <Field
                     id="email"
                     label={t.contact.emailLabel}
@@ -225,28 +241,18 @@ export function Contact() {
                     placeholder={t.contact.emailPlaceholder}
                     value={form.email}
                     error={errors.email}
-                    onChange={handleChange}
-                  />
+                    onChange={handleChange}                  />
                 </div>
 
-                <div className={styles.row}>
-                  <Field
-                    id="phone"
-                    label={t.contact.phoneLabel}
-                    type="tel"
-                    placeholder={t.contact.phonePlaceholder}
-                    value={form.phone}
-                    error={errors.phone}
-                    onChange={handleChange}
-                  />
-                  <Field
-                    id="company"
-                    label={t.contact.companyLabel}
-                    placeholder={t.contact.companyPlaceholder}
-                    value={form.company}
-                    onChange={handleChange}
-                  />
-                </div>
+                <Field
+                  id="phone"
+                  label={t.contact.phoneLabel}
+                  type="tel"
+                  placeholder={t.contact.phonePlaceholder}
+                  value={form.phone}
+                  error={errors.phone}
+                  onChange={handleChange}
+                />
 
                 <div className={styles.field}>
                   <label htmlFor="message" className={styles.label}>
@@ -261,8 +267,7 @@ export function Contact() {
                     placeholder={t.contact.messagePlaceholder}
                     rows={5}
                     value={form.message}
-                    onChange={handleChange}
-                  />
+                    onChange={handleChange}                  />
                   {errors.message && <span className={styles.errorMsg}>{errors.message}</span>}
                 </div>
 

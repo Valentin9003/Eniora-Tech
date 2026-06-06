@@ -123,7 +123,7 @@ const bg: Dict = {
     startProject: 'Започни проект',
   },
   hero: {
-    eyebrow: 'Софтуер, проектиран да расте заедно с бизнеса ви.',
+    eyebrow: 'БЕЗ ШАБЛОНИ. БЕЗ ОГРАНИЧЕНИЯ.',
     titleStart: 'Изграждаме архитектури, създадени да издържат',
     titleHighlight: 'там, където други достигат границите си',
     lead: 'Изграждаме софтуер, който се адаптира към вашия бизнес, а не обратното.',
@@ -193,18 +193,19 @@ const bg: Dict = {
   },
   why: {
     eyebrow: 'Защо ENIORA',
-    titleStart: 'Разликата е в',
-    titleHighlight: 'инженеринга',
+    titleStart: 'Стабилни основи.',
+    titleHighlight: 'Устойчиви решения.',
     subtitle:
       'Изграждаме софтуер, който остава бърз, сигурен и поддръжаем дълго след старта.',
-    statLabel1: 'Пълна собственост на кода - за вас',
+    statLabel1: 'Пълна собственост върху софтуера и данните ви',
     statLabel2: 'без скрити компромиси',
     statValue2: 'Ясни решения',
     items: [
       {
         id: 'quality',
         title: 'Премиум качество',
-        description: 'Ревюиран, тестван, документиран - обмислен във всеки детайл.',
+        description:
+          'Софтуер, създаден специално за вас - със собствен код, ясна структура и внимание към всеки детайл.',
       },
       {
         id: 'scalable',
@@ -420,7 +421,7 @@ const bg: Dict = {
     titleStart: 'Какво',
     titleHighlight: 'НЕ правим',
     items: [
-      'Не продаваме готови шаблони като custom система.',
+      'Не продаваме готови шаблони като система по поръчка.',
       'Не предлагаме универсални решения за уникални проблеми.',
       'Не обещаваме невъзможни срокове само за да започнем.',
     ],
@@ -481,8 +482,8 @@ const bg: Dict = {
   },
   contact: {
     eyebrow: 'Започни проект',
-    titleStart: 'Нека изградим нещо',
-    titleHighlight: 'създадено да трае',
+    titleStart: 'Нека дадем живот на',
+    titleHighlight: 'вашата идея',
     subtitle: 'Разкажете накратко какво планирате - ще отговорим с ясна, честна оценка.',
     details: [
       { id: 'phone', label: 'Телефон', value: '0894 434 762', href: 'tel:+359894434762' },
@@ -567,7 +568,7 @@ const en: Dict = {
     startProject: 'Start a Project',
   },
   hero: {
-    eyebrow: 'Software designed to grow with your business.',
+    eyebrow: 'NO TEMPLATES. NO LIMITS.',
     titleStart: 'We build architectures designed to endure',
     titleHighlight: 'where others hit their limits',
     lead: 'We build software that adapts to your business, not the other way around.',
@@ -637,18 +638,19 @@ const en: Dict = {
   },
   why: {
     eyebrow: 'Why ENIORA',
-    titleStart: 'The difference is in the',
-    titleHighlight: 'engineering',
+    titleStart: 'Solid foundations.',
+    titleHighlight: 'Resilient solutions.',
     subtitle:
       'We build software that stays fast, secure and maintainable long after launch.',
-    statLabel1: 'Code ownership handed to you',
+    statLabel1: 'Full ownership of your software and data',
     statLabel2: 'no hidden compromises',
     statValue2: 'Clear decisions',
     items: [
       {
         id: 'quality',
         title: 'Premium quality',
-        description: 'Reviewed, tested, documented - considered in every detail.',
+        description:
+          'Software built specifically for you - with its own code, clear structure and attention to every detail.',
       },
       {
         id: 'scalable',
@@ -925,8 +927,8 @@ const en: Dict = {
   },
   contact: {
     eyebrow: 'Start a project',
-    titleStart: 'Let’s build something',
-    titleHighlight: 'built to last',
+    titleStart: 'Let’s bring your',
+    titleHighlight: 'idea to life',
     subtitle: 'Tell us briefly what you’re planning - we’ll reply with a clear, honest assessment.',
     details: [
       { id: 'phone', label: 'Phone', value: '0894 434 762', href: 'tel:+359894434762' },
