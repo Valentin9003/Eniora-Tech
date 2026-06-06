@@ -155,6 +155,32 @@
   width: 100%;
 }
 
+.submit:disabled {
+  opacity: 0.7;
+  cursor: default;
+  transform: none;
+}
+
+.formError {
+  font-size: 0.85rem;
+  color: #c43b34;
+  text-align: center;
+  background: rgba(224, 86, 79, 0.1);
+  border: 1px solid rgba(224, 86, 79, 0.32);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+/* Honeypot — hidden from users, catches bots */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .note {
   font-size: 0.8rem;
   color: var(--text-dim);

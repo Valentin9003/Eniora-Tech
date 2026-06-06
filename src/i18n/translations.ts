@@ -86,11 +86,13 @@ export interface Dict {
     messageLabel: string
     messagePlaceholder: string
     submit: string
+    sending: string
     note: string
     errName: string
     errEmailRequired: string
     errEmailInvalid: string
     errMessage: string
+    errSend: string
     successTitle: string
     successText: string
     successAgain: string
@@ -503,11 +505,13 @@ const bg: Dict = {
     messageLabel: 'Детайли за проекта',
     messagePlaceholder: 'Накратко за проекта и целите…',
     submit: 'Изпрати съобщение',
+    sending: 'Изпращане…',
     note: 'Информацията ви е поверителна.',
     errName: 'Моля, въведете името си.',
     errEmailRequired: 'Имейлът е задължителен.',
     errEmailInvalid: 'Въведете валиден имейл адрес.',
     errMessage: 'Още малко детайли, моля (поне 10 символа).',
+    errSend: 'Нещо се обърка. Опитайте пак или ни пишете директно на имейл.',
     successTitle: 'Съобщението е получено',
     successText:
       'Благодарим, че се свързахте с ENIORA. Ще прегледаме проекта ви и ще отговорим до един работен ден.',
@@ -940,11 +944,13 @@ const en: Dict = {
     messageLabel: 'Project details',
     messagePlaceholder: 'Briefly about your project and goals…',
     submit: 'Send message',
+    sending: 'Sending…',
     note: 'Your information stays confidential.',
     errName: 'Please tell us your name.',
     errEmailRequired: 'An email is required.',
     errEmailInvalid: 'Enter a valid email address.',
     errMessage: 'A few more details, please (10+ characters).',
+    errSend: 'Something went wrong. Please try again or email us directly.',
     successTitle: 'Message received',
     successText:
       'Thank you for reaching out to ENIORA. We’ll review your project and get back to you within one business day.',
