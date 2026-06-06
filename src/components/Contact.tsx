@@ -24,8 +24,9 @@ interface FormState {
 const empty: FormState = { name: '', email: '', company: '', message: '' }
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-// Free, serverless email delivery via Web3Forms. Set VITE_WEB3FORMS_KEY in .env.
-const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY ?? ''
+// Free, serverless email delivery via Web3Forms. The access key is public by
+// design — it only allows sending to the email registered with Web3Forms.
+const WEB3FORMS_KEY = '91125d36-c8e8-4b1c-866f-5095c546e151'
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
