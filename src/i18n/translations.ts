@@ -220,7 +220,7 @@ const bg: Dict = {
     titleStart: 'Модерна, доказана',
     titleHighlight: 'технологична основа',
     subtitle:
-      'Избираме доказани технологии, които правят продукта ви бърз, сигурен и готов да расте — без излишна сложност.',
+      'Пишем скалируем и качествен софтуер с доказани технологии, които правят продукта ви бърз, сигурен и готов да расте.',
     items: [
       {
         short: '.NET',
@@ -228,9 +228,29 @@ const bg: Dict = {
         description: 'Бърз и надежден backend, който издържа голямо натоварване.',
       },
       {
+        short: 'Bl',
+        name: 'Blazor',
+        description: 'Интерактивен уеб на C# — единен език за целия екип.',
+      },
+      {
+        short: 'Rz',
+        name: 'Razor',
+        description: 'Бързи, server-rendered страници в .NET.',
+      },
+      {
         short: 'Vue',
         name: 'Vue 3',
         description: 'Модерен интерфейс, който потребителите усещат бърз и отзивчив.',
+      },
+      {
+        short: 'Re',
+        name: 'React',
+        description: 'Гъвкав, популярен frontend за модерни интерфейси.',
+      },
+      {
+        short: 'Ng',
+        name: 'Angular',
+        description: 'Структуриран frontend за големи, сложни приложения.',
       },
       {
         short: 'Q',
@@ -286,7 +306,11 @@ const bg: Dict = {
     marquee: [
       '.NET',
       'ASP.NET Core',
+      'Blazor',
+      'Razor',
       'Vue 3',
+      'React',
+      'Angular',
       'Quasar',
       'TypeScript',
       'SQL Server',
@@ -588,7 +612,7 @@ const en: Dict = {
     titleStart: 'A modern, proven',
     titleHighlight: 'technology foundation',
     subtitle:
-      'We choose proven technology that makes your product fast, secure and ready to grow — without needless complexity.',
+      'We write scalable, quality software with proven technologies that make your product fast, secure and ready to grow.',
     items: [
       {
         short: '.NET',
@@ -596,9 +620,29 @@ const en: Dict = {
         description: 'A fast, reliable backend that handles heavy load.',
       },
       {
+        short: 'Bl',
+        name: 'Blazor',
+        description: 'Interactive web in C# — one language across the team.',
+      },
+      {
+        short: 'Rz',
+        name: 'Razor',
+        description: 'Fast, server-rendered pages in .NET.',
+      },
+      {
         short: 'Vue',
         name: 'Vue 3',
         description: 'A modern interface that feels fast and responsive.',
+      },
+      {
+        short: 'Re',
+        name: 'React',
+        description: 'A flexible, popular frontend for modern interfaces.',
+      },
+      {
+        short: 'Ng',
+        name: 'Angular',
+        description: 'A structured frontend for large, complex apps.',
       },
       {
         short: 'Q',
@@ -654,7 +698,11 @@ const en: Dict = {
     marquee: [
       '.NET',
       'ASP.NET Core',
+      'Blazor',
+      'Razor',
       'Vue 3',
+      'React',
+      'Angular',
       'Quasar',
       'TypeScript',
       'SQL Server',

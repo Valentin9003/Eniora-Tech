@@ -33,8 +33,9 @@ export function Showcase() {
   const { t } = useI18n()
 
   return (
-    <section id="work" className="section">
-      <div className="container">
+    <section id="work" className={`section ${styles.section}`}>
+      <span className={styles.mesh} aria-hidden="true" />
+      <div className={`container ${styles.inner}`}>
         <Reveal className="section-head center">
           <span className="eyebrow">{t.showcase.eyebrow}</span>
           <h2 className="section-title">

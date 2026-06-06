@@ -27,8 +27,9 @@ export function WhyEniora() {
   const { t } = useI18n()
 
   return (
-    <section id="why" className={`section ${styles.section}`}>
-      <div className="container">
+    <section id="why" className={`section ${styles.section} theme-dark`}>
+      <span className={styles.aura} aria-hidden="true" />
+      <div className={`container ${styles.inner}`}>
         <div className={styles.layout}>
           <Reveal className={styles.intro}>
             <span className="eyebrow">{t.why.eyebrow}</span>

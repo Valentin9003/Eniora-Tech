@@ -1,5 +1,35 @@
 .section {
+  position: relative;
+  overflow: hidden;
   border-top: 1px solid var(--border);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* Drifting soft glows */
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(440px circle at 12% 20%, rgba(218, 177, 62, 0.12), transparent 60%),
+    radial-gradient(420px circle at 88% 85%, rgba(218, 177, 62, 0.1), transparent 60%);
+  background-size: 200% 200%;
+  animation: glowDrift 16s ease-in-out infinite;
+}
+
+@keyframes glowDrift {
+  0%,
+  100% {
+    background-position: 0% 0%, 100% 100%;
+  }
+  50% {
+    background-position: 40% 30%, 60% 70%;
+  }
 }
 
 .timeline {

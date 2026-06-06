@@ -27,8 +27,9 @@ export function Services() {
   const { t } = useI18n()
 
   return (
-    <section id="services" className="section">
-      <div className="container">
+    <section id="services" className={`section ${styles.section}`}>
+      <span className={styles.blobs} aria-hidden="true" />
+      <div className={`container ${styles.inner}`}>
         <Reveal className="section-head">
           <span className="eyebrow">{t.services.eyebrow}</span>
           <h2 className="section-title">

@@ -1,6 +1,42 @@
 .section {
+  position: relative;
+  overflow: hidden;
   border-block: 1px solid var(--border);
   background: var(--bg-2);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* Slow rotating "lighthouse" sweep behind the content */
+.aura {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.6;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(218, 177, 62, 0.12) 38deg,
+    transparent 92deg,
+    transparent 200deg,
+    rgba(218, 177, 62, 0.08) 250deg,
+    transparent 310deg
+  );
+  animation: auraSpin 28s linear infinite;
+}
+
+@keyframes auraSpin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
 }
 
 .layout {

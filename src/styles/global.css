@@ -319,6 +319,29 @@ textarea {
 }
 
 /* =========================================================================
+   Dark sections — flip the design tokens so child components adapt
+   ========================================================================= */
+
+.theme-dark {
+  --bg: #0c0c11;
+  --bg-2: #121119;
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-strong: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(218, 177, 62, 0.6);
+  --text: #f6f4ec;
+  --text-soft: #d7d3c6;
+  --text-dim: #9d988b;
+  --gold-deep: #e8c563;
+  --shadow-sm: 0 2px 12px -4px rgba(0, 0, 0, 0.6);
+  --shadow: 0 22px 50px -24px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 30px 70px -30px rgba(0, 0, 0, 0.75);
+  color-scheme: dark;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* =========================================================================
    Accessibility / motion
    ========================================================================= */
 
