@@ -169,13 +169,13 @@ textarea {
 
 .section {
   position: relative;
-  padding-block: clamp(72px, 9vw, 130px);
+  padding-block: clamp(46px, 5.5vw, 84px);
   scroll-margin-top: calc(var(--nav-h) + 18px);
 }
 
 .section-head {
   max-width: 720px;
-  margin-bottom: clamp(40px, 5vw, 62px);
+  margin-bottom: clamp(26px, 3.2vw, 42px);
 }
 
 .section-head.center {
