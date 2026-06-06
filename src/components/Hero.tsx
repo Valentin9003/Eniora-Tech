@@ -27,7 +27,9 @@ export function Hero() {
         <span className={`eyebrow ${styles.eyebrow}`}>{t.hero.eyebrow}</span>
 
         <h1 className={styles.title}>
-          {t.hero.titleStart} <span className="grad">{t.hero.titleHighlight}</span>.
+          {t.hero.titleStart}
+          <br />
+          <span className="grad">{t.hero.titleHighlight}</span>.
         </h1>
 
         <p className={styles.lead}>{t.hero.lead}</p>
