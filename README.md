@@ -330,5 +330,5 @@ export default defineConfig({ plugins: [react()], base: '/repo-name/' })
   (Web3Forms ключът е публичен по дизайн), така че деплоят е безопасен.
 - Контакт формата няма нужда от env променливи.
 - Шрифтове: Inter, Space Grotesk, JetBrains Mono (Google Fonts, заредени в `index.html`).
-- Лиценз: частен проект на ENIORA.
+- Лиценз: частен проект на ENIORA!
 ```
