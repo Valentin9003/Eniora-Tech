@@ -1,4 +1,5 @@
 import { useI18n } from '../i18n/I18nContext'
+import { CodeBackdrop } from './CodeBackdrop'
 import { Reveal } from './Reveal'
 import styles from './Technologies.module.css'
 
@@ -8,8 +9,9 @@ export function Technologies() {
   const rowTwo = [...[...t.tech.marquee].reverse(), ...[...t.tech.marquee].reverse()]
 
   return (
-    <section id="technologies" className="section">
-      <div className="container">
+    <section id="technologies" className={`section ${styles.section}`}>
+      <CodeBackdrop />
+      <div className={`container ${styles.inner}`}>
         <Reveal className="section-head center">
           <span className="eyebrow">{t.tech.eyebrow}</span>
           <h2 className="section-title">

@@ -1,7 +1,6 @@
 .footer {
   position: relative;
   border-top: 1px solid var(--border);
-  background: var(--bg-2);
   padding-block: clamp(48px, 6vw, 72px) 28px;
 }
 

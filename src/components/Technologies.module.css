@@ -1,3 +1,13 @@
+.section {
+  position: relative;
+  overflow: hidden;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
 .marquees {
   display: flex;
   flex-direction: column;
@@ -93,6 +103,12 @@
   color: var(--gold-deep);
   background: var(--grad-soft);
   border: 1px solid var(--border-strong);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.card:hover .badge {
+  transform: translateY(-2px) scale(1.08);
+  box-shadow: 0 10px 22px -10px rgba(218, 177, 62, 0.7);
 }
 
 .name {

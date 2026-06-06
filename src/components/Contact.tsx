@@ -1,6 +1,7 @@
 import type { ChangeEvent, ComponentType, FormEvent, SVGProps } from 'react'
 import { useState } from 'react'
 import { useI18n } from '../i18n/I18nContext'
+import { CodeBackdrop } from './CodeBackdrop'
 import { Reveal } from './Reveal'
 import { IconArrowRight, IconCheck, IconClock, IconLocation, IconMail } from './icons'
 import styles from './Contact.module.css'
@@ -57,7 +58,8 @@ export function Contact() {
 
   return (
     <section id="contact" className={`section ${styles.section}`}>
-      <div className="container">
+      <CodeBackdrop />
+      <div className={`container ${styles.inner}`}>
         <div className={styles.layout}>
           <Reveal className={styles.intro}>
             <span className="eyebrow">{t.contact.eyebrow}</span>

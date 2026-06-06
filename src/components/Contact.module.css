@@ -1,6 +1,13 @@
 .section {
+  position: relative;
+  overflow: hidden;
   border-top: 1px solid var(--border);
   background: linear-gradient(180deg, transparent, rgba(218, 177, 62, 0.06));
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
 }
 
 .layout {

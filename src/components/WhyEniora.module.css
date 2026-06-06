@@ -2,7 +2,6 @@
   position: relative;
   overflow: hidden;
   border-block: 1px solid var(--border);
-  background: var(--bg-2);
 }
 
 .inner {
