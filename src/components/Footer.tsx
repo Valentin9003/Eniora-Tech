@@ -77,7 +77,6 @@ export function Footer() {
           <p>
             © {year} ENIORA. {t.footer.rights}
           </p>
-          <p className={styles.engineered}>{t.footer.engineered}</p>
         </div>
       </div>
     </footer>
