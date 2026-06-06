@@ -5,8 +5,7 @@ import styles from './Technologies.module.css'
 
 export function Technologies() {
   const { t } = useI18n()
-  const rowOne = [...t.tech.marquee, ...t.tech.marquee]
-  const rowTwo = [...[...t.tech.marquee].reverse(), ...[...t.tech.marquee].reverse()]
+  const row = [...t.tech.marquee, ...t.tech.marquee]
 
   return (
     <section id="technologies" className={`section ${styles.section}`}>
@@ -23,17 +22,8 @@ export function Technologies() {
         <div className={styles.marquees}>
           <div className={styles.marquee}>
             <div className={styles.track}>
-              {rowOne.map((item, index) => (
-                <span key={`a-${item}-${index}`} className={styles.chip}>
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className={styles.marquee}>
-            <div className={`${styles.track} ${styles.trackReverse}`}>
-              {rowTwo.map((item, index) => (
-                <span key={`b-${item}-${index}`} className={styles.chip}>
+              {row.map((item, index) => (
+                <span key={`${item}-${index}`} className={styles.chip}>
                   {item}
                 </span>
               ))}

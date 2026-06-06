@@ -31,7 +31,11 @@ export function Footer() {
               >
                 <IconViber width={20} height={20} />
               </a>
-              <a className={styles.social} href="mailto:hello@eniora.dev" aria-label="Email ENIORA">
+              <a
+                className={styles.social}
+                href="mailto:office.eniora@gmail.com"
+                aria-label="Email ENIORA"
+              >
                 <IconMail width={20} height={20} />
               </a>
               <a className={styles.social} href="#top" aria-label="ENIORA on GitHub">
