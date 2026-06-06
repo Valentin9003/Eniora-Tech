@@ -138,13 +138,13 @@ const bg: Dict = {
     titleStart: 'Услуги, създадени за',
     titleHighlight: 'реална бизнес стойност',
     subtitle:
-      'От единична интеграция до цялостна платформа — изградено по високи стандарти.',
+      'От единична интеграция до цялостна платформа - изградено по високи стандарти.',
     items: [
       {
         id: 'custom',
         title: 'Софтуер по поръчка',
         description:
-          'Създаваме софтуерни решения, съобразени с вашите цели, процеси и начин на работа — от малки бизнес приложения до мащабни корпоративни системи.',
+          'Създаваме софтуерни решения, съобразени с вашите цели, процеси и начин на работа - от малки бизнес приложения до мащабни корпоративни системи.',
         points: ['По ваши изисквания', 'Без готови ограничения', 'Подготвено за растеж'],
       },
       {
@@ -172,7 +172,7 @@ const bg: Dict = {
         id: 'systems',
         title: 'Бизнес системи и вътрешни платформи',
         description:
-          'Разработваме решения за управление, анализ и оптимизация на процесите — от административни панели до специализирани бизнес системи.',
+          'Разработваме решения за управление, анализ и оптимизация на процесите - от административни панели до специализирани бизнес системи.',
         points: ['Пълен контрол', 'Реални данни', 'По-добри решения'],
       },
       {
@@ -190,19 +190,19 @@ const bg: Dict = {
     titleHighlight: 'инженеринга',
     subtitle:
       'Изграждаме софтуер, който остава бърз, сигурен и поддръжаем дълго след старта.',
-    statLabel1: 'Пълна собственост на кода — за вас',
+    statLabel1: 'Пълна собственост на кода - за вас',
     statLabel2: 'без скрити компромиси',
     statValue2: 'Ясни решения',
     items: [
       {
         id: 'quality',
         title: 'Премиум качество',
-        description: 'Ревюиран, тестван, документиран — обмислен във всеки детайл.',
+        description: 'Ревюиран, тестван, документиран - обмислен във всеки детайл.',
       },
       {
         id: 'scalable',
         title: 'Мащабируема архитектура',
-        description: 'Системи, проектирани да растат — без пренаписване.',
+        description: 'Системи, проектирани да растат - без пренаписване.',
       },
       {
         id: 'value',
@@ -222,7 +222,7 @@ const bg: Dict = {
       {
         id: 'maintain',
         title: 'Дългосрочна поддръжаемост',
-        description: 'Чиста структура и тестове — ниска цена на промяната.',
+        description: 'Чиста структура и тестове - ниска цена на промяната.',
       },
     ],
   },
@@ -231,7 +231,7 @@ const bg: Dict = {
     titleStart: 'Модерна, доказана',
     titleHighlight: 'технологична основа',
     subtitle:
-      'Скалируем, качествен софтуер с доказани технологии — бърз, сигурен и готов да расте.',
+      'Скалируем, качествен софтуер с доказани технологии - бърз, сигурен и готов да расте.',
     items: [
       {
         short: '.NET',
@@ -241,7 +241,7 @@ const bg: Dict = {
       {
         short: 'Bl',
         name: 'Blazor',
-        description: 'Интерактивен уеб на C# — единен език за целия екип.',
+        description: 'Интерактивен уеб на C# - единен език за целия екип.',
       },
       {
         short: 'Rz',
@@ -296,7 +296,7 @@ const bg: Dict = {
       {
         short: '⬢',
         name: 'Docker',
-        description: 'Еднакво поведение навсякъде — от теста до реалната работа.',
+        description: 'Еднакво поведение навсякъде - от теста до реалната работа.',
       },
       {
         short: 'K8s',
@@ -339,7 +339,7 @@ const bg: Dict = {
     eyebrow: 'Как работим',
     titleStart: 'Дисциплиниран процес,',
     titleHighlight: 'от край до край',
-    subtitle: 'Прозрачен път от идея до продукция — и след това.',
+    subtitle: 'Прозрачен път от идея до продукция - и след това.',
     items: [
       {
         title: 'Откриване',
@@ -423,7 +423,7 @@ const bg: Dict = {
     titleStart: 'Какво може да изгради',
     titleHighlight: 'ENIORA за вас',
     subtitle:
-      'От малки сайтове до сложни системи — решение по вашите нужди, не готов шаблон.',
+      'От малки сайтове до сложни системи - решение по вашите нужди, не готов шаблон.',
     items: [
       {
         id: 'store',
@@ -476,7 +476,7 @@ const bg: Dict = {
     eyebrow: 'Започни проект',
     titleStart: 'Нека изградим нещо',
     titleHighlight: 'създадено да трае',
-    subtitle: 'Разкажете накратко какво планирате — ще отговорим с ясна, честна оценка.',
+    subtitle: 'Разкажете накратко какво планирате - ще отговорим с ясна, честна оценка.',
     details: [
       { id: 'phone', label: 'Телефон', value: '0894 434 762', href: 'tel:+359894434762' },
       {
@@ -575,13 +575,13 @@ const en: Dict = {
     titleStart: 'Services engineered for',
     titleHighlight: 'real business value',
     subtitle:
-      'From a single integration to a complete platform — built to a high standard.',
+      'From a single integration to a complete platform - built to a high standard.',
     items: [
       {
         id: 'custom',
         title: 'Custom Software',
         description:
-          'We create software solutions tailored to your goals, processes and way of working — from small business apps to large enterprise systems.',
+          'We create software solutions tailored to your goals, processes and way of working - from small business apps to large enterprise systems.',
         points: ['Built to your requirements', 'No off-the-shelf limits', 'Ready to grow'],
       },
       {
@@ -609,7 +609,7 @@ const en: Dict = {
         id: 'systems',
         title: 'Business Systems & Internal Platforms',
         description:
-          'We build solutions for managing, analyzing and optimizing processes — from admin panels to specialized business systems.',
+          'We build solutions for managing, analyzing and optimizing processes - from admin panels to specialized business systems.',
         points: ['Full control', 'Real data', 'Better decisions'],
       },
       {
@@ -634,12 +634,12 @@ const en: Dict = {
       {
         id: 'quality',
         title: 'Premium quality',
-        description: 'Reviewed, tested, documented — considered in every detail.',
+        description: 'Reviewed, tested, documented - considered in every detail.',
       },
       {
         id: 'scalable',
         title: 'Scalable architecture',
-        description: 'Systems designed to grow — without rewrites.',
+        description: 'Systems designed to grow - without rewrites.',
       },
       {
         id: 'value',
@@ -659,7 +659,7 @@ const en: Dict = {
       {
         id: 'maintain',
         title: 'Long-term maintainability',
-        description: 'Clean structure and tests — a low cost of change.',
+        description: 'Clean structure and tests - a low cost of change.',
       },
     ],
   },
@@ -668,7 +668,7 @@ const en: Dict = {
     titleStart: 'A modern, proven',
     titleHighlight: 'technology foundation',
     subtitle:
-      'Scalable, quality software with proven technologies — fast, secure and ready to grow.',
+      'Scalable, quality software with proven technologies - fast, secure and ready to grow.',
     items: [
       {
         short: '.NET',
@@ -678,7 +678,7 @@ const en: Dict = {
       {
         short: 'Bl',
         name: 'Blazor',
-        description: 'Interactive web in C# — one language across the team.',
+        description: 'Interactive web in C# - one language across the team.',
       },
       {
         short: 'Rz',
@@ -733,7 +733,7 @@ const en: Dict = {
       {
         short: '⬢',
         name: 'Docker',
-        description: 'The same behaviour everywhere — from test to production.',
+        description: 'The same behaviour everywhere - from test to production.',
       },
       {
         short: 'K8s',
@@ -776,7 +776,7 @@ const en: Dict = {
     eyebrow: 'How we work',
     titleStart: 'A disciplined process,',
     titleHighlight: 'end to end',
-    subtitle: 'A transparent path from idea to production — and beyond.',
+    subtitle: 'A transparent path from idea to production - and beyond.',
     items: [
       {
         title: 'Discovery',
@@ -860,7 +860,7 @@ const en: Dict = {
     titleStart: 'What ENIORA can',
     titleHighlight: 'build for you',
     subtitle:
-      'From small sites to complex systems — a solution for your needs, not a template.',
+      'From small sites to complex systems - a solution for your needs, not a template.',
     items: [
       {
         id: 'store',
@@ -913,7 +913,7 @@ const en: Dict = {
     eyebrow: 'Start a project',
     titleStart: 'Let’s build something',
     titleHighlight: 'built to last',
-    subtitle: 'Tell us briefly what you’re planning — we’ll reply with a clear, honest assessment.',
+    subtitle: 'Tell us briefly what you’re planning - we’ll reply with a clear, honest assessment.',
     details: [
       { id: 'phone', label: 'Phone', value: '0894 434 762', href: 'tel:+359894434762' },
       {
