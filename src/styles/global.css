@@ -43,6 +43,13 @@
   --nav-h: 76px;
 }
 
+/* Animatable angle for rotating gradient borders (graceful no-op if unsupported) */
+@property --angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
 *,
 *::before,
 *::after {
@@ -231,6 +238,7 @@ textarea {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(218, 177, 62, 0.28));
   animation: gradShift 7s ease-in-out infinite;
 }
 
@@ -367,5 +375,28 @@ textarea {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+/* =========================================================================
+   Small-screen tuning
+   ========================================================================= */
+
+@media (max-width: 600px) {
+  :root {
+    --nav-h: 66px;
+  }
+  .container {
+    width: min(var(--container), 100% - 32px);
+  }
+  .btn {
+    padding: 13px 22px;
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .container {
+    width: min(var(--container), 100% - 24px);
   }
 }

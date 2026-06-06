@@ -1,4 +1,5 @@
 import { useI18n } from '../i18n/I18nContext'
+import { CodeBackdrop } from './CodeBackdrop'
 import { Reveal } from './Reveal'
 import styles from './Process.module.css'
 
@@ -8,6 +9,7 @@ export function Process() {
   return (
     <section id="process" className={`section ${styles.section} theme-dark`}>
       <span className={styles.glow} aria-hidden="true" />
+      <CodeBackdrop />
       <div className={`container ${styles.inner}`}>
         <Reveal className="section-head center">
           <span className="eyebrow">{t.process.eyebrow}</span>

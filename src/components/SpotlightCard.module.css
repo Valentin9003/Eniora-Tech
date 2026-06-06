@@ -39,20 +39,39 @@
   opacity: 1;
 }
 
-/* Top accent line revealed on hover */
+/* Rotating conic "light" that travels around the border on hover */
 .border {
   position: absolute;
-  inset: 0 0 auto 0;
+  inset: 0;
   z-index: 0;
-  height: 3px;
+  border-radius: inherit;
+  padding: 1.6px;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.4s ease;
-  background: var(--grad);
+  background: conic-gradient(
+    from var(--angle),
+    transparent 0deg,
+    var(--gold) 55deg,
+    var(--gold-strong) 90deg,
+    transparent 150deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
 }
 
 .card:hover .border {
   opacity: 1;
+  animation: borderSpin 4s linear infinite;
+}
+
+@keyframes borderSpin {
+  to {
+    --angle: 360deg;
+  }
 }
 
 .content {

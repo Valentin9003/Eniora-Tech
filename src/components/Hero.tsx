@@ -1,5 +1,6 @@
 import { useI18n } from '../i18n/I18nContext'
 import { CountUp } from './CountUp'
+import { Magnetic } from './Magnetic'
 import { ParticleField } from './ParticleField'
 import { IconArrowDown, IconArrowRight } from './icons'
 import styles from './Hero.module.css'
@@ -32,12 +33,16 @@ export function Hero() {
         <p className={styles.lead}>{t.hero.lead}</p>
 
         <div className={styles.ctas}>
-          <a href="#contact" className="btn btn-primary">
-            {t.hero.ctaStart} <IconArrowRight width={18} height={18} />
-          </a>
-          <a href="#services" className="btn btn-ghost">
-            {t.hero.ctaServices}
-          </a>
+          <Magnetic>
+            <a href="#contact" className="btn btn-primary">
+              {t.hero.ctaStart} <IconArrowRight width={18} height={18} />
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <a href="#services" className="btn btn-ghost">
+              {t.hero.ctaServices}
+            </a>
+          </Magnetic>
         </div>
 
         <ul className={styles.stats}>
