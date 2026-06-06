@@ -1,17 +1,18 @@
 import type { ComponentType, SVGProps } from 'react'
 import { useI18n } from '../i18n/I18nContext'
 import { Reveal } from './Reveal'
-import { IconBot, IconIntegration, IconSpark, IconStore, IconSystem } from './icons'
+import { IconGlobe, IconIntegration, IconScalable, IconSecurity, IconSpark, IconStore } from './icons'
 import styles from './Audience.module.css'
 
 type IconComponent = ComponentType<SVGProps<SVGSVGElement>>
 
 const icons: Record<string, IconComponent> = {
-  startup: IconSpark,
-  store: IconStore,
-  smb: IconSystem,
-  integration: IconIntegration,
-  manual: IconBot,
+  idea: IconSpark,
+  growing: IconScalable,
+  ecommerce: IconStore,
+  services: IconGlobe,
+  complex: IconIntegration,
+  demanding: IconSecurity,
 }
 
 export function Audience() {

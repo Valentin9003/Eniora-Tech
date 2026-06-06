@@ -3,12 +3,12 @@ import { useI18n } from '../i18n/I18nContext'
 import { Reveal } from './Reveal'
 import { SpotlightCard } from './SpotlightCard'
 import {
-  IconAutomation,
   IconCart,
   IconCode,
+  IconDashboard,
+  IconGlobe,
   IconIntegration,
   IconMicroservices,
-  IconPayment,
 } from './icons'
 import styles from './Services.module.css'
 
@@ -16,11 +16,11 @@ type IconComponent = ComponentType<SVGProps<SVGSVGElement>>
 
 const icons: Record<string, IconComponent> = {
   custom: IconCode,
+  web: IconGlobe,
   ecommerce: IconCart,
   integrations: IconIntegration,
-  payments: IconPayment,
-  microservices: IconMicroservices,
-  automation: IconAutomation,
+  systems: IconDashboard,
+  architecture: IconMicroservices,
 }
 
 export function Services() {

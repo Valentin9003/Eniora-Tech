@@ -142,39 +142,45 @@ const bg: Dict = {
     items: [
       {
         id: 'custom',
-        title: 'Разработка на custom софтуер',
-        description: 'Системи, моделирани спрямо вашата област — не натъпкани в шаблон.',
-        points: ['Domain-driven design', 'Поддръжаем и тестваем', 'Изграден да се развива'],
+        title: 'Софтуер по поръчка',
+        description:
+          'Създаваме софтуерни решения, съобразени с вашите цели, процеси и начин на работа — от малки бизнес приложения до мащабни корпоративни системи.',
+        points: ['По ваши изисквания', 'Без готови ограничения', 'Подготвено за растеж'],
+      },
+      {
+        id: 'web',
+        title: 'Уеб платформи и онлайн присъствие',
+        description:
+          'Изграждаме модерни уебсайтове, клиентски портали, онлайн платформи и дигитални продукти, които съчетават висока производителност, отлично потребителско изживяване и дългосрочна надеждност.',
+        points: ['Модерен дизайн', 'Бърза работа', 'Готово за развитие'],
       },
       {
         id: 'ecommerce',
-        title: 'E-commerce платформи',
-        description: 'Бързи онлайн магазини, които остават стабилни с растежа на трафика.',
-        points: ['Каталог и checkout', 'Готов за разплащания', 'Мащабира с търсенето'],
+        title: 'Онлайн магазини',
+        description:
+          'Разработваме онлайн магазини и платформи за електронна търговия, създадени да осигурят безпроблемно пазаруване, ефективно управление и устойчив растеж.',
+        points: ['Повече продажби', 'Сигурни плащания', 'Мащабируемо решение'],
       },
       {
         id: 'integrations',
-        title: 'API и системни интеграции',
-        description: 'Свързваме ERP, CRM и външни услуги в единен, устойчив поток.',
-        points: ['REST и съобщения', 'Устойчиви по дизайн', 'Ясни API договори'],
+        title: 'Интеграции и автоматизация',
+        description:
+          'Свързваме системи, услуги и процеси в единна екосистема, която намалява ръчната работа и подобрява ефективността на бизнеса.',
+        points: ['Свързани системи', 'Автоматизирани процеси', 'По-висока ефективност'],
       },
       {
-        id: 'payments',
-        title: 'Разплащания и куриерски интеграции',
-        description: 'Сигурни плащания и куриерска логистика, вградени в операциите ви.',
-        points: ['Сигурни плащания', 'Куриерска логистика', 'Автоматизация чрез webhooks'],
+        id: 'systems',
+        title: 'Бизнес системи и вътрешни платформи',
+        description:
+          'Разработваме решения за управление, анализ и оптимизация на процесите — от административни панели до специализирани бизнес системи.',
+        points: ['Пълен контрол', 'Реални данни', 'По-добри решения'],
       },
       {
-        id: 'microservices',
-        title: 'Микроуслуги и backend архитектура',
-        description: 'Event-driven услуги — независимо разгръщаеми и готови за облак.',
-        points: ['Event-driven', 'Независимо разгръщане', 'Готови за облак'],
-      },
-      {
-        id: 'automation',
-        title: 'Admin панели и бизнес автоматизация',
-        description: 'Табла и автоматизация, които премахват ръчната работа.',
-        points: ['Контрол на достъпа', 'Автоматизация на потоци', 'Действени табла'],
+        id: 'architecture',
+        title: 'Архитектура и дългосрочно развитие',
+        description:
+          'Проектираме решения с мисъл за бъдещето, така че системите да останат стабилни, сигурни и готови за развитие с растежа на вашите нужди.',
+        points: ['Надеждна основа', 'Сигурност', 'Дългосрочна стойност'],
       },
     ],
   },
@@ -370,15 +376,36 @@ const bg: Dict = {
     titleStart: 'За кого е',
     titleHighlight: 'ENIORA',
     items: [
-      { id: 'startup', title: 'Стартъпи', desc: 'Бърз старт с архитектура, която издържа растежа.' },
-      { id: 'store', title: 'Онлайн магазини', desc: 'Бързи и сигурни e-commerce платформи.' },
-      { id: 'smb', title: 'Малки и средни бизнеси', desc: 'Софтуер, който расте с вас.' },
       {
-        id: 'integration',
-        title: 'Фирми с нужда от интеграции',
-        desc: 'Свързваме системите ви в едно.',
+        id: 'idea',
+        title: 'За хора с идея',
+        desc: 'Превръщаме концепции в реални дигитални продукти.',
       },
-      { id: 'manual', title: 'Бизнеси с ръчни процеси', desc: 'Автоматизираме рутината.' },
+      {
+        id: 'growing',
+        title: 'За развиващи се бизнеси',
+        desc: 'Софтуер и платформи, готови да растат заедно с вас.',
+      },
+      {
+        id: 'ecommerce',
+        title: 'За онлайн търговия',
+        desc: 'Бързи, сигурни и модерни решения за електронна търговия.',
+      },
+      {
+        id: 'services',
+        title: 'За професионалисти и услуги',
+        desc: 'Уебсайтове и платформи, които представят бизнеса ви по най-добрия начин.',
+      },
+      {
+        id: 'complex',
+        title: 'За компании с комплексни процеси',
+        desc: 'Интеграции, автоматизация и централизирано управление на информацията.',
+      },
+      {
+        id: 'demanding',
+        title: 'За организации с високи изисквания',
+        desc: 'Надеждни системи, създадени за дългосрочна работа и развитие.',
+      },
     ],
   },
   boundaries: {
@@ -547,39 +574,45 @@ const en: Dict = {
     items: [
       {
         id: 'custom',
-        title: 'Custom Software Development',
-        description: 'Systems modelled around your domain — not forced into a template.',
-        points: ['Domain-driven design', 'Maintainable & testable', 'Built to evolve'],
+        title: 'Custom Software',
+        description:
+          'We create software solutions tailored to your goals, processes and way of working — from small business apps to large enterprise systems.',
+        points: ['Built to your requirements', 'No off-the-shelf limits', 'Ready to grow'],
+      },
+      {
+        id: 'web',
+        title: 'Web Platforms & Online Presence',
+        description:
+          'We build modern websites, client portals, online platforms and digital products that combine high performance, great user experience and long-term reliability.',
+        points: ['Modern design', 'Fast performance', 'Ready to evolve'],
       },
       {
         id: 'ecommerce',
-        title: 'E-commerce Platforms',
-        description: 'Fast online stores that stay reliable as traffic grows.',
-        points: ['Catalog & checkout', 'Payment-ready', 'Scales with demand'],
+        title: 'Online Stores',
+        description:
+          'We develop online stores and e-commerce platforms built for seamless shopping, efficient management and sustainable growth.',
+        points: ['More sales', 'Secure payments', 'Scalable solution'],
       },
       {
         id: 'integrations',
-        title: 'API & System Integrations',
-        description: 'We connect ERPs, CRMs and third-party services into one resilient flow.',
-        points: ['REST & messaging', 'Resilient by design', 'Clear API contracts'],
+        title: 'Integrations & Automation',
+        description:
+          'We connect systems, services and processes into one ecosystem that reduces manual work and improves business efficiency.',
+        points: ['Connected systems', 'Automated processes', 'Higher efficiency'],
       },
       {
-        id: 'payments',
-        title: 'Payment & Courier Integrations',
-        description: 'Secure payments and courier logistics wired into your operations.',
-        points: ['Secure payments', 'Courier logistics', 'Webhook automation'],
+        id: 'systems',
+        title: 'Business Systems & Internal Platforms',
+        description:
+          'We build solutions for managing, analyzing and optimizing processes — from admin panels to specialized business systems.',
+        points: ['Full control', 'Real data', 'Better decisions'],
       },
       {
-        id: 'microservices',
-        title: 'Microservices & Backend Architecture',
-        description: 'Event-driven services — independently deployable and cloud-ready.',
-        points: ['Event-driven', 'Independently deployable', 'Cloud-ready'],
-      },
-      {
-        id: 'automation',
-        title: 'Admin Panels & Business Automation',
-        description: 'Dashboards and automation that remove manual work.',
-        points: ['Role-based access', 'Workflow automation', 'Actionable dashboards'],
+        id: 'architecture',
+        title: 'Architecture & Long-term Growth',
+        description:
+          'We design with the future in mind, so systems stay stable, secure and ready to evolve as your needs grow.',
+        points: ['Reliable foundation', 'Security', 'Long-term value'],
       },
     ],
   },
@@ -775,15 +808,36 @@ const en: Dict = {
     titleStart: 'Who ENIORA is',
     titleHighlight: 'built for',
     items: [
-      { id: 'startup', title: 'Startups', desc: 'A fast start on architecture that scales.' },
-      { id: 'store', title: 'Online stores', desc: 'Fast, secure e-commerce platforms.' },
-      { id: 'smb', title: 'Small & medium businesses', desc: 'Software that grows with you.' },
       {
-        id: 'integration',
-        title: 'Companies needing integrations',
-        desc: 'We connect your systems into one.',
+        id: 'idea',
+        title: 'For people with an idea',
+        desc: 'We turn concepts into real digital products.',
       },
-      { id: 'manual', title: 'Businesses with manual processes', desc: 'We automate the routine.' },
+      {
+        id: 'growing',
+        title: 'For growing businesses',
+        desc: 'Software and platforms ready to grow with you.',
+      },
+      {
+        id: 'ecommerce',
+        title: 'For online retail',
+        desc: 'Fast, secure and modern e-commerce solutions.',
+      },
+      {
+        id: 'services',
+        title: 'For professionals & services',
+        desc: 'Websites and platforms that present your business at its best.',
+      },
+      {
+        id: 'complex',
+        title: 'For companies with complex processes',
+        desc: 'Integrations, automation and centralized information management.',
+      },
+      {
+        id: 'demanding',
+        title: 'For organizations with high demands',
+        desc: 'Reliable systems built for long-term operation and growth.',
+      },
     ],
   },
   boundaries: {
