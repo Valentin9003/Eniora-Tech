@@ -43,8 +43,16 @@ export function Navbar() {
   return (
     <header className={headerClasses}>
       <nav className={`${styles.nav} container`} aria-label="Primary">
-        <a href="#top" className={styles.brand} aria-label="ENIORA" onClick={() => setOpen(false)}>
-          <Logo variant="full" className={styles.brandLogo} />
+        <a
+          href="#top"
+          className={styles.brand}
+          aria-label="ENIORA Technology"
+          onClick={() => setOpen(false)}
+        >
+          <Logo variant="lockup" className={styles.brandLogo} />
+          <span className={styles.brandTech}>
+            <span>Technology</span>
+          </span>
         </a>
 
         <ul className={styles.desktopLinks}>

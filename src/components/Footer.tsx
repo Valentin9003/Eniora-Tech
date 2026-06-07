@@ -12,8 +12,11 @@ export function Footer() {
       <div className="container">
         <div className={styles.top}>
           <div className={styles.brandCol}>
-            <a href="#top" className={styles.brand} aria-label="ENIORA">
-              <Logo variant="full" className={styles.brandLogo} />
+            <a href="#top" className={styles.brand} aria-label="ENIORA Technology">
+              <Logo variant="lockup" className={styles.brandLogo} />
+              <span className={styles.brandTech}>
+                <span>Technology</span>
+              </span>
             </a>
             <p className={styles.tagline}>{t.footer.tagline}</p>
             <a className={styles.phone} href="tel:+359894434762">

@@ -27,20 +27,62 @@
 
 .brand {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
+  gap: 4px;
   margin-right: auto;
   color: var(--gold);
 }
 
 .brandLogo {
-  height: 56px;
-  width: 56px;
+  height: 42px;
+  width: auto;
   flex-shrink: 0;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .brand:hover .brandLogo {
   transform: scale(1.06);
+}
+
+/* "Technology" — stylish tagline that reads as part of the mark, yet apart.
+   Gold hairlines tie it to the logo; black wordmark sets it apart. */
+.brandTech {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.brandTech::before,
+.brandTech::after {
+  content: '';
+  width: 14px;
+  height: 1px;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brandTech::before {
+  background: linear-gradient(90deg, transparent, var(--gold-strong));
+}
+
+.brandTech::after {
+  background: linear-gradient(90deg, var(--gold-strong), transparent);
+}
+
+.brandTech > span {
+  font-family: var(--font-display);
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--text);
+  line-height: 1;
+  padding-left: 0.42em;
+}
+
+.brand:hover .brandTech::before,
+.brand:hover .brandTech::after {
+  width: 22px;
 }
 
 .desktopLinks {
