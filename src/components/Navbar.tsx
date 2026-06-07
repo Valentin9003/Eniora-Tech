@@ -49,10 +49,7 @@ export function Navbar() {
           aria-label="ENIORA Technology"
           onClick={() => setOpen(false)}
         >
-          <Logo variant="lockup" className={styles.brandLogo} />
-          <span className={styles.brandTech}>
-            <span>Technology</span>
-          </span>
+          <Logo variant="tech" className={styles.brandLogo} />
         </a>
 
         <ul className={styles.desktopLinks}>

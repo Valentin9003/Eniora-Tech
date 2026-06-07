@@ -1,4 +1,5 @@
-import type { SVGProps } from 'react'
+import { useId } from 'react'
+import type { CSSProperties, SVGProps } from 'react'
 
 /**
  * ENIORA brand logo. The full artwork is a 2048×2048 lockup containing the
@@ -6,7 +7,7 @@ import type { SVGProps } from 'react'
  * crops via `viewBox` over the same path so colour stays themeable
  * (`fill: currentColor`).
  */
-type Variant = 'full' | 'mark' | 'wordmark' | 'lockup'
+type Variant = 'full' | 'mark' | 'wordmark' | 'lockup' | 'tech'
 
 const VIEWBOX: Record<Variant, string> = {
   full: '0 0 2048 2048',
@@ -14,6 +15,8 @@ const VIEWBOX: Record<Variant, string> = {
   wordmark: '255 1325 1560 270',
   // Crown + ENIORA wordmark beneath it, tightly framed (the real lockup).
   lockup: '255 290 1555 1305',
+  // Lockup + "TECHNOLOGY" tagline baked in beneath (extra height below ENIORA).
+  tech: '255 290 1555 1510',
 }
 
 const PATH =
@@ -24,7 +27,52 @@ interface LogoProps extends SVGProps<SVGSVGElement> {
   title?: string
 }
 
+/* "TECHNOLOGY" tagline styling — Space Grotesk, wide tracking, theme-aware fill
+   (black on light backgrounds, light on dark) so one mark works everywhere. */
+const TECH_TEXT_STYLE: CSSProperties = {
+  fontFamily: 'var(--font-display, "Space Grotesk", sans-serif)',
+  fontSize: '200px',
+  fontWeight: 700,
+  letterSpacing: '0.05em',
+  fill: 'var(--text)',
+}
+
 export function Logo({ variant = 'wordmark', title = 'ENIORA', ...rest }: LogoProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
+
+  if (variant === 'tech') {
+    const hairL = `eh-l-${uid}`
+    const hairR = `eh-r-${uid}`
+    return (
+      <svg
+        viewBox={VIEWBOX.tech}
+        role="img"
+        aria-label={`${title} Technology`}
+        fill="currentColor"
+        fillRule="evenodd"
+        {...rest}
+      >
+        <title>{`${title} Technology`}</title>
+        <defs>
+          <linearGradient id={hairL} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#c79a2e" stopOpacity="0" />
+            <stop offset="1" stopColor="#c79a2e" stopOpacity="0.95" />
+          </linearGradient>
+          <linearGradient id={hairR} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#c79a2e" stopOpacity="0.95" />
+            <stop offset="1" stopColor="#c79a2e" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d={PATH} />
+        <rect x="270" y="1695" width="80" height="14" fill={`url(#${hairL})`} />
+        <rect x="1715" y="1695" width="80" height="14" fill={`url(#${hairR})`} />
+        <text x="1032.5" y="1774" textAnchor="middle" style={TECH_TEXT_STYLE}>
+          TECHNOLOGY
+        </text>
+      </svg>
+    )
+  }
+
   return (
     <svg
       viewBox={VIEWBOX[variant]}
