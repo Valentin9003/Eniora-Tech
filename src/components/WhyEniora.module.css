@@ -139,5 +139,17 @@
   }
   .statRow {
     flex-direction: column;
+    gap: 10px;
+  }
+  .bigStat {
+    flex: none;
+    padding: 13px 16px;
+  }
+  .bigValue {
+    font-size: 1.3rem;
+  }
+  .bigLabel {
+    font-size: 0.78rem;
+    margin-top: 3px;
   }
 }

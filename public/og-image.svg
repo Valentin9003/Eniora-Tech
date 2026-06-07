@@ -15,7 +15,7 @@
   <circle cx="1090" cy="560" r="240" fill="#dab13e" opacity="0.08" />
   <text x="80" y="250" font-family="'Space Grotesk', Arial, sans-serif" font-size="120" font-weight="700" fill="#16161a" letter-spacing="2">ENIORA</text>
   <rect x="84" y="290" width="180" height="8" rx="4" fill="url(#gold)" />
-  <text x="80" y="380" font-family="Arial, sans-serif" font-size="44" font-weight="600" fill="#3c3c44">Софтуер по поръчка, създаден да расте</text>
-  <text x="80" y="440" font-family="Arial, sans-serif" font-size="44" font-weight="600" fill="#3c3c44">заедно с бизнеса ви.</text>
+  <text x="80" y="380" font-family="Arial, sans-serif" font-size="44" font-weight="600" fill="#3c3c44">Сайтове, приложения и</text>
+  <text x="80" y="440" font-family="Arial, sans-serif" font-size="44" font-weight="600" fill="#3c3c44">софтуер по поръчка.</text>
   <text x="80" y="540" font-family="Arial, sans-serif" font-size="30" fill="#9a7518">eniora.tech</text>
 </svg>

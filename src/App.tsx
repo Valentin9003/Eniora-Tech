@@ -7,6 +7,7 @@ import { Technologies } from './components/Technologies'
 import { Process } from './components/Process'
 import { Showcase } from './components/Showcase'
 import { Boundaries } from './components/Boundaries'
+import { FAQ } from './components/FAQ'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 import { ScrollProgress } from './components/ScrollProgress'
@@ -28,6 +29,7 @@ export default function App() {
         <Process />
         <Showcase />
         <Boundaries />
+        <FAQ />
         <Contact />
       </main>
       <Footer />

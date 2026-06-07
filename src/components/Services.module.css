@@ -73,6 +73,7 @@
 }
 
 .icon {
+  align-self: center;
   display: grid;
   place-items: center;
   width: 54px;
@@ -86,12 +87,14 @@
 .title {
   font-size: 1.22rem;
   color: var(--text);
+  text-align: center;
 }
 
 .text {
   font-size: 0.95rem;
   color: var(--text-dim);
   line-height: 1.65;
+  text-align: center;
 }
 
 .points {
@@ -100,6 +103,7 @@
   padding: 12px 0 0;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
   border-top: 1px solid var(--border);
 }

@@ -71,6 +71,13 @@ export interface Dict {
     titleHighlight: string
     items: string[]
   }
+  faq: {
+    eyebrow: string
+    titleStart: string
+    titleHighlight: string
+    subtitle: string
+    items: { q: string; a: string }[]
+  }
   contact: {
     eyebrow: string
     titleStart: string
@@ -124,9 +131,9 @@ const bg: Dict = {
   },
   hero: {
     eyebrow: 'БЕЗ ШАБЛОНИ. БЕЗ ОГРАНИЧЕНИЯ.',
-    titleStart: 'Изграждаме архитектури, създадени да издържат',
+    titleStart: 'Изграждаме уеб сайтове, бизнес приложения и софтуерни архитектури, създадени да издържат',
     titleHighlight: 'там, където други достигат границите си',
-    lead: 'Изграждаме софтуер, който се адаптира към вашия бизнес, а не обратното.',
+    lead: 'Създаваме софтуер, който се адаптира към вашия бизнес, а не обратното.',
     lead2: 'Всеки проект се разработва със собствен програмен код, съобразен с вашите цели, процеси и бъдещо развитие.',
     ctaStart: 'Започни проект',
     ctaServices: 'Виж услугите',
@@ -426,6 +433,42 @@ const bg: Dict = {
       'Не обещаваме невъзможни срокове само за да започнем.',
     ],
   },
+  faq: {
+    eyebrow: 'Въпроси',
+    titleStart: 'Често задавани',
+    titleHighlight: 'въпроси',
+    subtitle: 'Кратки отговори на най-честите въпроси. Имате друг - просто ни пишете.',
+    items: [
+      {
+        q: 'Какви сайтове и софтуер изработвате?',
+        a: 'Всичко - от визитки, портфолио и едностранични (landing) сайтове до онлайн магазини, бизнес системи, интеграции и софтуер по поръчка.',
+      },
+      {
+        q: 'С какво се различавате от останалите?',
+        a: 'Не работим с готови, тромави платформи - създаваме всичко от нулата със собствен, оптимизиран и мащабируем код. Затова сайтът ви е по-бърз, по-лесен за поддръжка и не плащате месечни абонаменти за чужд софтуер. И най-важното: със собствен код можете да интегрирате практически всичко - имате гъвкаво решение, а не платформа в окови.',
+      },
+      {
+        q: 'Работите ли с малки проекти и частни лица?',
+        a: 'Да. Изработваме и малки сайтове, дори от по 1 страница - решението се мащабира спрямо нуждите и бюджета ви.',
+      },
+      {
+        q: 'Колко струва изработката?',
+        a: 'Зависи от обхвата и функционалностите. Свържете се с нас за безплатна оценка, без ангажимент.',
+      },
+      {
+        q: 'За колко време ще е готов проектът ми?',
+        a: 'Малките сайтове - обикновено за няколко дни; по-големите системи - според обхвата. Даваме ясен срок след кратко обсъждане.',
+      },
+      {
+        q: 'Получавам ли собственост върху кода и данните?',
+        a: 'Да - целият код и всички данни са изцяло ваши. Не оставате обвързани с нас и можете да продължите с когото пожелаете.',
+      },
+      {
+        q: 'Предлагате ли поддръжка след пускане?',
+        a: 'Да - поддръжка, обновления и развитие на проекта и след старта.',
+      },
+    ],
+  },
   showcase: {
     eyebrow: 'Възможности',
     titleStart: 'Какво може да изгради',
@@ -569,9 +612,9 @@ const en: Dict = {
   },
   hero: {
     eyebrow: 'NO TEMPLATES. NO LIMITS.',
-    titleStart: 'We build architectures designed to endure',
+    titleStart: 'We build websites, business apps and software architectures designed to endure',
     titleHighlight: 'where others hit their limits',
-    lead: 'We build software that adapts to your business, not the other way around.',
+    lead: 'We create software that adapts to your business, not the other way around.',
     lead2: 'Every project is developed with its own custom code, tailored to your goals, processes and future growth.',
     ctaStart: 'Start a Project',
     ctaServices: 'View Services',
@@ -869,6 +912,42 @@ const en: Dict = {
       'We don’t sell ready-made templates as custom systems.',
       'We don’t offer one-size-fits-all solutions for unique problems.',
       'We don’t promise impossible deadlines just to start.',
+    ],
+  },
+  faq: {
+    eyebrow: 'Questions',
+    titleStart: 'Frequently asked',
+    titleHighlight: 'questions',
+    subtitle: 'Quick answers to the most common questions. Got another - just message us.',
+    items: [
+      {
+        q: 'What websites and software do you build?',
+        a: 'Everything - from business cards, portfolios and single-page (landing) sites to online stores, business systems, integrations and custom software.',
+      },
+      {
+        q: 'What makes you different from the rest?',
+        a: 'We don’t use ready-made, clunky platforms - we build everything from scratch with our own custom, optimized and scalable code. That makes your site faster, easier to maintain, with no monthly subscription fees. Most importantly: with custom code you can integrate practically anything - you get a flexible solution, not a platform in shackles.',
+      },
+      {
+        q: 'Do you work with small projects and individuals?',
+        a: 'Yes. We build small sites too, even single-page ones - the solution scales to your needs and budget.',
+      },
+      {
+        q: 'How much does it cost?',
+        a: 'It depends on the scope and features. Contact us for a free, no-commitment estimate.',
+      },
+      {
+        q: 'How long will my project take?',
+        a: 'Small sites - usually within a few days; larger systems - depending on scope. We give a clear timeline after a short chat.',
+      },
+      {
+        q: 'Do I own the code and data?',
+        a: 'Yes - all the code and data are fully yours. You are never tied to us and can continue with anyone you choose.',
+      },
+      {
+        q: 'Do you offer support after launch?',
+        a: 'Yes - support, updates and ongoing development after launch.',
+      },
     ],
   },
   showcase: {

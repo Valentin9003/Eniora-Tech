@@ -310,33 +310,92 @@ export default defineConfig({ plugins: [react()], base: '/repo-name/' })
 
 ---
 
-## SEO и пре-рендиране (SSG)
+## SEO — в кода и извън него
 
-Сайтът е оптимизиран за търсачки:
+### A. Какво вече е направено в кода ✅
 
 - **Пре-рендиране (SSG)** чрез `vite-react-ssg` — при `npm run build` цялото
-  съдържание се рендира в **статичен HTML** (`dist/index.html` ~100 KB), след което
-  се хидратира в браузъра. Google вижда пълен HTML, не празен `<div id="root">`.
-  > За едностраничен сайт това дава същата SEO полза като SSR, но остава статичен
-  > (лесен и бърз хостинг). Истински per-request SSR не е нужен тук.
-- **Meta тагове** в [`index.html`](index.html): `title`, `description`, `canonical`,
-  `robots`, Open Graph, Twitter Card, `theme-color`, `lang="bg"`.
-- **Структурирани данни (JSON-LD)** — `Organization`, `WebSite`, `ProfessionalService`
-  (име, URL, лого, имейл, телефон) → шанс за rich results в Google.
+  съдържание се рендира в **статичен HTML** (`dist/index.html`), след това се
+  хидратира. Google вижда пълен HTML, не празен `<div id="root">`.
+  > За едностраничен сайт това дава SEO ползата на SSR, но остава статичен.
+- **Meta тагове** ([`index.html`](index.html)): keyword-богати `title` и `description`,
+  `keywords`, `canonical`, `robots`, Open Graph, Twitter Card, `theme-color`, `lang="bg"`.
+- **Структурирани данни (JSON-LD):**
+  - `Organization` + `ProfessionalService` с **каталог на услугите** (`hasOfferCatalog`),
+    `knowsAbout`, телефон, имейл, област на обслужване (България).
+  - `WebSite`.
+  - **`FAQPage`** (от FAQ секцията) → шанс за **rich snippets** в Google.
 - [`public/robots.txt`](public/robots.txt) + [`public/sitemap.xml`](public/sitemap.xml).
 - [`public/og-image.svg`](public/og-image.svg) — изображение за споделяне.
+- Бързина (леко, статично, без тежки библиотеки) + responsive — фактори за класиране.
+- Ключови думи в съдържанието: изработка на сайт, визитки, портфолио, едностранични
+  (landing) сайтове, онлайн магазини, софтуер по поръчка, интеграции, автоматизация.
 
-**След деплой (за реално класиране):**
-1. Добави домейна в **Google Search Console** (https://search.google.com/search-console)
-   и подай `https://eniora.tech/sitemap.xml`.
-2. Провери структурираните данни с **Rich Results Test**
-   (https://search.google.com/test/rich-results).
-3. За най-добри социални визуализации: добави **`public/og-image.png` (1200×630)**
-   и смени `og:image` / `twitter:image` в `index.html` от `.svg` на `.png`
-   (Facebook/Twitter не рендират SVG).
-4. Създай **Google Business Profile** и добави линкове (`sameAs`) към соц. профили
-   в JSON-LD — помага за разпознаваемост.
-5. Класирането зависи и от **съдържание, скорост и външни връзки**, не само от кода.
+### B. Стъпки ИЗВЪН кода (това трябва да направиш ти) 🚀
+
+Кодът е „на ниво", но **класирането в Google зависи основно от стъпките по-долу.**
+
+**1. Google Search Console (задължително, безплатно)** — https://search.google.com/search-console
+   - Добави property за домейна `eniora.tech` (тип **Domain** — иска TXT запис в DNS).
+   - Подай sitemap: в „Sitemaps" въведи `sitemap.xml`.
+   - С „URL Inspection" → „Request indexing" за началната страница, за да я обходи по-бързо.
+   - Следи „Performance" (кои думи носят импресии/кликове) и „Pages" (индексиране/грешки).
+
+**2. Google Business Profile (много важно за фирма в БГ, безплатно)** — https://business.google.com
+   - Създай профил на ENIORA: дейност „Разработка на софтуер / Уеб дизайн", лого, описание,
+     телефон **0894 434 762**, имейл, сайт `https://eniora.tech`, район на обслужване.
+   - Това те вкарва в Google Maps и в дясната карта при търсене на „ENIORA"/услуги.
+   - Изисквай **отзиви** от клиенти — силен сигнал за доверие и локално класиране.
+
+**3. Профили в социални мрежи + `sameAs`**
+   - Направи LinkedIn / Facebook / Instagram страници на ENIORA.
+   - Дай ми линковете да ги добавя в JSON-LD (`sameAs`) и да включа LinkedIn иконата
+     във footer-а (сега е скрита). Google ги ползва за разпознаваемост на бранда.
+
+**4. OG изображение (за красиви визуализации при споделяне)**
+   - Сложи `public/og-image.png` (1200×630, лого + кратък текст) и в `index.html` смени
+     `og:image` / `twitter:image` от `.svg` на `.png` (Facebook/LinkedIn не рендират SVG).
+   - Тествай с https://www.opengraph.xyz или Facebook Sharing Debugger.
+
+**5. Валидирай структурираните данни**
+   - **Rich Results Test:** https://search.google.com/test/rich-results — провери
+     Organization, ProfessionalService и **FAQ** (трябва да излязат като валидни).
+
+**6. Провери скоростта (Core Web Vitals)**
+   - **PageSpeed Insights:** https://pagespeed.web.dev — цел 90+ и на mobile.
+
+**7. Аналитика (по избор, силно препоръчано)**
+   - Google Analytics 4 или по-лек вариант (Plausible / Umami) — да виждаш трафика.
+   - Мога да добавя кода, ако решиш кой инструмент.
+
+**8. Bing Webmaster Tools (бонус)** — https://www.bing.com/webmasters
+   - Подай същия sitemap (Bing/ChatGPT търсене ползват този индекс).
+
+**9. Външни връзки и каталози (off-page, дългосрочно)**
+   - Регистрирай фирмата в български бизнес каталози и портали за услуги.
+   - Качествени линкове от други сайтове са сред най-силните фактори за класиране.
+   - Пази **еднакви** име/телефон/имейл (NAP) навсякъде в мрежата.
+
+**10. Съдържание (дългосрочна стратегия)**
+   - Добавянето на блог/статии по теми („изработка на онлайн магазин", „цена на сайт"…)
+     дърпа дълга опашка от търсения. Мога да добавя блог секция, ако пожелаеш.
+
+### Реалистични очаквания ⏳
+
+Индексирането отнема дни; **реалното класиране — седмици до месеци**. За марковото
+търсене „ENIORA" ще излезеш бързо (особено с Google Business Profile); за конкурентни
+думи като „изработка на сайт" е нужно време, съдържание и външни връзки.
+
+### Бърз чеклист
+
+- [ ] Деплой на `eniora.tech` (HTTPS активен)
+- [ ] Google Search Console + подаден sitemap
+- [ ] Google Business Profile + отзиви
+- [ ] `og-image.png` (1200×630) + смяна на линковете
+- [ ] Соц. профили → `sameAs` в JSON-LD
+- [ ] Rich Results Test (вкл. FAQ) — без грешки
+- [ ] PageSpeed Insights 90+
+- [ ] (по избор) Аналитика, Bing, каталози, блог
 
 ---
 
