@@ -12,11 +12,13 @@ import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 import { ScrollProgress } from './components/ScrollProgress'
 import { FallingStar } from './components/FallingStar'
+import { Analytics } from '@vercel/analytics/react'
 
 export default function App() {
   return (
     <>
       <div className="ambient" aria-hidden="true" />
+      <Analytics />
       <ScrollProgress />
       <FallingStar />
       <Navbar />
