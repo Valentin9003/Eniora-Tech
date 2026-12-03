@@ -10,7 +10,6 @@ import {
   IconLocation,
   IconMail,
   IconPhone,
-  IconViber,
 } from './icons'
 import styles from './Contact.module.css'
 
@@ -70,8 +69,6 @@ type Status = 'idle' | 'sending' | 'sent' | 'error' | 'limited'
 type IconComponent = ComponentType<SVGProps<SVGSVGElement>>
 const detailIcons: Record<string, IconComponent> = {
   phone: IconPhone,
-  viber: IconViber,
-  mail: IconMail,
   clock: IconClock,
   location: IconLocation,
 }
