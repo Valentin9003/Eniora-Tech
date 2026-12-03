@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import type { CinemaView } from './types'
+import { createTargetLayers } from './bodyTargets'
+import type { CelestialBody, CinemaView } from './types'
 import type { mountCinema } from './mountCinema'
 import styles from './Cinema.module.css'
 
@@ -11,6 +12,8 @@ interface CinemaControls {
   playing: boolean
   togglePlaying: () => void
   launchComet: () => void
+  triggerBody: (body: CelestialBody) => void
+  registerTargets: (host: HTMLElement) => () => void
   theater: boolean
   setTheater: (opened: boolean) => void
   ready: boolean
@@ -18,6 +21,7 @@ interface CinemaControls {
 const CinemaContext = createContext<CinemaControls | null>(null)
 
 export function CinemaProvider({ children }: { children: ReactNode }) {
+  const [targets] = useState(createTargetLayers)
   const host = useRef<HTMLDivElement>(null)
   const controller = useRef<Controller | null>(null)
   const [view, setViewState] = useState<CinemaView>('panorama')
@@ -28,7 +32,7 @@ export function CinemaProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let cancelled = false
     import('./mountCinema').then(({ mountCinema }) => {
-      if (!cancelled && host.current) controller.current = mountCinema(host.current, setPlaying, setReady)
+      if (!cancelled && host.current) controller.current = mountCinema(host.current, setPlaying, setReady, targets)
     }).catch(() => { if (!cancelled) setReady(false) })
     return () => {
       cancelled = true
@@ -36,7 +40,13 @@ export function CinemaProvider({ children }: { children: ReactNode }) {
       controller.current = null
       delete document.documentElement.dataset.cinemaTheater
     }
-  }, [])
+  }, [targets])
+
+  const registerTargets = useCallback((element: HTMLElement) => {
+    const unregister = targets.register(element)
+    controller.current?.refreshTargets()
+    return unregister
+  }, [targets])
 
   const setView = useCallback((value: CinemaView) => {
     controller.current?.setView(value)
@@ -50,7 +60,8 @@ export function CinemaProvider({ children }: { children: ReactNode }) {
 
   return (
     <CinemaContext.Provider value={{
-      view, setView, playing, ready, theater, setTheater,
+      view, setView, playing, ready, theater, setTheater, registerTargets,
+      triggerBody: body => controller.current?.triggerBody(body),
       togglePlaying: () => controller.current?.togglePlaying(),
       launchComet: () => controller.current?.launchComet(),
     }}>

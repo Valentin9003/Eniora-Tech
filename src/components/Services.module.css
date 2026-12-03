@@ -14,7 +14,7 @@
   overflow: hidden;
   border: 1px solid #343437;
   border-radius: 0.85rem;
-  background: linear-gradient(145deg, #17181d, #101216 74%);
+  background: linear-gradient(145deg, rgb(21 22 27 / .88), rgb(10 12 16 / .87) 74%);
   transition: border-color 250ms, transform 250ms;
 }
 

@@ -1,3 +1,4 @@
+import { CelestialTargets } from './cinema/CelestialTargets'
 import { useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import { useReveal } from '../hooks/useReveal'
@@ -83,14 +84,15 @@ export function Showcase() {
   }
 
   return (
-    <section id="work" className={`${shared.section} ${styles.section}`} aria-labelledby="work-heading">
-      <div className={`container ${styles.layout}`}>
-        <header className={styles.heading}>
+    <section id="work" className={shared.section} aria-labelledby="work-heading">
+      <div className={`container ${shared.spread}`}>
+        <header className={shared.chapterHead}>
           <p className={shared.kicker}>{copy.kicker}</p>
           <h2 className={shared.title} id="work-heading">{copy.title}</h2>
           <p className={shared.intro}>{copy.intro}</p>
         </header>
-        <div ref={consoleRef} className={`${styles.console} ${visible ? styles.online : ''}`}>
+        <CelestialTargets className={shared.aperture} />
+        <div ref={consoleRef} className={`${shared.chapterBody} ${styles.console} ${visible ? styles.online : ''}`}>
           <div role="tablist" aria-label={copy.tabs} className={styles.tabs}>
             {copy.steps.map((step, index) => {
               const Icon = icons[index]

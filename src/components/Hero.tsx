@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import type { RefObject } from 'react'
 import { useI18n } from '../i18n/I18nContext'
 import { useCinema } from './cinema/CinemaContext'
+import { CelestialTargets } from './cinema/CelestialTargets'
 import optics from './OrbitalOptics.module.css'
 import styles from './Hero.module.css'
 
@@ -13,7 +14,8 @@ const copy = {
     camera: 'Гледна точка', panorama: 'Панорама', horizon: 'Черна дупка', planet: 'Планета и луна',
     comet: 'Пуснете комета', play: 'Пуснете движението', pause: 'Спрете движението',
     theater: 'Кинорежим', exit: 'Изход', close: 'Изход от кинорежима',
-    drag: 'Плъзнете или използвайте стрелките, за да завъртите камерата.',
+    explore: 'Изберете небесно тяло със знак +.',
+    drag: 'Плъзнете или използвайте стрелките, за да завъртите камерата. Изберете небесно тяло, за да го раздвижите.',
   },
   en: {
     eyebrow: 'Software engineering studio', title: 'Custom', emphasis: 'software.',
@@ -22,7 +24,8 @@ const copy = {
     camera: 'Camera angle', panorama: 'Panorama', horizon: 'Black hole', planet: 'Planet and moon',
     comet: 'Launch a comet', play: 'Play motion', pause: 'Pause motion',
     theater: 'Theater mode', exit: 'Exit', close: 'Exit theater mode',
-    drag: 'Drag or use the arrow keys to turn the camera.',
+    explore: 'Select a celestial body marked with a +.',
+    drag: 'Drag or use the arrow keys to turn the camera. Select a celestial body to set it in motion.',
   },
 }
 
@@ -118,6 +121,7 @@ export function Hero() {
   return (
     <section id="top" className={styles.hero} aria-labelledby="hero-title" data-theater={theater}>
       <div className={styles.stage}>
+        <CelestialTargets className={styles.skyTargets} />
         <div className={`container ${styles.foreground}`}>
           <div className={styles.copy}>
             <p className={styles.kicker}>{t.eyebrow}</p>
@@ -128,7 +132,12 @@ export function Hero() {
               <a href="#work" className={styles.demo}><Glyph name="play" />{t.demo}</a>
             </div>
           </div>
-          {ready && <div className={styles.controls}><FilmControls labels={t} openButtonRef={openButton} /></div>}
+          {ready && (
+            <div className={styles.controls}>
+              <p className={styles.explore}>{t.explore}</p>
+              <FilmControls labels={t} openButtonRef={openButton} />
+            </div>
+          )}
         </div>
       </div>
       <div className={styles.stack}>
@@ -152,6 +161,7 @@ export function Hero() {
             <Glyph name="close" />{t.exit}
           </button>
         </div>
+        {theater && <CelestialTargets className={optics.theaterTargets} />}
         <div className={optics.console}>
           <p id="cinema-navigation" className={optics.hint}>{t.drag}</p>
           <FilmControls labels={t} inTheater />

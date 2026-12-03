@@ -1,10 +1,10 @@
 .section {
   position: relative;
-  padding-block: clamp(4.5rem, 8vw, 7rem);
+  padding-block: clamp(3.5rem, 7vw, 6rem);
   scroll-margin-top: calc(var(--nav-h) + 1rem);
   color: var(--text);
-  background: linear-gradient(105deg, rgb(7 8 11 / .95), rgb(8 9 12 / .77));
-  border-block-start: 1px solid #24272e;
+  background: linear-gradient(to bottom, rgb(3 5 8 / .36), transparent 4rem, transparent calc(100% - 4rem), rgb(3 5 8 / .36));
+  border-block-start: 1px solid rgb(224 195 135 / .19);
 }
 
 .kicker {
@@ -39,14 +39,55 @@
   text-wrap: pretty;
 }
 
-.heading {
+.spread {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-  align-items: end;
-  gap: clamp(2rem, 5vw, 6rem);
-  margin-bottom: clamp(1.8rem, 3.7vw, 3.2rem);
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  grid-template-areas: 'head sky' 'body sky';
+  grid-template-rows: auto 1fr;
+  gap: clamp(1.5rem, 3.25vw, 3.25rem) clamp(1.5rem, 4vw, 4.6rem);
+  align-items: start;
 }
+.band {
+  grid-template-areas: 'head sky' 'body body';
+  grid-template-rows: auto auto;
+}
+.reverse {
+  grid-template-areas: 'body head' 'body sky';
+  grid-template-rows: auto 1fr;
+}
+.chapterHead { grid-area: head; align-self: center; min-width: 0; }
+.chapterHead .intro { margin-top: 1rem; max-width: 45ch; }
+.chapterBody { grid-area: body; min-width: 0; }
+.chapterHead, .chapterBody { isolation: isolate; position: relative; }
+.chapterHead::before, .chapterBody::before {
+  content: '';
+  position: absolute;
+  inset: -1.6rem -2rem;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 1rem;
+  background: rgb(5 7 10 / .82);
+  mask-image: linear-gradient(90deg, transparent, #000 2rem, #000 calc(100% - 2rem), transparent), linear-gradient(transparent, #000 1.6rem, #000 calc(100% - 1.6rem), transparent);
+  mask-composite: intersect;
+}
+.chapterHead::before { background: rgb(4 6 9 / .73); }
+.aperture {
+  grid-area: sky;
+  align-self: stretch;
+  min-height: clamp(17rem, 43svh, 30rem);
+}
+.band .aperture { min-height: clamp(12rem, 28svh, 20rem); }
+.reverse .aperture { min-height: clamp(12rem, 32svh, 24rem); }
 
-@media (max-width: 750px) {
-  .heading { grid-template-columns: 1fr; gap: 1rem; }
+@media (max-width: 760px) {
+  .section { padding-block: clamp(2.5rem, 6.5vw, 3.5rem); }
+  .spread, .band, .reverse {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'sky' 'body';
+    grid-template-rows: auto auto auto;
+    gap: 1.15rem;
+  }
+  .spread .aperture { min-height: clamp(9.3rem, 26svh, 14rem); margin-inline: -.5rem; }
+  .chapterHead .title { overflow-wrap: anywhere; }
+  .chapterHead::before, .chapterBody::before { inset: -1rem -1.2rem; }
 }

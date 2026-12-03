@@ -104,3 +104,7 @@
   .rail .expand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .rail .expand { width: 40px; }
 }
+
+.theater .theaterTargets { position: absolute; inset: 0; }
+.theaterTop, .console { position: relative; z-index: 3; pointer-events: none; }
+.theaterTop button, .console .rail { pointer-events: auto; }

@@ -1,3 +1,4 @@
+import { CelestialTargets } from './cinema/CelestialTargets'
 import { useReveal } from '../hooks/useReveal'
 import { useI18n } from '../i18n/I18nContext'
 import shared from './StudioSections.module.css'
@@ -161,15 +162,16 @@ export function Services() {
 
   return (
     <section id="services" className={shared.section} aria-labelledby="services-heading">
-      <div className="container">
-        <header className={shared.heading}>
+      <div className={`container ${shared.spread} ${shared.band}`}>
+        <header className={shared.chapterHead}>
           <div>
             <p className={shared.kicker}>{copy.label}</p>
             <h2 className={shared.title} id="services-heading">{copy.title}</h2>
           </div>
           <p className={shared.intro}>{copy.intro}</p>
         </header>
-        <div className={styles.grid}>
+        <CelestialTargets className={shared.aperture} />
+        <div className={`${shared.chapterBody} ${styles.grid}`}>
           {copy.items.map((service, index) => (
             <article key={index} className={styles.card}>
               <ServiceDiagram index={index} />

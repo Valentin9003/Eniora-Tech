@@ -1,3 +1,5 @@
+import shared from './StudioSections.module.css'
+import { CelestialTargets } from './cinema/CelestialTargets'
 import { useState } from 'react'
 import { useI18n } from '../i18n/I18nContext'
 import styles from './FAQ.module.css'
@@ -16,14 +18,15 @@ export function FAQ() {
   }
 
   return (
-    <section id="faq" className={`section ${styles.section}`} aria-labelledby="faq-heading">
-      <div className={`container ${styles.layout}`}>
-        <div>
+    <section id="faq" className={shared.section} aria-labelledby="faq-heading">
+      <div className={`container ${shared.spread}`}>
+        <header className={shared.chapterHead}>
           <span className="eyebrow">{t.faq.eyebrow}</span>
           <h2 id="faq-heading" className={styles.title}>{t.faq.titleStart} <em>{t.faq.titleHighlight}</em></h2>
           <p className={styles.subtitle}>{t.faq.subtitle}</p>
-        </div>
-        <div className={styles.list}>
+        </header>
+        <CelestialTargets className={shared.aperture} />
+        <div className={`${shared.chapterBody} ${styles.list}`}>
           {t.faq.items.map((item, index) => {
             const isOpen = open === index
             const answerId = `faq-answer-${index}`
