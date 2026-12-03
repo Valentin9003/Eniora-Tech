@@ -108,7 +108,7 @@ EnioraSoft/
       ├─ Process.tsx          # процес (7 стъпки, времева линия)
       ├─ Showcase.tsx         # „Възможности" (9 карти)
       ├─ Boundaries.tsx       # „Какво НЕ правим" (3 твърдения)
-      ├─ Contact.tsx          # контакт форма (Web3Forms) + телефон/Viber/имейл
+      ├─ Contact.tsx          # контакт форма (Web3Forms) + телефон за обаждания
       ├─ Footer.tsx           # футър (лого, връзки, контакти)
       ├─ CodeBackdrop.tsx     # плаващи код символи на фона
       ├─ SpotlightCard.tsx    # интерактивна карта (3D наклон + сияние + ръб)
@@ -137,7 +137,7 @@ EnioraSoft/
 6. **Процес** — 7 стъпки (тъмна секция)
 7. **Възможности** — 9 неща, които ENIORA изгражда
 8. **Какво НЕ правим** — 3 твърдения за доверие (тъмна секция)
-9. **Контакти** — форма + телефон / Viber / имейл
+9. **Контакти** — форма + телефон за обаждания
 10. **Footer**
 
 Тъмните секции (графитено сиво) се редуват със светлите за ритъм.
@@ -224,7 +224,7 @@ EnioraSoft/
   > включи hCaptcha в Web3Forms таблото.
 
 **Доставка:** ключът `WEB3FORMS_KEY` е в началото на `Contact.tsx` (публичен по дизайн -
-праща само на регистрирания имейл `office.eniora@gmail.com`). В писмото отиват име, имейл,
+праща само на получателя, конфигуриран в Web3Forms). В писмото отиват име, имейл,
 **телефон** и съобщение; имейлът на клиента става **reply-to**.
 
 **Смяна на получаващия имейл:** регистрирай новия имейл на https://web3forms.com,
@@ -233,7 +233,7 @@ EnioraSoft/
 > Бележка: Web3Forms работи само от браузър (client-side) - затова тест от сървър
 > (curl) връща грешка, но от истинския сайт работи.
 
-Показваните контакти (Телефон · Viber · Имейл) са в `translations.ts → contact.details`.
+Показваният телефон за обаждания е в `translations.ts → contact.details`. Писмени запитвания се приемат само през контактната форма.
 
 ---
 
@@ -242,8 +242,7 @@ EnioraSoft/
 | Какво | Къде |
 | --- | --- |
 | Всякакъв **текст** (BG/EN) | `src/i18n/translations.ts` |
-| **Телефон / Viber** | `translations.ts → contact.details` + `src/components/Footer.tsx` |
-| Показван **имейл** | `translations.ts → contact.details` (`mail`) |
+| **Телефон за обаждания** | `translations.ts → contact.details` + `src/components/Footer.tsx` |
 | Имейл, на който идват **запитванията** | `src/components/Contact.tsx → WEB3FORMS_KEY` (регистрираният в Web3Forms) |
 | **Цветове** | `src/styles/global.css` (`:root` и `.theme-dark`) |
 | **Размер на шрифта** глобално | `src/styles/global.css → html { font-size }` |
@@ -322,7 +321,7 @@ export default defineConfig({ plugins: [react()], base: '/repo-name/' })
   `keywords`, `canonical`, `robots`, Open Graph, Twitter Card, `theme-color`, `lang="bg"`.
 - **Структурирани данни (JSON-LD):**
   - `Organization` + `ProfessionalService` с **каталог на услугите** (`hasOfferCatalog`),
-    `knowsAbout`, телефон, имейл, област на обслужване (България).
+    `knowsAbout`, телефон, област на обслужване (България).
   - `WebSite`.
   - **`FAQPage`** (от FAQ секцията) → шанс за **rich snippets** в Google.
 - [`public/robots.txt`](public/robots.txt) + [`public/sitemap.xml`](public/sitemap.xml).
@@ -343,7 +342,7 @@ export default defineConfig({ plugins: [react()], base: '/repo-name/' })
 
 **2. Google Business Profile (много важно за фирма в БГ, безплатно)** — https://business.google.com
    - Създай профил на ENIORA: дейност „Разработка на софтуер / Уеб дизайн", лого, описание,
-     телефон **0894 434 762**, имейл, сайт `https://eniora.tech`, район на обслужване.
+     телефон **0894 434 762**, сайт `https://eniora.tech`, район на обслужване.
    - Това те вкарва в Google Maps и в дясната карта при търсене на „ENIORA"/услуги.
    - Изисквай **отзиви** от клиенти — силен сигнал за доверие и локално класиране.
 
@@ -374,7 +373,7 @@ export default defineConfig({ plugins: [react()], base: '/repo-name/' })
 **9. Външни връзки и каталози (off-page, дългосрочно)**
    - Регистрирай фирмата в български бизнес каталози и портали за услуги.
    - Качествени линкове от други сайтове са сред най-силните фактори за класиране.
-   - Пази **еднакви** име/телефон/имейл (NAP) навсякъде в мрежата.
+   - Пази **еднакви** име/телефон и уебсайт навсякъде в мрежата.
 
 **10. Съдържание (дългосрочна стратегия)**
    - Добавянето на блог/статии по теми („изработка на онлайн магазин", „цена на сайт"…)

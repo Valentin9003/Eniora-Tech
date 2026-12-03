@@ -1,5 +1,5 @@
 import { useI18n } from '../i18n/I18nContext'
-import { IconLinkedin, IconMail, IconPhone, IconViber } from './icons'
+import { IconLinkedin, IconPhone } from './icons'
 import { Logo } from './Logo'
 import styles from './Footer.module.css'
 
@@ -23,20 +23,6 @@ export function Footer() {
             <div className={styles.socials}>
               <a className={styles.social} href="tel:+359894434762" aria-label="Call ENIORA">
                 <IconPhone width={20} height={20} />
-              </a>
-              <a
-                className={styles.social}
-                href="viber://chat?number=%2B359894434762"
-                aria-label="ENIORA on Viber"
-              >
-                <IconViber width={20} height={20} />
-              </a>
-              <a
-                className={styles.social}
-                href="mailto:office.eniora@gmail.com"
-                aria-label="Email ENIORA"
-              >
-                <IconMail width={20} height={20} />
               </a>
               {/* LinkedIn — скрит за момента; махни style-а, за да го покажеш */}
               <a
