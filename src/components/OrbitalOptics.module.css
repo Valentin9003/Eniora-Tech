@@ -1,0 +1,94 @@
+/* Engraved sight, ecliptic and meridian. These vector-sharp optics sit over the
+   dusty canvas photograph. The thin rings take their hue and tilt from the scene. */
+.instrument {
+  --ruler: 211 183 138;
+  --ice: 146 186 204;
+  --tilt: -23deg;
+  --bank: 17deg;
+  --motion-state: paused;
+  pointer-events: none;
+  position: absolute;
+  width: min(46%, 65vh, 660px);
+  aspect-ratio: 1;
+  left: 75%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+}
+[data-stellar-active="true"] .instrument { --motion-state: running; }
+[data-mode="eclipse"] .instrument { --ruler: 244 171 100; --ice: 182 168 147; --tilt: -9deg; --bank: 24deg; }
+[data-mode="nebula"] .instrument { --ruler: 168 190 222; --ice: 194 150 212; --tilt: 26deg; --bank: -29deg; }
+.aperture, .ecliptic, .meridian, .reticle { position: absolute; inset: 5%; pointer-events: none; }
+.aperture { border-radius: 50%; mask-image: conic-gradient(from 8deg, transparent 8deg, #000 35deg 64deg, transparent 102deg 153deg, #000 190deg 242deg, transparent 268deg 360deg); }
+.aperture::before, .aperture::after, .aperture i, .aperture b { content: ''; position: absolute; border-radius: 50%; }
+.aperture::before { inset: 0; border: 1px solid rgb(var(--ruler) / .22); }
+.aperture::after {
+  inset: 1.6%;
+  background: repeating-conic-gradient(from 0deg, rgb(var(--ruler) / .55) 0 .22deg, transparent .35deg 3deg);
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  animation: revolution 190s linear infinite;
+  animation-play-state: var(--motion-state);
+}
+.aperture i { inset: 2.9%; border: 1px solid rgb(var(--ruler) / .2); }
+.aperture b {
+  inset: .8%;
+  background: repeating-conic-gradient(from 1.5deg, rgb(var(--ruler) / .6) 0 .28deg, transparent .4deg 15deg);
+  mask-image: radial-gradient(closest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+  animation: revolution 190s linear infinite;
+  animation-play-state: var(--motion-state);
+}
+.ecliptic, .meridian {
+  inset: 10% -4%;
+  transform: rotate(var(--tilt)) scaleY(.5);
+  border-radius: 50%;
+  transition: transform 1s cubic-bezier(.2,.8,.25,1);
+  border: 1px solid rgb(var(--ruler) / .22);
+  mask-image: linear-gradient(95deg, #000, transparent 25% 72%, #000);
+}
+.meridian { inset: 11% 4%; transform: rotate(var(--bank)) scaleX(.53); border-color: rgb(var(--ice) / .33); mask-image: linear-gradient(0deg,#000 2%,transparent 29% 72%, #000); }
+.ecliptic i, .meridian i { position: absolute; inset: 1.5%; border: 1px dotted rgb(var(--ice) / .42); border-radius: inherit; }
+.reticle { inset: 3%; background:
+  linear-gradient(rgb(var(--ruler) / .45), rgb(var(--ruler) / .45)) 50% 0 / 1px 6px,
+  linear-gradient(rgb(var(--ruler) / .45), rgb(var(--ruler) / .45)) 50% 100% / 1px 6px,
+  linear-gradient(90deg, rgb(var(--ice) / .5), rgb(var(--ice) / .5)) 0 50% / 6px 1px,
+  linear-gradient(90deg, rgb(var(--ice) / .5), rgb(var(--ice) / .5)) 100% 50% / 6px 1px;
+  background-repeat: no-repeat;
+}
+.fallback {
+  pointer-events: none;
+  position: absolute;
+  left: 75%; top: 50%;
+  width: clamp(80px, 12vw, 180px); aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 27%, #302c35, #080b13 69%, #edbe7c 95%);
+  box-shadow: 1px 1px 5px #f9bc70, 4px 3px 30px #a16a3b99, 12px 8px 65px #b8793e55;
+}
+[data-rendered="true"] .fallback { display: none; }
+@keyframes revolution { to { transform: rotate(1turn); } }
+@media (max-width: 839px) {
+  .instrument { width: min(70%, 335px); left: 50%; }
+  .fallback { left: 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ecliptic, .meridian { transition: none; }
+}
+
+/* A brief wavefront, drawn twice to separate the hot edge from its spectral wake. */
+.wave, .wave::before, .wave i, .wave b { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
+.wave::before, .wave i, .wave b {
+  content: '';
+  opacity: 0;
+  background: conic-gradient(from var(--tilt), transparent 4%, rgb(var(--ruler) / .92) 16%, rgb(var(--ice) / .35) 37%, transparent 50% 58%, rgb(var(--ice) / .85) 72%, rgb(var(--ruler) / .28) 84%, transparent);
+  mask-image: radial-gradient(closest-side, transparent 90%, #000 98%, transparent 100%);
+  animation: propagate 1.45s cubic-bezier(.16,.65,.34,1) both;
+  animation-play-state: var(--motion-state);
+}
+.wave i { animation-delay: 110ms; animation-duration: 1.5s; mask-image: radial-gradient(closest-side, transparent 97%, #000 99%, transparent); }
+.wave b { animation-delay: 200ms; animation-duration: 1.32s; filter: blur(1px); }
+@keyframes propagate {
+  0% { transform: scale(.14); opacity: 0; }
+  22% { opacity: .72; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .wave { display: none; } }

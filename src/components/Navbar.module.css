@@ -1,195 +1,25 @@
-.header {
-  position: fixed;
-  inset: 0 0 auto 0;
-  z-index: 100;
-  height: var(--nav-h);
-  display: flex;
-  align-items: center;
-  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease,
-    backdrop-filter 0.35s ease;
-  border-bottom: 1px solid transparent;
+.header { position: fixed; z-index: 100; inset: 0 0 auto; height: var(--nav-h); border-bottom: 1px solid #262b31; background: rgb(6 9 14 / .96); }
+.scrolled { background: rgb(8 11 16 / .94); backdrop-filter: blur(16px); }
+.nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; }
+.brand { display: inline-flex; padding-block: 8px; }
+.brandLockup { display: flex; align-items: center; gap: .65rem; color: #f6f1e8; font-size: 1.12rem; font-weight: 650; letter-spacing: .105em; line-height: 1; white-space: nowrap; }
+.brandLogo { flex: none; width: 40px; height: 25px; color: var(--gold); }
+.brandTech { margin-left: .28em; color: var(--gold); font-weight: 400; letter-spacing: .04em; }
+.desktopLinks, .mobileLinks { list-style: none; padding: 0; }
+.desktopLinks, .actions, .mobileActions { display: flex; align-items: center; gap: clamp(.5rem, 1.6vw, 1.65rem); }
+.link { display: inline-block; position: relative; padding: .6rem .1rem; font-size: .9rem; font-weight: 450; color: var(--text-dim); transition: color .2s; }
+.link::after { content: ''; position: absolute; bottom: .25rem; left: 0; right: 0; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .22s; }
+.link:hover, .linkActive { color: var(--text); }
+.link:hover::after, .linkActive::after { transform: scaleX(1); }
+.navCta { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; background: #181a1d; border: 1px solid #5b5141; border-radius: 6px; padding: .5rem 1rem; font-size: .87rem; font-weight: 550; color: #f7dfb7; }
+.navCta:hover { background: #2d2922; border-color: var(--gold); }
+.mobileActions, .mobilePanel { display: none; }
+.menuBtn { display: grid; place-items: center; width: 42px; height: 42px; border: 0; background: transparent; }
+.menuBtn svg { width: 24px; height: 24px; }
+@media (max-width: 920px) {
+  .desktopLinks, .actions { display: none; }
+  .mobileActions { display: flex; }
+  .mobileOpen { display: grid; gap: 1rem; padding: 1rem max(1.25rem, 5vw) 1.5rem; background: #0c1016; border-bottom: 1px solid var(--border); max-height: calc(100dvh - var(--nav-h)); overflow-y: auto; }
+  .mobileLink { display: block; padding: .8rem .2rem; border-bottom: 1px solid var(--border); }
 }
-
-.scrolled {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  border-bottom-color: var(--border);
-  box-shadow: 0 8px 30px -20px rgba(22, 22, 26, 0.35);
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  width: 100%;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  margin-right: auto;
-  color: var(--gold);
-}
-
-.brandLogo {
-  height: 58px;
-  width: auto;
-  flex-shrink: 0;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.brand:hover .brandLogo {
-  transform: scale(1.06);
-}
-
-.desktopLinks {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  list-style: none;
-  padding: 0;
-}
-
-.link {
-  position: relative;
-  display: inline-block;
-  padding: 8px 14px;
-  font-size: 0.93rem;
-  font-weight: 500;
-  color: var(--text-soft);
-  border-radius: 8px;
-  transition: color 0.25s ease, background 0.25s ease;
-}
-
-.link::after {
-  content: '';
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 4px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--grad);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform 0.3s ease;
-}
-
-.link:hover {
-  color: var(--text);
-}
-
-.link:hover::after,
-.linkActive::after {
-  transform: scaleX(1);
-}
-
-.linkActive {
-  color: var(--text);
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.actions .btn {
-  padding: 11px 20px;
-  font-size: 0.9rem;
-}
-
-.mobileActions {
-  display: none;
-  align-items: center;
-  gap: 10px;
-}
-
-.menuBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  cursor: pointer;
-  transition: border-color 0.25s ease, background 0.25s ease;
-}
-
-.menuBtn:hover {
-  border-color: var(--border-strong);
-}
-
-.mobilePanel {
-  position: fixed;
-  inset: var(--nav-h) 0 auto 0;
-  z-index: 99;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding: 22px 24px 30px;
-  background: rgba(255, 255, 255, 0.98);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 24px 50px -28px rgba(22, 22, 26, 0.4);
-  transform: translateY(-12px);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
-}
-
-.mobileOpen {
-  transform: translateY(0);
-  opacity: 1;
-  visibility: visible;
-}
-
-.mobileLinks {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  list-style: none;
-  padding: 0;
-}
-
-.mobileLink {
-  display: block;
-  padding: 13px 14px;
-  font-size: 1.05rem;
-  font-weight: 500;
-  color: var(--text-soft);
-  border-radius: 10px;
-  border: 1px solid transparent;
-  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
-}
-
-.mobileLink:hover {
-  color: var(--text);
-  background: var(--surface);
-  border-color: var(--border);
-}
-
-.mobileFooter {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.mobileFooter .btn {
-  width: 100%;
-}
-
-@media (max-width: 960px) {
-  .desktopLinks,
-  .actions {
-    display: none;
-  }
-  .mobileActions {
-    display: flex;
-  }
-}
+@media (max-width: 370px) { .brandLockup { gap: .45rem; font-size: .99rem; } .brandLogo { width: 25px; } .mobileActions { gap: .1rem; } .brandLockup { letter-spacing: .055em; } .nav { gap: .6rem; } }

@@ -1,16 +1,7 @@
-import type { ChangeEvent, ComponentType, FormEvent, SVGProps } from 'react'
+import type { ChangeEvent, FormEvent } from 'react'
 import { useRef, useState } from 'react'
 import { useI18n } from '../i18n/I18nContext'
-import { CodeBackdrop } from './CodeBackdrop'
-import { Reveal } from './Reveal'
-import {
-  IconArrowRight,
-  IconCheck,
-  IconClock,
-  IconLocation,
-  IconMail,
-  IconPhone,
-} from './icons'
+import { IconCheck, IconPhone } from './icons'
 import styles from './Contact.module.css'
 
 interface FormState {
@@ -66,13 +57,6 @@ function recordSubmit() {
 
 type Status = 'idle' | 'sending' | 'sent' | 'error' | 'limited'
 
-type IconComponent = ComponentType<SVGProps<SVGSVGElement>>
-const detailIcons: Record<string, IconComponent> = {
-  phone: IconPhone,
-  clock: IconClock,
-  location: IconLocation,
-}
-
 export function Contact() {
   const { t } = useI18n()
   const [form, setForm] = useState<FormState>(empty)
@@ -105,7 +89,7 @@ export function Contact() {
       case 'message':
         return v.length < 10 ? t.contact.errMessage : undefined
       default:
-        return undefined // company is optional
+        return undefined
     }
   }
 
@@ -117,7 +101,9 @@ export function Contact() {
       if (err) next[field] = err
     }
     setErrors(next)
-    return Object.keys(next).length === 0
+    const firstInvalid = required.find((field) => next[field])
+    if (firstInvalid) document.getElementById(firstInvalid)?.focus()
+    return !firstInvalid
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -166,129 +152,78 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className={`section ${styles.section}`}>
-      <CodeBackdrop />
-      <div className={`container ${styles.inner}`}>
-        <div className={styles.layout}>
-          <Reveal className={styles.intro}>
-            <span className="eyebrow">{t.contact.eyebrow}</span>
-            <h2 className="section-title">
-              {t.contact.titleStart} <span className="grad">{t.contact.titleHighlight}</span>
-            </h2>
-            <p className="section-subtitle">{t.contact.subtitle}</p>
+    <section id="contact" aria-labelledby="contact-heading" className={`section ${styles.section}`}>
+      <div className={`container ${styles.layout}`}>
+        <div className={styles.intro}>
+          <span className="eyebrow">{t.contact.eyebrow}</span>
+          <h2 id="contact-heading" className={styles.title}>
+            {t.contact.titleStart} <em>{t.contact.titleHighlight}</em>
+          </h2>
+          <p className={styles.subtitle}>{t.contact.subtitle}</p>
 
-            <ul className={styles.details}>
-              {t.contact.details.map((detail) => {
-                const Icon = detailIcons[detail.id] ?? IconMail
-                return (
-                  <li key={detail.id} className={styles.detail}>
-                    <span className={styles.detailIcon}>
-                      <Icon />
-                    </span>
-                    <span className={styles.detailText}>
-                      <span className={styles.detailLabel}>{detail.label}</span>
-                      {detail.href ? (
-                        <a className={styles.detailValue} href={detail.href}>
-                          {detail.value}
-                        </a>
-                      ) : (
-                        <span className={styles.detailValue}>{detail.value}</span>
-                      )}
-                    </span>
-                  </li>
-                )
-              })}
-            </ul>
-          </Reveal>
-
-          <Reveal className={styles.formWrap} delay={80}>
-            {status === 'sent' ? (
-              <div className={styles.success} role="status">
-                <span className={styles.successIcon}>
-                  <IconCheck width={28} height={28} />
-                </span>
-                <h3 className={styles.successTitle}>{t.contact.successTitle}</h3>
-                <p className={styles.successText}>{t.contact.successText}</p>
-                <button type="button" className="btn btn-ghost" onClick={() => setStatus('idle')}>
-                  {t.contact.successAgain}
-                </button>
+          {t.contact.details.map((detail) => (
+            <div key={detail.id} className={styles.detail}>
+              <span className={styles.detailIcon} aria-hidden="true"><IconPhone width={19} height={19} /></span>
+              <div>
+                <span className={styles.detailLabel}>{detail.label}</span>
+                <a className={styles.detailValue} href={detail.href}>{detail.value}</a>
               </div>
-            ) : (
-              <form className={styles.form} onSubmit={handleSubmit} noValidate>
-                <input
-                  ref={botRef}
-                  type="text"
-                  name="botcheck"
-                  className={styles.hp}
-                  tabIndex={-1}
-                  autoComplete="off"
-                  aria-hidden="true"
-                />
-                <div className={styles.row}>
-                  <Field
-                    id="name"
-                    label={t.contact.nameLabel}
-                    placeholder={t.contact.namePlaceholder}
-                    value={form.name}
-                    error={errors.name}
-                    onChange={handleChange}                  />
-                  <Field
-                    id="email"
-                    label={t.contact.emailLabel}
-                    type="email"
-                    placeholder={t.contact.emailPlaceholder}
-                    value={form.email}
-                    error={errors.email}
-                    onChange={handleChange}                  />
-                </div>
+            </div>
+          ))}
+        </div>
 
-                <Field
-                  id="phone"
-                  label={t.contact.phoneLabel}
-                  type="tel"
-                  placeholder={t.contact.phonePlaceholder}
-                  value={form.phone}
-                  error={errors.phone}
+        <div className={styles.formWrap}>
+          {status === 'sent' ? (
+            <div className={styles.success} role="status">
+              <span className={styles.successIcon} aria-hidden="true"><IconCheck width={26} height={26} /></span>
+              <h3>{t.contact.successTitle}</h3>
+              <p>{t.contact.successText}</p>
+              <button type="button" className={styles.again} onClick={() => setStatus('idle')}>
+                {t.contact.successAgain}
+              </button>
+            </div>
+          ) : (
+            <form className={styles.form} onSubmit={handleSubmit} noValidate aria-labelledby="contact-heading">
+              <input
+                ref={botRef}
+                type="text"
+                name="botcheck"
+                className={styles.hp}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
+              <div className={styles.row}>
+                <Field id="name" label={t.contact.nameLabel} value={form.name} error={errors.name} onChange={handleChange} />
+                <Field id="email" type="email" label={t.contact.emailLabel} value={form.email} error={errors.email} onChange={handleChange} />
+              </div>
+              <Field id="phone" type="tel" label={t.contact.phoneLabel} value={form.phone} error={errors.phone} onChange={handleChange} />
+              <div className={styles.field}>
+                <label htmlFor="message">{t.contact.messageLabel}</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  className={styles.input}
+                  placeholder={t.contact.messagePlaceholder}
+                  rows={4}
+                  value={form.message}
                   onChange={handleChange}
+                  required
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? 'message-error' : undefined}
                 />
-
-                <div className={styles.field}>
-                  <label htmlFor="message" className={styles.label}>
-                    {t.contact.messageLabel}
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    className={[styles.input, styles.textarea, errors.message ? styles.invalid : '']
-                      .filter(Boolean)
-                      .join(' ')}
-                    placeholder={t.contact.messagePlaceholder}
-                    rows={5}
-                    value={form.message}
-                    onChange={handleChange}                  />
-                  {errors.message && <span className={styles.errorMsg}>{errors.message}</span>}
-                </div>
-
-                {status === 'error' && <p className={styles.formError}>{t.contact.errSend}</p>}
-                {status === 'limited' && <p className={styles.formError}>{t.contact.errLimit}</p>}
-
-                <button
-                  type="submit"
-                  className={`btn btn-primary ${styles.submit}`}
-                  disabled={status === 'sending'}
-                >
-                  {status === 'sending' ? (
-                    t.contact.sending
-                  ) : (
-                    <>
-                      {t.contact.submit} <IconArrowRight width={18} height={18} />
-                    </>
-                  )}
+                {errors.message && <span id="message-error" className={styles.errorMsg}>{errors.message}</span>}
+              </div>
+              {status === 'error' && <p role="alert" className={styles.formError}>{t.contact.errSend}</p>}
+              {status === 'limited' && <p role="alert" className={styles.formError}>{t.contact.errLimit}</p>}
+              <div className={styles.sendRow}>
+                <button type="submit" className={styles.submit} disabled={status === 'sending'}>
+                  {status === 'sending' ? t.contact.sending : t.contact.submit}
                 </button>
                 <p className={styles.note}>{t.contact.note}</p>
-              </form>
-            )}
-          </Reveal>
+              </div>
+            </form>
+          )}
         </div>
       </div>
     </section>
@@ -296,31 +231,31 @@ export function Contact() {
 }
 
 interface FieldProps {
-  id: keyof FormState
+  id: 'name' | 'email' | 'phone'
   label: string
   value: string
   onChange: (event: ChangeEvent<HTMLInputElement>) => void
-  type?: string
-  placeholder?: string
+  type?: 'text' | 'email' | 'tel'
   error?: string
 }
 
-function Field({ id, label, value, onChange, type = 'text', placeholder, error }: FieldProps) {
+function Field({ id, label, value, onChange, type = 'text', error }: FieldProps) {
   return (
     <div className={styles.field}>
-      <label htmlFor={id} className={styles.label}>
-        {label}
-      </label>
+      <label htmlFor={id}>{label}</label>
       <input
         id={id}
         name={id}
         type={type}
-        className={[styles.input, error ? styles.invalid : ''].filter(Boolean).join(' ')}
-        placeholder={placeholder}
+        className={styles.input}
+        autoComplete={id === 'phone' ? 'tel' : id}
         value={value}
         onChange={onChange}
+        required
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? `${id}-error` : undefined}
       />
-      {error && <span className={styles.errorMsg}>{error}</span>}
+      {error && <span id={`${id}-error`} className={styles.errorMsg}>{error}</span>}
     </div>
   )
 }
