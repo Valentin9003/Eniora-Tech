@@ -1,4 +1,4 @@
-.section { background: #0e1015; }
+.section { background: rgb(10 12 15 / .82); }
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);

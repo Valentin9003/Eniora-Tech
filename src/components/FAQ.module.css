@@ -1,4 +1,4 @@
-.section { background: #0c0f14; border-block-start: 1px solid var(--border); }
+.section { background: rgb(9 11 14 / .86); border-block-start: 1px solid var(--border); }
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);

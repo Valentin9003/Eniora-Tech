@@ -1,3 +1,4 @@
+import { CinemaProvider } from './components/cinema/CinemaContext'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
 import { Services } from './components/Services'
@@ -13,7 +14,7 @@ import { Analytics } from '@vercel/analytics/react'
 
 export default function App() {
   return (
-    <>
+    <CinemaProvider>
       <Analytics />
       <ScrollProgress />
       <Navbar />
@@ -28,6 +29,6 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-    </>
+    </CinemaProvider>
   )
 }

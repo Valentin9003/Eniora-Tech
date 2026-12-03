@@ -1,94 +1,106 @@
-/* Engraved sight, ecliptic and meridian. These vector-sharp optics sit over the
-   dusty canvas photograph. The thin rings take their hue and tilt from the scene. */
-.instrument {
-  --ruler: 211 183 138;
-  --ice: 146 186 204;
-  --tilt: -23deg;
-  --bank: 17deg;
-  --motion-state: paused;
-  pointer-events: none;
-  position: absolute;
-  width: min(46%, 65vh, 660px);
-  aspect-ratio: 1;
-  left: 75%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  mix-blend-mode: screen;
+/* A compact camera bar. The movie remains full-bleed as the controls change. */
+.rail {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  padding: 3px;
+  border: 1px solid rgb(239 213 160 / .32);
+  border-radius: 7px;
+  box-shadow: inset 0 1px 0 rgb(255 232 186 / .08), 0 5px 25px #0005;
+  background: rgb(11 12 14 / .86);
+  color: #f6edda;
+  backdrop-filter: blur(9px);
 }
-[data-stellar-active="true"] .instrument { --motion-state: running; }
-[data-mode="eclipse"] .instrument { --ruler: 244 171 100; --ice: 182 168 147; --tilt: -9deg; --bank: 24deg; }
-[data-mode="nebula"] .instrument { --ruler: 168 190 222; --ice: 194 150 212; --tilt: 26deg; --bank: -29deg; }
-.aperture, .ecliptic, .meridian, .reticle { position: absolute; inset: 5%; pointer-events: none; }
-.aperture { border-radius: 50%; mask-image: conic-gradient(from 8deg, transparent 8deg, #000 35deg 64deg, transparent 102deg 153deg, #000 190deg 242deg, transparent 268deg 360deg); }
-.aperture::before, .aperture::after, .aperture i, .aperture b { content: ''; position: absolute; border-radius: 50%; }
-.aperture::before { inset: 0; border: 1px solid rgb(var(--ruler) / .22); }
-.aperture::after {
-  inset: 1.6%;
-  background: repeating-conic-gradient(from 0deg, rgb(var(--ruler) / .55) 0 .22deg, transparent .35deg 3deg);
-  mask-image: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
-  animation: revolution 190s linear infinite;
-  animation-play-state: var(--motion-state);
+.rail button, .exit, .selector {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  min-width: 0;
+  gap: .45rem;
+  padding: .4rem .7rem;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  font: 500 .875rem/1.15 var(--font-sans);
+  white-space: nowrap;
 }
-.aperture i { inset: 2.9%; border: 1px solid rgb(var(--ruler) / .2); }
-.aperture b {
-  inset: .8%;
-  background: repeating-conic-gradient(from 1.5deg, rgb(var(--ruler) / .6) 0 .28deg, transparent .4deg 15deg);
-  mask-image: radial-gradient(closest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
-  animation: revolution 190s linear infinite;
-  animation-play-state: var(--motion-state);
+.rail button:hover:enabled, .selector:hover, .exit:hover { background: rgb(255 224 162 / .13); color: #ffe3a7; }
+.rail button:disabled { opacity: .44; cursor: default; }
+.rail button:focus-visible, .rail select:focus-visible, .exit:focus-visible { outline: 2px solid #fbd58c; outline-offset: -2px; }
+.rail svg, .exit svg { width: 17px; height: 17px; flex: none; }
+.selector { position: relative; gap: 0; padding: 0; flex: 0 1 auto; }
+.selector > svg:first-child { position: absolute; left: .68rem; width: 18px; color: #f4d48d; }
+.selector > svg:last-child { position: absolute; right: .38rem; width: 14px; }
+.selector svg { pointer-events: none; }
+.selector select {
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: inherit;
+  min-height: 42px;
+  min-width: 0;
+  max-width: 100%;
+  padding: .4rem 1.45rem .4rem 2.15rem;
+  font: inherit;
 }
-.ecliptic, .meridian {
-  inset: 10% -4%;
-  transform: rotate(var(--tilt)) scaleY(.5);
-  border-radius: 50%;
-  transition: transform 1s cubic-bezier(.2,.8,.25,1);
-  border: 1px solid rgb(var(--ruler) / .22);
-  mask-image: linear-gradient(95deg, #000, transparent 25% 72%, #000);
-}
-.meridian { inset: 11% 4%; transform: rotate(var(--bank)) scaleX(.53); border-color: rgb(var(--ice) / .33); mask-image: linear-gradient(0deg,#000 2%,transparent 29% 72%, #000); }
-.ecliptic i, .meridian i { position: absolute; inset: 1.5%; border: 1px dotted rgb(var(--ice) / .42); border-radius: inherit; }
-.reticle { inset: 3%; background:
-  linear-gradient(rgb(var(--ruler) / .45), rgb(var(--ruler) / .45)) 50% 0 / 1px 6px,
-  linear-gradient(rgb(var(--ruler) / .45), rgb(var(--ruler) / .45)) 50% 100% / 1px 6px,
-  linear-gradient(90deg, rgb(var(--ice) / .5), rgb(var(--ice) / .5)) 0 50% / 6px 1px,
-  linear-gradient(90deg, rgb(var(--ice) / .5), rgb(var(--ice) / .5)) 100% 50% / 6px 1px;
-  background-repeat: no-repeat;
-}
-.fallback {
-  pointer-events: none;
-  position: absolute;
-  left: 75%; top: 50%;
-  width: clamp(80px, 12vw, 180px); aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 27%, #302c35, #080b13 69%, #edbe7c 95%);
-  box-shadow: 1px 1px 5px #f9bc70, 4px 3px 30px #a16a3b99, 12px 8px 65px #b8793e55;
-}
-[data-rendered="true"] .fallback { display: none; }
-@keyframes revolution { to { transform: rotate(1turn); } }
-@media (max-width: 839px) {
-  .instrument { width: min(70%, 335px); left: 50%; }
-  .fallback { left: 50%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ecliptic, .meridian { transition: none; }
-}
+.selector select option { color: #f7f2ea; background: #111216; }
+.rail .comet { position: relative; }
+.rail .comet::before, .rail .expand::before { content: ''; width: 1px; height: 16px; position: absolute; inset-inline-start: -1px; background: rgb(255 238 201 / .21); }
+.rail .transport { width: 42px; padding: 0; }
+.rail .expand { position: relative; color: #ffe1a0; }
+.angles { display: flex; align-items: center; }
+.rail .angle[aria-pressed='true'] { color: #ffe09d; background: rgb(204 161 76 / .16); box-shadow: inset 0 -1px rgb(234 191 112 / .66); }
+.compactSelector { display: none; }
 
-/* A brief wavefront, drawn twice to separate the hot edge from its spectral wake. */
-.wave, .wave::before, .wave i, .wave b { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
-.wave::before, .wave i, .wave b {
-  content: '';
-  opacity: 0;
-  background: conic-gradient(from var(--tilt), transparent 4%, rgb(var(--ruler) / .92) 16%, rgb(var(--ice) / .35) 37%, transparent 50% 58%, rgb(var(--ice) / .85) 72%, rgb(var(--ruler) / .28) 84%, transparent);
-  mask-image: radial-gradient(closest-side, transparent 90%, #000 98%, transparent 100%);
-  animation: propagate 1.45s cubic-bezier(.16,.65,.34,1) both;
-  animation-play-state: var(--motion-state);
+.theater {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: max(clamp(1rem,3vw,3rem),env(safe-area-inset-top)) max(clamp(1.1rem,4vw,4rem),env(safe-area-inset-right)) max(clamp(1.2rem,4vw,3rem),env(safe-area-inset-bottom)) max(clamp(1.1rem,4vw,4rem),env(safe-area-inset-left));
+  color: #fbf4e8;
+  border: 0;
+  background: transparent;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: none;
+  cursor: grab;
 }
-.wave i { animation-delay: 110ms; animation-duration: 1.5s; mask-image: radial-gradient(closest-side, transparent 97%, #000 99%, transparent); }
-.wave b { animation-delay: 200ms; animation-duration: 1.32s; filter: blur(1px); }
-@keyframes propagate {
-  0% { transform: scale(.14); opacity: 0; }
-  22% { opacity: .72; }
-  100% { transform: scale(1.28); opacity: 0; }
+.theater[open] { display: flex; flex-direction: column; justify-content: space-between; }
+.theater:active { cursor: grabbing; }
+.theater::backdrop { background: transparent; }
+.theaterTop { display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+.title { color: #ffe1a2; font: 500 .78rem/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: .13em; text-shadow: 0 2px 9px #000; }
+.exit { cursor: pointer; border: 1px solid rgb(243 216 159 / .38); background: rgb(10 11 14 / .78); min-width: 44px; }
+.console { align-self: center; display: grid; justify-items: center; max-width: 100%; gap: .8rem; }
+.hint { color: #f0e8d8; font: 450 .87rem/1.4 var(--font-sans); text-align: center; text-wrap: balance; text-shadow: 0 1px 6px #000, 0 1px 14px #000; }
+@media (max-width: 760px) {
+  .angles { display: none; }
+  .compactSelector { display: inline-flex; }
+  .comet span { display: none; }
+  .rail .comet { width: 42px; padding: 0; }
+  .theater .comet { width: auto; padding-inline: .7rem; }
+  .theater .comet span { display: inline; }
 }
-@media (prefers-reduced-motion: reduce) { .wave { display: none; } }
+@media (max-width: 440px) {
+  .rail button, .selector { font-size: .82rem; min-height: 42px; }
+  .selector > svg:first-child { display: none; }
+  .selector select { padding-left: .55rem; height: 42px; }
+  .rail .comet, .rail .transport { width: 38px; }
+  .rail .expand { padding-inline: .52rem; gap: .34rem; }
+  .theater .comet { width: auto; }
+}
+@media (max-width: 350px) {
+  .rail .expand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rail .expand { width: 40px; }
+}
