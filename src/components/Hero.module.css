@@ -33,8 +33,9 @@
 .demo svg { width: 1.45rem; height: 1.45rem; padding: .22rem; border: 1px solid #aaa595; border-radius: 50%; }
 .demo::after { content: ''; position: absolute; right: 0; bottom: .53rem; left: 2rem; height: 1px; background: #eccd88; transform-origin: left; transform: scaleX(0); transition: transform .22s ease; }
 .demo:is(:hover,:focus-visible)::after { transform: scaleX(1); }
-.field { grid-area: field; display: flex; align-items: end; justify-content: end; min-width: 0; padding-bottom: clamp(1.35rem, 4svh, 3rem); touch-action: pan-y pinch-zoom; }
-.instruments { display: grid; justify-items: end; gap: .6rem; }
+.field { grid-area: field; display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr) auto; min-width: 0; padding-bottom: clamp(1.35rem, 4svh, 3rem); touch-action: pan-y pinch-zoom; }
+.viewport { min-width: 0; min-height: 0; }
+.instruments { display: grid; min-width: 0; max-width: 100%; justify-self: end; justify-items: end; gap: .6rem; }
 .stack { background: rgb(10 11 12 / .77); border-block: 1px solid rgb(210 189 144 / .21); }
 .stackInner, .stackList { display: flex; align-items: center; }
 .stackInner { min-height: 4.2rem; gap: clamp(2rem, 8vw, 8rem); }
@@ -45,12 +46,12 @@
 .hero[data-theater='true'] :is(.stage,.stack) { visibility: hidden; }
 
 @media (max-width: 839px) and (orientation: portrait) {
-  .composition { min-height: 0; padding-block: clamp(1.45rem, 3.2svh, 2.5rem) 2rem; grid-template: 'headline' auto 'field' clamp(13.25rem, 34svh, 24rem) 'detail' auto / minmax(0, 1fr); }
+  .composition { min-height: 0; padding-block: clamp(1.45rem, 3.2svh, 2.5rem) 2rem; grid-template: 'headline' auto 'field' clamp(15rem, 36svh, 24rem) 'detail' auto / minmax(0, 1fr); }
   .stage::before { background: linear-gradient(180deg, rgb(5 5 6 / .58), transparent 29%, transparent 60%, rgb(5 6 7 / .75) 82%); }
   .kicker { font-size: .72rem; }
   .title { margin-block: .8rem 0; font-size: clamp(3.12rem, 12vw, 6.7rem); }
-  .field { justify-content: start; padding-bottom: 0; }
-  .instruments { gap: .35rem; justify-items: start; }
+  .field { padding-bottom: 0; }
+  .instruments { gap: .35rem; justify-self: start; justify-items: start; }
   .detail { position: relative; isolation: isolate; padding-top: 1.45rem; }
   .detail::before {
     content: '';

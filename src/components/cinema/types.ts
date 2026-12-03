@@ -1,8 +1,11 @@
-export interface SignalContact {
-  x: number
-  y: number
-  age: number
-  strength: number
+export interface SceneField { x: number; y: number; w: number; h: number }
+export interface OrbitalBody { x: number; y: number; r: number }
+export interface OrbitalLayout {
+  field: SceneField
+  sun: OrbitalBody
+  earth: OrbitalBody
+  moon: OrbitalBody
+  satellite: OrbitalBody
 }
 
 export interface SpaceFrame {
@@ -12,12 +15,14 @@ export interface SpaceFrame {
   compact: boolean
   immersive: number
   scroll: number
-  contacts: SignalContact[]
+  field: SceneField
+  detail: number
 }
 
-export interface SpaceRenderer {
+export interface SpaceScene {
   resize(width: number, height: number, dpr: number): void
   draw(frame: SpaceFrame): void
+  touch(x: number, y: number, frame: SpaceFrame, still?: boolean): void
+  deflect(frame: SpaceFrame, still?: boolean): boolean
   destroy(): void
 }
-export type CreateRenderer = (canvas: HTMLCanvasElement) => SpaceRenderer | null

@@ -10,24 +10,24 @@ const copy = {
     eyebrow: 'Софтуерно студио', title: 'Софтуер', emphasis: 'по поръчка.',
     lead: 'Разработваме уеб платформи, онлайн магазини и вътрешни системи. Свързваме ги със софтуера, с който екипът ви вече работи.',
     contact: 'Обсъдете проект', demo: 'Вижте примера', stack: 'Технологии',
-    pulse: 'Изпрати импулс', sent: 'Импулсът е изпратен.', pause: 'Спри движението', play: 'Пусни движението',
+    pulse: 'Отклони астероид', sent: 'Траекторията е променена.', pause: 'Спри движението', play: 'Пусни движението',
     expand: 'Разгъни', expandLabel: 'Разгъни анимацията', exit: 'Затвори', exitLabel: 'Затвори анимацията',
-    field: 'Интерактивен фон', hint: 'Докоснете фона, за да изпратите импулс.',
+    field: 'Орбитална сцена', hint: 'Докоснете астероид, планетата или спътника.',
   },
   en: {
     eyebrow: 'Software engineering studio', title: 'Custom', emphasis: 'software.',
     lead: 'We build web platforms, online stores and internal tools, and connect them to the software your team already uses.',
     contact: 'Discuss a project', demo: 'Explore the demo', stack: 'Technologies',
-    pulse: 'Send a pulse', sent: 'Pulse sent.', pause: 'Pause motion', play: 'Play motion',
+    pulse: 'Deflect asteroid', sent: 'Trajectory changed.', pause: 'Pause motion', play: 'Play motion',
     expand: 'Expand', expandLabel: 'Expand the animation', exit: 'Close', exitLabel: 'Close the animation',
-    field: 'Interactive background', hint: 'Touch the background to send a pulse.',
+    field: 'Orbital scene', hint: 'Tap an asteroid, the planet or the satellite.',
   },
 }
 
 type Labels = typeof copy.bg
 const technologies = ['.NET', 'React', 'PostgreSQL', 'Docker']
 const glyphs = {
-  waveform: <path d="M2 12h5l2.5-6 4.4 12 2.5-6H22" />,
+  asteroid: <><path d="m14 4 3-1 4 3 1 4-4 3-4-1-2-4zM10 10l-6 6m7-2-7 7m11-6-3 3" /><path d="m16 6 2 1" /></>,
   play: <path d="m9 5 10 7-10 7z" />,
   pause: <path d="M8.5 5v14m7-14v14" strokeWidth="2.4" />,
   expand: <path d="M10 4H4v6m10-6h6v6M4 14v6h6m4 0h6v-6" />,
@@ -40,18 +40,17 @@ function Glyph({ name }: { name: keyof typeof glyphs }) {
 }
 
 function SignalControls({ labels, openButton }: { labels: Labels; openButton?: RefObject<HTMLButtonElement> }) {
-  const { sendPulse, playing, togglePlaying, setTheater } = useCinema()
+  const { deflect, playing, togglePlaying, setTheater } = useCinema()
   const [pulseCount, setPulseCount] = useState(0)
 
   function pulse() {
-    sendPulse()
-    setPulseCount(count => count + 1)
+    if (deflect()) setPulseCount(count => count + 1)
   }
 
   return (
     <div className={controls.rail} data-signal-controls data-signal-ignore>
       <button className={controls.pulse} type="button" onClick={pulse}>
-        <span aria-hidden="true" key={pulseCount} className={pulseCount ? controls.sent : undefined}><Glyph name="waveform" /></span>
+        <span aria-hidden="true" key={pulseCount} className={pulseCount ? controls.sent : undefined}><Glyph name="asteroid" /></span>
         {labels.pulse}
       </button>
       <button className={controls.motion} type="button" title={playing ? labels.pause : labels.play} aria-label={playing ? labels.pause : labels.play} onClick={togglePlaying}>
@@ -93,12 +92,11 @@ export function Hero() {
             <h1 id="hero-title" className={styles.title}>{t.title} <em>{t.emphasis}</em></h1>
           </header>
           <div className={styles.field} data-signal-field>
-            {ready && (
-              <div className={styles.instruments}>
-                <p className={controls.hint}>{t.hint}</p>
-                <SignalControls labels={t} openButton={openButton} />
-              </div>
-            )}
+            <div data-orbit-viewport className={styles.viewport} />
+            <div className={styles.instruments} style={{ visibility: ready ? undefined : 'hidden' }}>
+              <p className={controls.hint}>{t.hint}</p>
+              <SignalControls labels={t} openButton={openButton} />
+            </div>
           </div>
           <div className={styles.detail} data-signal-ignore>
             <p className={styles.lead}>{t.lead}</p>

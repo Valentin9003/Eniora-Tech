@@ -62,5 +62,5 @@
 .exit { pointer-events: auto; border: 1px solid #cbae795a; background: #101012d9; }
 .console { display: grid; align-self: center; justify-items: center; gap: .65rem; text-align: center; }
 @media (max-width: 360px) {
-  .rail button { padding-inline: .58rem; font-size: .8rem; }
+  .rail button { padding-inline: .45rem; font-size: .8rem; }
 }
