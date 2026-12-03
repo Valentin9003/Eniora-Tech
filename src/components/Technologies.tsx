@@ -1,35 +1,48 @@
 import { useI18n } from '../i18n/I18nContext'
-import { CodeBackdrop } from './CodeBackdrop'
-import { Reveal } from './Reveal'
+import shared from './StudioSections.module.css'
 import styles from './Technologies.module.css'
 
+const stack = {
+  bg: {
+    kicker: 'Технологии',
+    title: 'От интерфейса до инфраструктурата',
+    intro: 'Избираме технологиите според задачата, средата и екипа, който ще поддържа системата.',
+    layers: ['Интерфейси', 'Сървърна логика', 'Данни и съобщения', 'Инфраструктура'],
+  },
+  en: {
+    kicker: 'Technology',
+    title: 'From interface to infrastructure',
+    intro: 'We choose technologies around the task, the environment and the team that will maintain the system.',
+    layers: ['Interfaces', 'Application services', 'Data and messaging', 'Infrastructure'],
+  },
+}
+
+const layers = [
+  ['Blazor', 'Razor', 'React', 'Vue 3', 'Quasar', 'Angular', 'TypeScript'],
+  ['.NET', 'ASP.NET Core', 'REST API'],
+  ['SQL Server', 'PostgreSQL', 'RabbitMQ', 'Redis'],
+  ['Docker', 'Kubernetes', 'CI/CD'],
+]
+
 export function Technologies() {
-  const { t } = useI18n()
-  const row = [...t.tech.marquee, ...t.tech.marquee]
-
+  const { lang } = useI18n()
+  const copy = stack[lang]
   return (
-    <section id="technologies" className={`section ${styles.section}`}>
-      <CodeBackdrop />
-      <div className={`container ${styles.inner}`}>
-        <Reveal className="section-head center">
-          <span className="eyebrow">{t.tech.eyebrow}</span>
-          <h2 className="section-title">
-            {t.tech.titleStart} <span className="grad">{t.tech.titleHighlight}</span>
-          </h2>
-          <p className="section-subtitle">{t.tech.subtitle}</p>
-        </Reveal>
-
-        <div className={styles.marquees}>
-          <div className={styles.marquee}>
-            <div className={styles.track}>
-              {row.map((item, index) => (
-                <span key={`${item}-${index}`} className={styles.chip}>
-                  {item}
-                </span>
-              ))}
+    <section id="technologies" className={`${shared.section} ${styles.section}`} aria-labelledby="tech-heading">
+      <div className={`container ${styles.layout}`}>
+        <header className={styles.heading}>
+          <p className={shared.kicker}>{copy.kicker}</p>
+          <h2 className={shared.title} id="tech-heading">{copy.title}</h2>
+          <p className={shared.intro}>{copy.intro}</p>
+        </header>
+        <dl className={styles.layers}>
+          {layers.map((technologies, index) => (
+            <div key={technologies[0]}>
+              <dt>{copy.layers[index]}</dt>
+              <dd>{technologies.join(' · ')}</dd>
             </div>
-          </div>
-        </div>
+          ))}
+        </dl>
       </div>
     </section>
   )

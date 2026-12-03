@@ -1,34 +1,44 @@
 import { useI18n } from '../i18n/I18nContext'
-import { CodeBackdrop } from './CodeBackdrop'
-import { Reveal } from './Reveal'
+import shared from './StudioSections.module.css'
 import styles from './Process.module.css'
 
+const process = {
+  bg: {
+    kicker: 'Как работим',
+    title: 'От идея до работеща система',
+    items: [
+      { title: 'Обхват', text: 'Уточняваме кой ще използва софтуера, какво трябва да може и как ще приемете първата версия.' },
+      { title: 'Проектиране', text: 'Подреждаме данните, интерфейсите и връзките с другите системи. Преглеждате ключовите екрани преди разработката.' },
+      { title: 'Разработка', text: 'Изграждаме функционалностите на етапи, свързваме външните услуги и проверяваме заедно реалните сценарии.' },
+      { title: 'Пускане и поддръжка', text: 'Подготвяме средата, публикуваме системата и планираме следващите подобрения според начина, по който я използвате.' },
+    ],
+  },
+  en: {
+    kicker: 'Process',
+    title: 'From idea to a working system',
+    items: [
+      { title: 'Scope', text: 'We identify who will use the software, what they need to do and how you will accept the first release.' },
+      { title: 'Design', text: 'We map the data, interfaces and external connections. You review the key screens before development.' },
+      { title: 'Development', text: 'We build in stages, connect external services and test the workflows you will rely on.' },
+      { title: 'Launch and support', text: 'We prepare the environment, release the system and plan improvements around how your team uses it.' },
+    ],
+  },
+}
+
 export function Process() {
-  const { t } = useI18n()
-
+  const { lang } = useI18n()
+  const copy = process[lang]
   return (
-    <section id="process" className={`section ${styles.section} theme-dark`}>
-      <span className={styles.glow} aria-hidden="true" />
-      <CodeBackdrop />
-      <div className={`container ${styles.inner}`}>
-        <Reveal className="section-head center">
-          <span className="eyebrow">{t.process.eyebrow}</span>
-          <h2 className="section-title">
-            {t.process.titleStart} <span className="grad">{t.process.titleHighlight}</span>
-          </h2>
-          <p className="section-subtitle">{t.process.subtitle}</p>
-        </Reveal>
-
-        <ol className={styles.timeline}>
-          {t.process.items.map((step, index) => (
-            <li key={step.title} className={styles.item}>
-              <Reveal delay={index * 50} className={styles.itemInner}>
-                <span className={styles.number}>{String(index + 1).padStart(2, '0')}</span>
-                <div className={styles.card}>
-                  <h3 className={styles.title}>{step.title}</h3>
-                  <p className={styles.text}>{step.description}</p>
-                </div>
-              </Reveal>
+    <section id="process" className={shared.section} aria-labelledby="process-heading">
+      <div className="container">
+        <p className={shared.kicker}>{copy.kicker}</p>
+        <h2 className={shared.title} id="process-heading">{copy.title}</h2>
+        <ol className={styles.steps}>
+          {copy.items.map((step, index) => (
+            <li key={index}>
+              <span aria-hidden="true" className={styles.index}>{String(index + 1).padStart(2, '0')}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
             </li>
           ))}
         </ol>

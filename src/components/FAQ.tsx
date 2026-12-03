@@ -1,15 +1,10 @@
 import { useState } from 'react'
 import { useI18n } from '../i18n/I18nContext'
-import { Reveal } from './Reveal'
-import { IconArrowDown } from './icons'
 import styles from './FAQ.module.css'
 
 export function FAQ() {
   const { t } = useI18n()
   const [open, setOpen] = useState<number | null>(0)
-
-  // FAQPage structured data — kept in sync with the visible Q&A (good for SEO
-  // rich results). Built from the same translations the accordion renders.
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -21,50 +16,40 @@ export function FAQ() {
   }
 
   return (
-    <section id="faq" className={`section ${styles.section}`}>
-      <span className={styles.orbs} aria-hidden="true" />
-      <div className={`container ${styles.inner}`}>
-        <Reveal className="section-head center">
+    <section id="faq" className={`section ${styles.section}`} aria-labelledby="faq-heading">
+      <div className={`container ${styles.layout}`}>
+        <div>
           <span className="eyebrow">{t.faq.eyebrow}</span>
-          <h2 className="section-title">
-            {t.faq.titleStart} <span className="grad">{t.faq.titleHighlight}</span>
-          </h2>
-          <p className="section-subtitle">{t.faq.subtitle}</p>
-        </Reveal>
-
+          <h2 id="faq-heading" className={styles.title}>{t.faq.titleStart} <em>{t.faq.titleHighlight}</em></h2>
+          <p className={styles.subtitle}>{t.faq.subtitle}</p>
+        </div>
         <div className={styles.list}>
           {t.faq.items.map((item, index) => {
             const isOpen = open === index
+            const answerId = `faq-answer-${index}`
             return (
-              <Reveal key={item.q} delay={index * 60}>
-                <div className={[styles.item, isOpen ? styles.open : ''].filter(Boolean).join(' ')}>
+              <div key={answerId} className={styles.item}>
+                <h3>
                   <button
                     type="button"
                     className={styles.question}
                     aria-expanded={isOpen}
+                    aria-controls={answerId}
                     onClick={() => setOpen(isOpen ? null : index)}
                   >
-                    <span>{item.q}</span>
-                    <span className={styles.icon} aria-hidden="true">
-                      <IconArrowDown width={18} height={18} />
-                    </span>
+                    {item.q}
+                    <span className={styles.icon} aria-hidden="true" />
                   </button>
-                  <div className={styles.panel}>
-                    <div className={styles.panelInner}>
-                      <p className={styles.answer}>{item.a}</p>
-                    </div>
-                  </div>
+                </h3>
+                <div id={answerId} className={styles.panel} aria-hidden={!isOpen}>
+                  <div className={styles.clip}><p className={styles.answer}>{item.a}</p></div>
                 </div>
-              </Reveal>
+              </div>
             )
           })}
         </div>
       </div>
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </section>
   )
 }

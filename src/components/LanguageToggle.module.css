@@ -1,34 +1,6 @@
-.toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-}
-
-.option {
-  appearance: none;
-  cursor: pointer;
-  border: none;
-  background: transparent;
-  color: var(--text-dim);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  padding: 6px 12px;
-  border-radius: 999px;
-  transition: color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
-}
-
-.option:hover {
-  color: var(--text);
-}
-
-.active {
-  color: var(--ink);
-  background: var(--grad);
-  box-shadow: 0 6px 16px -8px rgba(184, 144, 42, 0.8);
-}
+.toggle { display: inline-flex; align-items: center; gap: .05rem; }
+.option { background: transparent; border: none; border-radius: 3px; min-height: 42px; padding: 0 .4rem; color: #a3a9b1; font: 500 .79rem/1 var(--font-mono); }
+.option + .option { position: relative; margin-left: .35rem; }
+.option + .option::before { content: ''; position: absolute; left: -.23rem; top: 38%; height: 24%; width: 1px; background: #51545b; transform: rotate(14deg); }
+.active { color: var(--gold-strong); }
+.option:hover { color: var(--text); }

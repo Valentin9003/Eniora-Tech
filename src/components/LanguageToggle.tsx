@@ -2,31 +2,26 @@ import { useI18n } from '../i18n/I18nContext'
 import type { Lang } from '../i18n/translations'
 import styles from './LanguageToggle.module.css'
 
-const options: { code: Lang; label: string }[] = [
-  { code: 'bg', label: 'BG' },
-  { code: 'en', label: 'EN' },
+const languages: { code: Lang; name: string }[] = [
+  { code: 'bg', name: 'Български' },
+  { code: 'en', name: 'English' },
 ]
 
-export function LanguageToggle({ className }: { className?: string }) {
+export function LanguageToggle() {
   const { lang, setLang } = useI18n()
-
   return (
-    <div
-      className={[styles.toggle, className].filter(Boolean).join(' ')}
-      role="group"
-      aria-label="Language"
-    >
-      {options.map((option) => (
+    <div className={styles.toggle} role="group" aria-label={lang === 'bg' ? 'Език' : 'Language'}>
+      {languages.map(({ code, name }) => (
         <button
-          key={option.code}
+          key={code}
           type="button"
-          className={[styles.option, lang === option.code ? styles.active : '']
-            .filter(Boolean)
-            .join(' ')}
-          aria-pressed={lang === option.code}
-          onClick={() => setLang(option.code)}
+          aria-label={name}
+          lang={code}
+          aria-pressed={lang === code}
+          className={`${styles.option} ${lang === code ? styles.active : ''}`}
+          onClick={() => setLang(code)}
         >
-          {option.label}
+          {code.toUpperCase()}
         </button>
       ))}
     </div>

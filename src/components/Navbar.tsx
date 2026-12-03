@@ -1,26 +1,27 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { useI18n } from '../i18n/I18nContext'
 import { IconClose, IconMenu } from './icons'
 import { LanguageToggle } from './LanguageToggle'
-import { Logo } from './Logo'
+import { NavBrand } from './NavBrand'
 import styles from './Navbar.module.css'
 
-const sectionIds = ['services', 'why', 'technologies', 'process', 'work']
+const sectionIds = ['top', 'services', 'work', 'process', 'technologies', 'contact']
 
 export function Navbar() {
-  const { t } = useI18n()
+  const { lang } = useI18n()
+  const bg = lang === 'bg'
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
   const active = useActiveSection(sectionIds)
-
   const links = [
-    { href: '#services', id: 'services', label: t.nav.services },
-    { href: '#why', id: 'why', label: t.nav.why },
-    { href: '#technologies', id: 'technologies', label: t.nav.technologies },
-    { href: '#process', id: 'process', label: t.nav.process },
-    { href: '#work', id: 'work', label: t.nav.work },
+    { id: 'services', label: bg ? 'Услуги' : 'Services' },
+    { id: 'work', label: bg ? 'Демонстрация' : 'Demo' },
+    { id: 'process', label: bg ? 'Процес' : 'Process' },
+    { id: 'technologies', label: bg ? 'Технологии' : 'Technologies' },
   ]
+  const contact = bg ? 'Обсъдете проект' : 'Discuss a project'
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -30,80 +31,43 @@ export function Navbar() {
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
+    if (!open) return
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        menuButton.current?.focus()
+      }
+    }
+    const desktop = window.matchMedia('(min-width: 921px)')
+    const closeOnResize = () => { if (desktop.matches) setOpen(false) }
+    document.addEventListener('keydown', closeOnEscape)
+    desktop.addEventListener('change', closeOnResize)
     return () => {
-      document.body.style.overflow = ''
+      document.removeEventListener('keydown', closeOnEscape)
+      desktop.removeEventListener('change', closeOnResize)
     }
   }, [open])
 
-  const headerClasses = [styles.header, scrolled ? styles.scrolled : '']
-    .filter(Boolean)
-    .join(' ')
-
   return (
-    <header className={headerClasses}>
-      <nav className={`${styles.nav} container`} aria-label="Primary">
-        <a
-          href="#top"
-          className={styles.brand}
-          aria-label="ENIORA Technology"
-          onClick={() => setOpen(false)}
-        >
-          <Logo variant="tech" className={styles.brandLogo} />
-        </a>
-
+    <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
+      <a className="skip" href="#main">{bg ? 'Към съдържанието' : 'Skip to content'}</a>
+      <nav className={`container ${styles.nav}`} aria-label={bg ? 'Основно меню' : 'Main navigation'}>
+        <a href="#top" className={styles.brand} aria-label="Eniora Tech" onClick={() => setOpen(false)}><NavBrand /></a>
         <ul className={styles.desktopLinks}>
-          {links.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className={[styles.link, active === link.id ? styles.linkActive : '']
-                  .filter(Boolean)
-                  .join(' ')}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {links.map(({ id, label }) => <li key={id}><a href={`#${id}`} aria-current={active === id ? 'location' : undefined} className={`${styles.link} ${active === id ? styles.linkActive : ''}`}>{label}</a></li>)}
         </ul>
-
-        <div className={styles.actions}>
-          <LanguageToggle />
-          <a href="#contact" className="btn btn-primary">
-            {t.nav.startProject}
-          </a>
-        </div>
-
+        <div className={styles.actions}><LanguageToggle /><a href="#contact" className={styles.navCta}>{contact}</a></div>
         <div className={styles.mobileActions}>
           <LanguageToggle />
-          <button
-            type="button"
-            className={styles.menuBtn}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-          >
+          <button ref={menuButton} type="button" className={styles.menuBtn} aria-label={open ? (bg ? 'Затвори менюто' : 'Close menu') : (bg ? 'Отвори менюто' : 'Open menu')} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>
             {open ? <IconClose /> : <IconMenu />}
           </button>
         </div>
       </nav>
-
-      <div className={[styles.mobilePanel, open ? styles.mobileOpen : ''].filter(Boolean).join(' ')}>
-        <ul className={styles.mobileLinks}>
-          {links.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} className={styles.mobileLink} onClick={() => setOpen(false)}>
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div className={styles.mobileFooter}>
-          <a href="#contact" className="btn btn-primary" onClick={() => setOpen(false)}>
-            {t.nav.startProject}
-          </a>
-        </div>
-      </div>
+      <nav id="mobile-navigation" aria-label={bg ? 'Мобилна навигация' : 'Mobile navigation'} className={`${styles.mobilePanel} ${open ? styles.mobileOpen : ''}`}>
+        <ul className={styles.mobileLinks}>{links.map(({ id, label }) => <li key={id}><a href={`#${id}`} className={styles.mobileLink} onClick={() => setOpen(false)}>{label}</a></li>)}</ul>
+        <a href="#contact" className={styles.navCta} onClick={() => setOpen(false)}>{contact}</a>
+      </nav>
     </header>
   )
 }
