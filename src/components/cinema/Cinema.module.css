@@ -1,0 +1,24 @@
+.space {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: #040405;
+  overflow: hidden;
+  contain: strict;
+}
+.surface {
+  position: absolute;
+  inset: 0;
+  background: #040405 url('/cinema-panorama.webp') 50% 50% / cover no-repeat;
+}
+.surface canvas { display: block; width: 100%; height: 100%; }
+.surface[data-renderer] { background-image: none; }
+@media (max-width: 839px) and (orientation: portrait) {
+  .surface {
+    inset: var(--nav-h) 0 auto;
+    height: clamp(245px, 52svh, 560px);
+    background-image: url('/cinema-portrait.webp');
+  }
+  :global(html[data-cinema-theater="true"]) .surface { inset: 0; height: 100%; }
+}

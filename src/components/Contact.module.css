@@ -3,7 +3,7 @@
   isolation: isolate;
   overflow: hidden;
   border-block-start: 1px solid var(--border);
-  background: radial-gradient(ellipse at 0% 95%, #131a22 0%, transparent 58%), #0a0d12;
+  background: radial-gradient(ellipse at 0% 95%, #131a22 0%, transparent 58%), rgb(8 10 13 / .86);
 }
 .section::before {
   content: '';

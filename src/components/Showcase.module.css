@@ -1,5 +1,5 @@
 .section {
-  background: radial-gradient(ellipse at 83% 57%, #1d202a66, transparent 55%), #0a0c11;
+  background: radial-gradient(ellipse at 83% 57%, #1d202a66, transparent 55%), rgb(9 10 13 / .84);
 }
 
 .layout {

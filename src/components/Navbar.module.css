@@ -23,3 +23,7 @@
   .mobileLink { display: block; padding: .8rem .2rem; border-bottom: 1px solid var(--border); }
 }
 @media (max-width: 370px) { .brandLockup { gap: .45rem; font-size: .99rem; } .brandLogo { width: 25px; } .mobileActions { gap: .1rem; } .brandLockup { letter-spacing: .055em; } .nav { gap: .6rem; } }
+
+.motionButton { flex: none; display: grid; place-items: center; width: 36px; height: 42px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--gold); }
+.motionButton:hover { background: rgb(255 224 162 / .1); }
+@media (max-width: 420px) { .mobileActions { gap: .1rem; } .motionButton { width: 30px; } }

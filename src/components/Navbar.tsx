@@ -4,12 +4,14 @@ import { useI18n } from '../i18n/I18nContext'
 import { IconClose, IconMenu } from './icons'
 import { LanguageToggle } from './LanguageToggle'
 import { NavBrand } from './NavBrand'
+import { useCinema } from './cinema/CinemaContext'
 import styles from './Navbar.module.css'
 
 const sectionIds = ['top', 'services', 'work', 'process', 'technologies', 'contact']
 
 export function Navbar() {
   const { lang } = useI18n()
+  const { playing, togglePlaying, ready } = useCinema()
   const bg = lang === 'bg'
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
@@ -21,6 +23,16 @@ export function Navbar() {
     { id: 'process', label: bg ? 'Процес' : 'Process' },
     { id: 'technologies', label: bg ? 'Технологии' : 'Technologies' },
   ]
+  const motionLabel = playing
+    ? (bg ? 'Спрете космическия фон' : 'Pause cosmic background')
+    : (bg ? 'Пуснете космическия фон' : 'Play cosmic background')
+  const motionControl = ready && active !== 'top' && scrolled && (
+    <button className={styles.motionButton} type="button" aria-label={motionLabel} title={motionLabel} onClick={togglePlaying}>
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+        {playing ? <path d="M6 4v12m8-12v12" stroke="currentColor" strokeWidth="2.2" /> : <path d="m6 4 10 6-10 6z" fill="currentColor" />}
+      </svg>
+    </button>
+  )
   const contact = bg ? 'Обсъдете проект' : 'Discuss a project'
 
   useEffect(() => {
@@ -56,9 +68,9 @@ export function Navbar() {
         <ul className={styles.desktopLinks}>
           {links.map(({ id, label }) => <li key={id}><a href={`#${id}`} aria-current={active === id ? 'location' : undefined} className={`${styles.link} ${active === id ? styles.linkActive : ''}`}>{label}</a></li>)}
         </ul>
-        <div className={styles.actions}><LanguageToggle /><a href="#contact" className={styles.navCta}>{contact}</a></div>
+        <div className={styles.actions}>{motionControl}<LanguageToggle /><a href="#contact" className={styles.navCta}>{contact}</a></div>
         <div className={styles.mobileActions}>
-          <LanguageToggle />
+          {motionControl}<LanguageToggle />
           <button ref={menuButton} type="button" className={styles.menuBtn} aria-label={open ? (bg ? 'Затвори менюто' : 'Close menu') : (bg ? 'Отвори менюто' : 'Open menu')} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>
             {open ? <IconClose /> : <IconMenu />}
           </button>

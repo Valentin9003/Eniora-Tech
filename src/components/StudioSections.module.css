@@ -3,7 +3,7 @@
   padding-block: clamp(4.5rem, 8vw, 7rem);
   scroll-margin-top: calc(var(--nav-h) + 1rem);
   color: var(--text);
-  background: #090b10;
+  background: linear-gradient(105deg, rgb(7 8 11 / .95), rgb(8 9 12 / .77));
   border-block-start: 1px solid #24272e;
 }
 
