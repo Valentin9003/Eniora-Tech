@@ -33,7 +33,7 @@ function isValidPhone(value: string): boolean {
 
 // Free, serverless email delivery via Web3Forms. The access key is public by
 // design — it only allows sending to the email registered with Web3Forms.
-const WEB3FORMS_KEY = '91125d36-c8e8-4b1c-866f-5095c546e151'
+const WEB3FORMS_KEY = '35a7b3fc-4111-4736-934a-b7bb4918c94c'
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit'
 
 // Lightweight client-side rate limit: max 2 sends per 24h per browser.
@@ -143,8 +143,9 @@ export function Contact() {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `Ново запитване от сайта ENIORA - ${form.name}`,
-          from_name: 'ENIORA website',
+          subject: `[ENIORA TECH] Ново клиентско запитване - ${form.name.trim().replace(/[\r\n]+/g, ' ')}`,
+          from_name: 'ENIORA TECH',
+          source: 'https://eniora.tech',
           name: form.name,
           email: form.email,
           phone: form.phone,
@@ -152,7 +153,7 @@ export function Contact() {
         }),
       })
       const data = (await res.json()) as { success?: boolean }
-      if (data.success) {
+      if (res.ok && data.success) {
         recordSubmit()
         setStatus('sent')
         setForm(empty)
