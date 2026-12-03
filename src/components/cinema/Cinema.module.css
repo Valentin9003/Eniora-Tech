@@ -1,53 +1,23 @@
 .space, .feedback { position: fixed; inset: 0; overflow: hidden; pointer-events: none; contain: strict; }
-.space { z-index: -1; background: #060608; }
-.surface { width: 100%; height: 100%; background: #060608 url('/cinema-panorama.webp') center / cover no-repeat; }
-.orbits { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
-.surface[data-renderer] + .orbits[data-ready] { visibility: visible; }
-.surface canvas { display: block; width: 100%; height: 100%; }
-.surface[data-renderer] { background-image: none; }
+.space { z-index: -1; background: #05070b url('/cinema-panorama.webp?orbit=2') center / cover no-repeat; }
+.space canvas { display: block; visibility: hidden; width: 100%; height: 100%; }
+.space canvas[data-ready] { visibility: visible; }
 .feedback { z-index: 5; }
 @media (max-width: 839px) and (orientation: portrait) {
-  .surface { background-image: url('/cinema-portrait.webp'); }
+  .space { background-image: url('/cinema-portrait.webp?orbit=2'); }
 }
-
-/* Three short sweeps of reflected light open from the exact touch point. */
 .spark {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  --gold: 255 206 118;
-}
-.spark::before, .spark i { content: ''; position: absolute; pointer-events: none; }
-.spark::before {
-  width: 78px;
-  height: 42px;
-  left: -39px;
-  top: -21px;
-  background: radial-gradient(ellipse, #fff3c7 0%, rgb(var(--gold) / .86) 6%, rgb(244 164 59 / .45) 17%, transparent 64%);
-  animation: signalContact 670ms ease-out both;
-}
-.spark i {
-  width: clamp(92px, 14vw, 180px);
-  height: 48px;
-  left: 0; top: -25px;
-  transform-origin: left center;
-  border-top: 2px solid rgb(var(--gold) / .82);
+  width: 16px;
+  height: 16px;
+  margin: -8px;
+  border: 1px solid #ffe5af;
   border-radius: 50%;
-  filter: drop-shadow(0 -1px 4px rgb(var(--gold) / .4));
-  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 43%, transparent 92%);
-  animation: signalSweep 840ms cubic-bezier(.16,.57,.31,1) both;
+  box-shadow: 0 0 8px #ffc57d91, inset 0 0 5px #ffe4a966;
+  animation: tapLight .42s ease-out both;
 }
-.spark i:nth-child(2) { --turn: 159deg; height: 31px; border-top-width: 1px; }
-.spark i:nth-child(3) { --turn: -16deg; height: 33px; width: 116px; border-top-width: 1px; }
-@keyframes signalContact {
-  0% { transform: rotate(-18deg) scale(.8); opacity: .95; }
-  28% { transform: rotate(-18deg) scale(1.22,.98); opacity: 1; }
-  100% { transform: rotate(-18deg) scale(2.2,.85); opacity: 0; }
+@keyframes tapLight {
+  from { transform: scale(.4); opacity: 1; }
+  to { transform: scale(1.7); opacity: 0; }
 }
-@keyframes signalSweep {
-  0% { transform: rotate(var(--turn,-32deg)) scale(.12,.35); opacity: .8; }
-  28% { opacity: 1; }
-  100% { transform: rotate(var(--turn,-32deg)) translateX(32px) scale(1,.86); opacity: 0; }
-}
-.spark[data-still]::before { animation: none; opacity: .83; transform: rotate(-18deg); }
-.spark[data-still] i { display: none; }
+.spark[data-still] { animation: none; opacity: .5; }

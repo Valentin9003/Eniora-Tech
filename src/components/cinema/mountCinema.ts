@@ -1,227 +1,198 @@
 import { bindSignalInput } from './signalInput'
-import type { SpaceFrame, SpaceRenderer } from './types'
+import type { SceneField, SpaceFrame, SpaceScene } from './types'
 
-const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n))
-const lifetime = 3.4
+const clamp = (n: number, min = 0, max = 1) => Math.max(min, Math.min(max, n))
 
-export function mountCinema(host: HTMLDivElement, planets: HTMLCanvasElement, overlay: HTMLDivElement, onPlayback: (playing: boolean) => void) {
+// Keep the retina backing store intact when reducing animation work. Very large
+// desktops share a pixel budget; a 390 × 844 phone gets its full 3× resolution.
+function pixelRatio(w: number, h: number) {
+  return Math.min(window.devicePixelRatio || 1, 3, Math.sqrt(10_000_000 / (w * h)), 8192 / Math.max(w, h))
+}
+
+export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onPlayback: (playing: boolean) => void, onReady: (value: boolean) => void) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
-  const compact = window.matchMedia('(max-width: 839px) and (orientation: portrait)')
-  const frame: SpaceFrame = { time: 0, yaw: 0, pitch: 0, compact: compact.matches, scroll: 0, immersive: 0, contacts: [] }
-  const samples = new Map<number, { x: number; y: number; at: number; strength: number }>()
-  let playing = !reduced.matches, theater = false, disposed = false
-  let renderer: SpaceRenderer | null = null
-  let canvas: HTMLCanvasElement | null = null
-  let orbitalRenderer: SpaceRenderer | null = null
-  let width = 0, height = 0, density = 0, quality = 1
-  let aimX = 0, aimY = 0, scroll = 0, last = 0, slow = 0
-  let raf = 0, clearStill = 0, version = 0
+  const frame: SpaceFrame = { time: 0, yaw: 0, pitch: 0, scroll: 0, compact: false, immersive: 0, detail: 1, field: { x: 0, y: 0, w: 1, h: 1 } }
+  let scene: SpaceScene | null = null, disposed = false, theater = false, playing = !reduced.matches
+  let w = 0, h = 0, ratio = 0, raf = 0, stillTimer = 0, last = 0, pressure = 0, aimX = 0, aimY = 0
+  let pageHeight = 1, field: SceneField | null = null
+  const pending: { x: number; y: number }[] = []
 
-  function paint(now: number) {
-    if (!renderer || !width || !height || document.hidden) return
-    frame.contacts.length = 0
-    for (const [id, sample] of samples) {
-      const age = Math.max(0, (now - sample.at) / 1000)
-      if (age >= lifetime || (!playing && age >= .42)) samples.delete(id)
-      else frame.contacts.push({ x: sample.x, y: sample.y, strength: sample.strength, age: playing ? age : .22 })
+  function position() {
+    const scrollY = Math.max(0, window.scrollY)
+    frame.scroll = clamp(scrollY / Math.max(1, pageHeight - h))
+    const wide = !frame.compact
+    const ambient = { x: w * (wide ? .32 : .035), y: h * .19, w: w * (wide ? .64 : .93), h: h * .59 }
+    if (theater) {
+      frame.field = { x: w * .05, y: Math.max(64, h * .11), w: w * .90, h: Math.max(65, h - Math.max(64, h * .11) - Math.max(108, h * .15)) }
+      return
     }
-    try {
-      renderer.draw(frame)
-    } catch {
-      const retry = host.dataset.renderer === 'webgl'
-      release()
-      if (retry) void install(false)
+    if (!field) { frame.field = ambient; return }
+    const f = clamp(scrollY / Math.max(h * .53, field.y + field.h * .65))
+    const mix = f * f * (3 - 2 * f)
+    frame.field = {
+      x: field.x + (ambient.x - field.x) * mix,
+      y: (field.y - scrollY) * (1 - mix) + ambient.y * mix,
+      w: field.w + (ambient.w - field.w) * mix,
+      h: field.h + (ambient.h - field.h) * mix,
     }
-    orbitalRenderer?.draw(frame)
   }
-
-  function drawInput() {
-    const now = performance.now()
-    paint(now)
+  function paint() {
+    if (!scene || !w || !h || document.hidden) return
+    scene.draw(frame)
+    if (!canvas.hasAttribute('data-ready')) {
+      canvas.dataset.ready = 'true'
+      onReady(true)
+    }
+  }
+  function paintInteraction() {
+    paint()
     if (!playing) {
-      window.clearTimeout(clearStill)
-      clearStill = window.setTimeout(() => paint(performance.now()), 435)
+      window.clearTimeout(stillTimer)
+      stillTimer = window.setTimeout(paint, 850)
     }
   }
-
-  const input = bindSignalInput(host, overlay, {
-    contact(id, x, y, strength) {
-      samples.delete(id)
-      if (samples.size >= 4) samples.delete(samples.keys().next().value!)
-      samples.set(id, { x, y, strength, at: performance.now() })
-      drawInput()
-    },
-    cancel(id) { if (samples.delete(id)) drawInput() },
-    aim(x, y) {
-      aimX = clamp(x, -1, 1)
-      aimY = clamp(y, -1, 1)
-      if (!playing && theater) { frame.yaw = aimX; frame.pitch = aimY; drawInput() }
-    },
-    playing: () => playing,
-    immersive: () => theater,
-  })
-
+  function measure() {
+    const width = canvas.clientWidth, height = canvas.clientHeight
+    if (!width || !height) return
+    const dpr = pixelRatio(width, height)
+    const changed = w !== width || h !== height || ratio !== dpr
+    w = width; h = height; ratio = dpr
+    frame.compact = w <= 839 && h >= w
+    const area = document.querySelector('[data-orbit-viewport]')?.getBoundingClientRect()
+    field = area && area.width && area.height ? { x: area.left, y: area.top + window.scrollY, w: area.width, h: area.height } : null
+    pageHeight = document.documentElement.scrollHeight
+    position()
+    if (changed) scene?.resize(w, h, ratio)
+    paint()
+  }
+  function scroll() {
+    position()
+    if (!playing) paint()
+  }
   function tick(now: number) {
-    raf = 0
-    if (disposed || !renderer || !playing || document.hidden) return
-    const interval = 1000 / (frame.compact ? 36 : 48)
-    const elapsed = last ? now - last : interval
-    if (elapsed >= interval - 1) {
+    if (disposed || !scene || !playing || document.hidden) return
+    const rate = frame.detail < .65 ? 24 : (frame.compact ? 40 : 55)
+    const elapsed = last ? now - last : 1000 / rate
+    if (elapsed >= 1000 / rate - 1) {
       last = now
-      const dt = Math.min(elapsed / 1000, .18)
-      const ease = 1 - Math.exp(-dt * 4)
+      const dt = Math.min(.12, elapsed / 1000)
       frame.time += dt
+      const ease = 1 - Math.exp(-4.5 * dt)
       frame.yaw += (aimX - frame.yaw) * ease
       frame.pitch += (aimY - frame.pitch) * ease
-      frame.scroll += (scroll - frame.scroll) * ease
-      frame.immersive += (Number(theater) - frame.immersive) * ease
-      paint(now)
-      slow = elapsed > 76 ? slow + 1 : Math.max(0, slow - 1)
-      if (slow >= 12 && quality > .56) {
-        quality = Math.max(.56, quality * .86)
-        slow = 0
-        resize()
-      }
+      const start = performance.now()
+      paint()
+      const cost = performance.now() - start
+      pressure = cost > 27 || elapsed > 85 ? Math.min(32, pressure + 1) : Math.max(0, pressure - .18)
+      frame.detail = pressure > 22 ? .55 : pressure > 11 ? .76 : 1
     }
-    if (renderer) raf = requestAnimationFrame(tick)
+    raf = requestAnimationFrame(tick)
   }
   function schedule() {
     cancelAnimationFrame(raf)
     last = 0
-    if (renderer && playing && !disposed && !document.hidden) raf = requestAnimationFrame(tick)
+    if (playing && scene && !document.hidden && !disposed) raf = requestAnimationFrame(tick)
   }
+  const input = bindSignalInput(overlay, {
+    tap(x, y) {
+      if (!scene) { if (pending.length >= 4) pending.shift(); pending.push({ x, y }); return }
+      scene.touch(x, y, frame, !playing)
+      paintInteraction()
+    },
+    aim(x, y) { aimX = clamp(x, -1, 1); aimY = clamp(y, -1, 1) },
+    playing: () => playing,
+  })
   function setPlaying(value: boolean) {
     playing = value
-    samples.clear()
     input.reset()
-    onPlayback(value)
-    paint(performance.now())
+    onPlayback(playing)
+    paint()
     schedule()
   }
-  function resize() {
-    const w = host.clientWidth, h = host.clientHeight
-    frame.compact = compact.matches
-    const budget = frame.compact ? 720000 : 1500000
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.65, Math.sqrt(budget / Math.max(1, w*h))) * quality
-    if (!renderer || !w || !h || (width === w && height === h && density === dpr)) return
-    renderer.resize(w, h, dpr)
-    orbitalRenderer?.resize(w, h, Math.min(1.5, dpr))
-    width = w
-    height = h
-    density = dpr
-    paint(performance.now())
-  }
-  function updateScroll() {
-    const page = document.scrollingElement || document.documentElement
-    scroll = clamp(window.scrollY / Math.max(1, page.scrollHeight - page.clientHeight), 0, 1)
-    if (!playing) { frame.scroll = scroll; paint(performance.now()) }
-  }
-  function onLayout() { updateScroll(); resize() }
-  function onVisibility() {
-    if (document.hidden) { input.reset(); samples.clear() }
-    else { updateScroll(); paint(performance.now()) }
-    schedule()
-  }
-  function onPreference(e: MediaQueryListEvent) { setPlaying(!e.matches) }
   function onKey(e: KeyboardEvent) {
     if (!theater || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return
     switch (e.key) {
       case 'ArrowLeft': aimX = clamp(aimX - .25, -1, 1); break
       case 'ArrowRight': aimX = clamp(aimX + .25, -1, 1); break
-      case 'ArrowUp': aimY = clamp(aimY - .2, -1, 1); break
-      case 'ArrowDown': aimY = clamp(aimY + .2, -1, 1); break
+      case 'ArrowUp': aimY = clamp(aimY - .25, -1, 1); break
+      case 'ArrowDown': aimY = clamp(aimY + .25, -1, 1); break
       default: return
     }
     e.preventDefault()
-    if (!playing) { frame.yaw = aimX; frame.pitch = aimY; drawInput() }
+    if (!playing) { frame.yaw = aimX; frame.pitch = aimY; paint() }
   }
-  function release() {
-    cancelAnimationFrame(raf)
-    canvas?.removeEventListener('webglcontextlost', recover)
-    renderer?.destroy()
-    canvas?.remove()
-    renderer = null
-    canvas = null
-    width = height = density = 0
-    delete host.dataset.renderer
+  function visibility() {
+    input.reset()
+    if (!document.hidden) measure()
+    schedule()
   }
-  function recover(e: Event) {
-    e.preventDefault()
-    release()
-    if (!disposed) void install(false)
+  function preference(e: MediaQueryListEvent) { setPlaying(!e.matches) }
+  let resolution = window.matchMedia('(resolution: ' + window.devicePixelRatio + 'dppx)')
+  function updateResolution() {
+    resolution.removeEventListener('change', updateResolution)
+    resolution = window.matchMedia('(resolution: ' + window.devicePixelRatio + 'dppx)')
+    resolution.addEventListener('change', updateResolution)
+    measure()
   }
-  async function install(webgl: boolean) {
-    const attempt = ++version
-    try {
-      const create = webgl
-        ? (await import('./spaceGL')).createSpaceGL
-        : (await import('./space2D')).createSpace2D
-      if (disposed || version !== attempt) return
-      const fresh = document.createElement('canvas')
-      fresh.setAttribute('aria-hidden', 'true')
-      const next = create(fresh)
-      if (!next) throw new Error('Renderer unavailable')
-      renderer = next
-      canvas = fresh
-      host.replaceChildren(fresh)
-      if (webgl) fresh.addEventListener('webglcontextlost', recover)
-      host.dataset.renderer = webgl ? 'webgl' : '2d'
-      resize()
-      schedule()
-    } catch {
-      if (disposed || version !== attempt) return
-      release()
-      if (webgl) void install(false)
-    }
-  }
-
-  const sizes = typeof ResizeObserver === 'function' ? new ResizeObserver(onLayout) : null
-  sizes?.observe(host)
-  sizes?.observe(document.body)
-  window.addEventListener('resize', onLayout)
-  window.addEventListener('scroll', updateScroll, { passive: true })
+  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null
+  observer?.observe(canvas)
+  observer?.observe(document.body)
+  const viewport = document.querySelector('[data-orbit-viewport]')
+  if (viewport) observer?.observe(viewport)
+  window.addEventListener('resize', measure)
+  window.addEventListener('scroll', scroll, { passive: true })
   window.addEventListener('keydown', onKey)
-  document.addEventListener('visibilitychange', onVisibility)
-  reduced.addEventListener('change', onPreference)
-  updateScroll()
-  frame.scroll = scroll
+  document.addEventListener('visibilitychange', visibility)
+  reduced.addEventListener('change', preference)
+  resolution.addEventListener('change', updateResolution)
   onPlayback(playing)
-  void import('./orbitalAccents').then(({ createOrbitalAccents }) => {
-    if (disposed) return
-    orbitalRenderer = createOrbitalAccents(planets)
-    if (!orbitalRenderer) return
-    if (width && height) {
-      orbitalRenderer.resize(width, height, Math.min(1.5, density))
-      paint(performance.now())
-    }
-    planets.dataset.ready = 'true'
-  }).catch(() => { delete planets.dataset.ready })
-  void install(true)
+  measure()
 
+  void import('./spaceScene.js').then(({ createSpaceScene }) => {
+    if (disposed) return
+    scene = createSpaceScene(canvas)
+    if (!scene) return
+    if (w && h) scene.resize(w, h, ratio)
+    paint()
+    for (const point of pending) scene.touch(point.x, point.y, frame, !playing)
+    if (pending.length) paintInteraction()
+    pending.length = 0
+    schedule()
+  }).catch(() => {
+    delete canvas.dataset.ready
+    scene?.destroy()
+    scene = null
+    if (!disposed) onReady(false)
+  })
   return {
-    sendPulse() { input.sendPulse(compact.matches) },
+    deflect() {
+      if (!scene) return false
+      const success = scene.deflect(frame, !playing)
+      paintInteraction()
+      return success
+    },
     togglePlaying() { setPlaying(!playing) },
-    setTheater(open: boolean) {
-      theater = open
-      aimX = aimY = 0
-      if (!playing) { frame.immersive = Number(open); paint(performance.now()) }
+    setTheater(value: boolean) {
+      theater = value
+      frame.immersive = Number(value)
+      input.reset()
+      position()
+      paint()
     },
     destroy() {
       disposed = true
-      version++
-      window.clearTimeout(clearStill)
-      sizes?.disconnect()
-      window.removeEventListener('resize', onLayout)
-      window.removeEventListener('scroll', updateScroll)
+      cancelAnimationFrame(raf)
+      window.clearTimeout(stillTimer)
+      observer?.disconnect()
+      window.removeEventListener('resize', measure)
+      window.removeEventListener('scroll', scroll)
       window.removeEventListener('keydown', onKey)
-      document.removeEventListener('visibilitychange', onVisibility)
-      reduced.removeEventListener('change', onPreference)
-      samples.clear()
-      release()
-      orbitalRenderer?.destroy()
-      orbitalRenderer = null
-      delete planets.dataset.ready
+      document.removeEventListener('visibilitychange', visibility)
+      reduced.removeEventListener('change', preference)
+      resolution.removeEventListener('change', updateResolution)
       input.destroy()
+      scene?.destroy()
+      delete canvas.dataset.ready
     },
   }
 }

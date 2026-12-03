@@ -7,15 +7,14 @@ interface CinemaControls {
   ready: boolean
   playing: boolean
   togglePlaying: () => void
-  sendPulse: () => void
+  deflect: () => boolean
   theater: boolean
   setTheater: (opened: boolean) => void
 }
 const CinemaContext = createContext<CinemaControls | null>(null)
 
 export function CinemaProvider({ children }: { children: ReactNode }) {
-  const host = useRef<HTMLDivElement>(null)
-  const planets = useRef<HTMLCanvasElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
   const overlay = useRef<HTMLDivElement>(null)
   const controller = useRef<ReturnType<typeof mountCinema> | null>(null)
   const [playing, setPlaying] = useState(false)
@@ -23,10 +22,9 @@ export function CinemaProvider({ children }: { children: ReactNode }) {
   const [theater, setTheaterState] = useState(false)
 
   useEffect(() => {
-    if (!host.current || !overlay.current || !planets.current) return
-    const mounted = mountCinema(host.current, planets.current, overlay.current, setPlaying)
+    if (!canvas.current || !overlay.current) return
+    const mounted = mountCinema(canvas.current, overlay.current, setPlaying, setReady)
     controller.current = mounted
-    setReady(true)
     return () => {
       mounted.destroy()
       controller.current = null
@@ -43,11 +41,10 @@ export function CinemaProvider({ children }: { children: ReactNode }) {
     <CinemaContext.Provider value={{
       playing, ready, theater, setTheater,
       togglePlaying: () => controller.current?.togglePlaying(),
-      sendPulse: () => controller.current?.sendPulse(),
+      deflect: () => controller.current?.deflect() ?? false,
     }}>
       <div className={styles.space} aria-hidden="true">
-        <div ref={host} className={styles.surface} />
-        <canvas ref={planets} className={styles.orbits} />
+        <canvas ref={canvas} />
       </div>
       <div ref={overlay} className={styles.feedback} aria-hidden="true" />
       {children}
