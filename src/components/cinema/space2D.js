@@ -294,32 +294,249 @@ function fieldLayer(seed, count, w, h) {
   return image;
 }
 
+// Journey keyframes describe the two rotating spiral planes in viewport space.
+// The other bodies share the same camera move, but keep distinct parallax depths.
+const galaxyFlight = [
+  [.57, .35, .51, -.42, .56, .85,  .88, .18, .28, .22, .70, .67],
+  [.11, .57, 1.08, -.73, .60, 1,  .91, .17, .15, .61, .55, .41],
+  [.27, .60, .60, .54, .72, 1,  .75, .31, .57, -.72, .56, .95],
+  [.90, .24, .18, -.64, .48, .49,  .09, .82, .20, .42, .74, .38],
+  [.86, .61, 1.20, -.48, .26, 1,  .19, .21, .42, .39, .77, .78]
+];
+
+const solarFlight = [
+  [.48, .22, 1,  .72, .47, 1,  .86, .77, 1],
+  [.93, .36, .78,  .83, .77, .53,  .14, .86, .52],
+  [.52, .17, .69,  .91, .80, .59,  .11, .71, .60],
+  [.24, .43, 1.47,  .93, .25, .41,  .80, .71, .72],
+  [.84, .19, .82,  .23, .70, .77,  .81, .85, .69]
+];
+
+function flightAt(scroll) {
+  const position = clamp((scroll - .025) / .975) * 4;
+  const index = Math.min(3, Math.floor(position));
+  const progress = position - index;
+  const blend = progress * progress * (3 - 2 * progress);
+  const sample = rows => rows[index].map((from, i) => mix(from, rows[index + 1][i], blend));
+  const weight = step => (index === step ? 1 - blend : 0) + (index + 1 === step ? blend : 0);
+  return {
+    galaxies: sample(galaxyFlight),
+    bodies: sample(solarFlight),
+    original: weight(0), outer: weight(1), pair: weight(2), nursery: weight(3), deep: weight(4)
+  };
+}
+
+// An emission nebula has thin ionization fronts, dark lanes and knots of bright
+// matter. One transparent plate can drift over the nursery without redoing noise.
+function gasCloud() {
+  const width = 540, height = 322, image = bitmap(width, height), ctx = image.getContext('2d');
+  const pixels = ctx.createImageData(width, height), data = pixels.data;
+  for (let y = 0, k = 0; y < height; y++) {
+    for (let x = 0; x < width; x++, k += 4) {
+      const u = (x + .5) / width * 2 - 1, v = (y + .5) / height * 2 - 1;
+      const grain = fbm(u * 8 + 19, v * 7 + 41);
+      const turbulence = fbm(u * 5.8 + grain * 1.8, v * 5.1 - grain * 2.6);
+      const fold = v + u * .35 - .3 * Math.sin(u * 4.8 + turbulence * 3.8);
+      const ridge = Math.exp(-Math.abs(fold + (grain - .5) * .56) * 6.2);
+      const fingers = fbm(u * 28 + turbulence * 8, v * 23 + grain * 8);
+      const shell = Math.exp(-Math.abs(turbulence + fold * .64 - .51) * 26) * ridge;
+      const density = ridge * (.23 + fingers ** 2 * .82) + shell * .69;
+      const fade = clamp((1 - u * u) * (1 - v * v)) ** 1.7;
+      const warm = clamp(.57 + Math.sin(u * 3.5 + turbulence * 5) * .39 + shell * .33);
+      data[k] = 57 + warm * 167 + shell * 25;
+      data[k + 1] = 74 + warm * 67 + fingers * 48;
+      data[k + 2] = 102 + (1 - warm) * 90 + fingers * 22;
+      data[k + 3] = 242 * clamp(density * fade);
+    }
+  }
+  ctx.putImageData(pixels, 0, 0);
+  return image;
+}
+
+function tidalBridge(ctx, a, b, intensity, time) {
+  if (intensity < .01) return;
+  const dx = b.x - a.x, dy = b.y - a.y;
+  ctx.save(); ctx.globalAlpha = intensity;
+  for (let strand = 0; strand < 17; strand++) {
+    const bend = .19 + strand * .004;
+    for (let j = 0; j < 52; j++) {
+      const t = (j / 52 + time * .019 + strand * .37) % 1;
+      const plume = Math.sin(t * Math.PI) * Math.sin(t * TAU - .6) * bend;
+      const light = Math.sin(t * Math.PI);
+      const x = a.x + dx * t - dy * plume;
+      const y = a.y + dy * t + dx * plume;
+      ctx.fillStyle = 'rgba(' + (strand % 3 ? '240,201,157' : '178,202,221') + ',' + (.08 + .34 * light * light) + ')';
+      const size = .5 + 1.1 * light * (.5 + .5 * Math.sin(j * 11 + strand * 3));
+      ctx.fillRect(x, y, size, size);
+    }
+  }
+  ctx.restore();
+}
+
+function activityPhase(value) {
+  if (!Number.isFinite(value) || value < 0 || value > 1) return null;
+  return { progress: value, strength: Math.sin(value * Math.PI) ** .65 };
+}
+
+function solarEruption(ctx, x, y, radius, phase, time) {
+  if (!phase || phase.strength < .004) return;
+  const { progress: p, strength: s } = phase;
+  ctx.save(); ctx.translate(x, y); ctx.scale(radius, radius); ctx.rotate(-.79);
+  const opening = Math.sin(Math.PI * p * .91);
+  haze(ctx, 1.05 + p * 1.7, -.16, 1.90 + p, 1.08, '251,128,54', s * .5);
+  // Long anchored loops lift from two magnetic footpoints on the solar limb.
+  for (let i = 0; i < 36; i++) {
+    const v = i / 35, height = 1.15 + opening * (1.65 + Math.sin(v * Math.PI) * .94);
+    const offset = Math.sin(time * .38 + i * .29) * .09;
+    ctx.beginPath(); ctx.moveTo(.68 + v * .18, -.66 + v * .15);
+    ctx.bezierCurveTo(height + v * .30, -.89 + offset - s * .68, height + .37 - v * .54, .21 + v * .59 + offset, .66 + v * .13, .57 + v * .14);
+    ctx.strokeStyle = 'rgba(' + (i % 5 === 0 ? '255,242,179' : '255,153,61') + ',' + ((.13 + .39 * Math.sin(v * Math.PI)) * s) + ')';
+    ctx.lineWidth = .012 + .012 * v; ctx.stroke();
+  }
+  // After the rising loops peak, hot material leaves the limb in a fan.
+  const launch = clamp((p - .34) / .66);
+  for (let i = 0; i < 58; i++) {
+    const a = -.46 + .83 * ((i * .618) % 1);
+    const distance = 1 + launch * (1.4 + (i * .413 % 1) * 3.6);
+    const size = .018 + .032 * (i * .281 % 1);
+    ctx.fillStyle = 'rgba(255,213,128,' + (.67 * s * launch) + ')';
+    ctx.fillRect(Math.cos(a) * distance, Math.sin(a) * distance + .06 * Math.sin(i + time), size * 1.8, size);
+  }
+  ctx.restore();
+}
+
+function horizonSurge(ctx, r, phase, time) {
+  if (!phase || phase.strength < .004) return;
+  const { progress: p, strength: s } = phase;
+  ctx.save(); ctx.scale(r, r);
+  // A bright knot shears inward, then drives two collimated polar outflows.
+  for (let i = 0; i < 25; i++) {
+    const k = i / 24, orbit = 1.04 + (1 - p) * 1.74 + k * .44;
+    const a = p * TAU * (2.3 - k * .25) - k * 1.6;
+    ctx.beginPath();
+    for (let j = 0; j <= 40; j++) {
+      const [x, y] = diskPoint(a - .7 + j / 40 * (1.5 + s), orbit, .035 * Math.sin(a * 2 + j * .13 + k));
+      if (!j) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(' + (i % 4 ? '255,165,60' : '255,244,187') + ',' + (.64 * s * (1 - k * .6)) + ')';
+    ctx.lineWidth = .016 + .027 * (1 - k); ctx.stroke();
+  }
+  const jet = clamp((p - .12) / .55) * s;
+  for (const side of [-1, 1]) {
+    const length = (.4 + 2.9 * jet) * side;
+    const gradient = ctx.createLinearGradient(0, .76 * side, 0, length + side);
+    gradient.addColorStop(0, 'rgba(248,210,157,' + jet * .58 + ')');
+    gradient.addColorStop(.32, 'rgba(184,204,245,' + jet * .36 + ')');
+    gradient.addColorStop(1, 'rgba(144,164,245,0)');
+    for (let i = 0; i < 14; i++) {
+      const width = .04 + .19 * i / 14;
+      ctx.beginPath(); ctx.moveTo((i - 7) * .009, .90 * side);
+      ctx.bezierCurveTo(width * Math.sin(i * .5 + time * .5), length * .5, width * Math.cos(i + time * .2), length * .85, (i - 7) * .042, length + side);
+      ctx.strokeStyle = gradient; ctx.lineWidth = .019 + (i % 3) * .007; ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+function ringEvent(ctx, r, phase, time, front) {
+  if (!phase || phase.strength < .004) return;
+  const { progress: p, strength: s } = phase;
+  ctx.save(); ctx.rotate(-.30 + Math.sin(p * TAU) * .10); ctx.scale(r, r);
+  const start = front ? 0 : Math.PI;
+  for (let band = 0; band < 36; band++) {
+    const k = band / 35;
+    const radius = 1.23 + k * (.71 + .69 * s);
+    const phaseAngle = time * (.22 - .09 * k) + p * TAU * 1.3 + band * .735;
+    const brightness = (.19 + .81 * Math.sin(k * Math.PI * 3.4) ** 2) * s;
+    ctx.strokeStyle = 'rgba(' + (band % 6 ? '236,180,112' : '244,235,198') + ',' + (.28 * brightness) + ')';
+    ctx.lineWidth = .012 + .018 * (1 - k);
+    ctx.beginPath(); ctx.ellipse(0, 0, radius, radius * .27, 0, start, start + Math.PI); ctx.stroke();
+    for (let j = 0; j < 12; j++) {
+      const a = start + ((j * .253 + phaseAngle) % Math.PI + Math.PI) % Math.PI;
+      const size = .013 + .013 * Math.sin(band + j) ** 2;
+      ctx.fillStyle = 'rgba(255,220,167,' + (.80 * brightness) + ')';
+      ctx.fillRect(Math.cos(a) * radius, Math.sin(a) * radius * .27, size * 1.7, size);
+    }
+  }
+  ctx.restore();
+}
+
+function planetAurora(ctx, radius, phase, time) {
+  if (!phase || phase.strength < .004) return;
+  const { strength: s, progress: p } = phase;
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, radius, 0, TAU); ctx.clip(); ctx.scale(radius, radius);
+  for (let i = 0; i < 78; i++) {
+    const x = (i / 77 - .5) * 1.72, y = -.53 + x * x * .26;
+    const wave = .5 + .5 * Math.sin(x * 9 + time * .62 + Math.sin(x * 13 - p * 4));
+    const top = y - (.04 + wave * .39) * s;
+    const color = i % 4 ? '140,220,201' : '247,211,137';
+    const gradient = ctx.createLinearGradient(x, top, x, y);
+    gradient.addColorStop(0, 'rgba(' + color + ',0)');
+    gradient.addColorStop(1, 'rgba(' + color + ',' + ((.14 + .71 * wave) * s) + ')');
+    ctx.strokeStyle = gradient; ctx.lineWidth = .024;
+    ctx.beginPath(); ctx.moveTo(x + .08, top); ctx.quadraticCurveTo(x - .03, (y + top) / 2, x, y); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function densityWave(ctx, r, phase) {
+  if (!phase || phase.strength < .004) return;
+  const { progress: p, strength: s } = phase;
+  const front = .045 + p * .89;
+  for (let arm = 0; arm < 3; arm++) {
+    for (let j = 0; j < 90; j++) {
+      const t = .025 + j / 98;
+      const gain = Math.exp(-((t - front) ** 2) / .018) * s;
+      if (gain < .012) continue;
+      const a = 3.6 * Math.log(.09 + t) + arm * TAU / 3;
+      const x = Math.cos(a) * t * r, y = Math.sin(a) * t * r;
+      const next = t + .012, angle = 3.6 * Math.log(.09 + next) + arm * TAU / 3;
+      ctx.strokeStyle = 'rgba(255,211,137,' + gain * .72 + ')';
+      ctx.lineWidth = Math.max(.6, r * (.002 + .009 * gain));
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(Math.cos(angle) * next * r, Math.sin(angle) * next * r); ctx.stroke();
+      if ((j + arm * 17) % 11 === 0) glint(ctx, x, y, Math.max(.7, r * .014) * gain, '255,231,181');
+    }
+  }
+}
+
 function cometAt(t, compact) {
-  if (compact) return [.02 + .96 * t, .10 + .28 * t + .16 * t * t];
-  return [.36 + .67 * t, .09 + .16 * t + .29 * t * t];
+  const x = compact ? -.09 + 1.22 * t : .25 + .88 * t;
+  const y = .09 + t * .29 + .21 * t * t + .107 * Math.sin(t * Math.PI * 1.5);
+  return [x, y];
 }
 
 function drawComet(ctx, f, w, h, unit, compact) {
   if (f < 0 || f > 1) return;
-  const opacity = Math.min(1, f * 11, (1 - f) * 9);
+  const opacity = Math.min(1, f * 10, (1 - f) * 8);
   ctx.save(); ctx.globalAlpha = opacity;
   const [headX, headY] = cometAt(f, compact);
-  for (let strand = 0; strand < 13; strand++) {
-    const delta = (strand - 6) / 6;
-    const tail = .14 + .04 * Math.cos(strand * 2.2);
+  for (let strand = 0; strand < 22; strand++) {
+    // A narrow blue ion tail separates from the broader warm dust plume.
+    const ion = strand < 5;
+    const delta = ion ? (strand - 2) / 3 : (strand - 13) / 8;
+    const tail = (ion ? .24 : .15) + .035 * Math.cos(strand * 2.2 + f * 6);
     const tip = cometAt(f - tail, compact);
     const g = ctx.createLinearGradient(headX * w, headY * h, tip[0] * w, tip[1] * h);
     g.addColorStop(0, 'rgba(255,249,214,.8)');
-    g.addColorStop(.17, 'rgba(255,207,127,.47)');
+    g.addColorStop(.17, ion ? 'rgba(154,204,237,.43)' : 'rgba(255,203,123,.53)');
     g.addColorStop(1, 'rgba(130,136,158,0)');
     ctx.strokeStyle = g; ctx.lineWidth = Math.max(.5, unit * (.001 + .0017 * (1 - Math.abs(delta))));
     ctx.beginPath();
     for (let i = 0; i <= 14; i++) {
       const p = i / 14, t = f - p * tail, pos = cometAt(t, compact);
-      const y = pos[1] * h + p * p * delta * unit * .025 + p * unit * .004 * Math.sin(p * 14 + strand);
+      const y = pos[1] * h + p * p * (ion ? -.04 : delta * .035 + .015) * unit +
+        p * unit * (ion ? .002 : .006) * Math.sin(p * 13 + strand * .64 - f * 12);
       if (!i) ctx.moveTo(pos[0] * w, y); else ctx.lineTo(pos[0] * w, y);
     }
     ctx.stroke();
+  }
+  for (let i = 0; i < 78; i++) {
+    const age = (i * .618034 + f * .51) % 1;
+    const pos = cometAt(f - age * .20, compact);
+    const fan = Math.sin(i * 131.6) * age * age * h * .042;
+    const size = Math.max(.4, unit * .0027 * (1 - age));
+    ctx.fillStyle = 'rgba(255,213,146,' + (.58 * (1 - age) ** 2) + ')';
+    ctx.fillRect(pos[0] * w, pos[1] * h + fan + .012 * h * age, size, size);
   }
   glint(ctx, headX * w, headY * h, Math.max(1.5, unit * .008), '255,220,157');
   ctx.restore();
@@ -335,7 +552,11 @@ export function createSpace2D(canvas) {
   const sparks = Array.from({ length: 114 }, () => ({
     a: rng() * TAU, orbit: 1.06 + rng() ** 1.7 * 2.8, size: .48 + rng() ** 4 * 1.15, phase: rng() * 7
   }));
-  let w = 1, h = 1, dpr = 1, skies = [];
+  let w = 1, h = 1, dpr = 1, skies = [], targets = [];
+  let nurseryPlate = null;
+  const youngStars = Array.from({ length: 89 }, () => ({
+    x: rng() * 1.8 - .90, error: (rng() + rng() - 1) * .20, scale: .3 + rng() ** 5 * 3.5, phase: rng() * TAU
+  }));
 
   function resize(width, height, pixelRatio = 1) {
     w = Math.max(1, Math.round(width)); h = Math.max(1, Math.round(height)); dpr = pixelRatio;
@@ -348,6 +569,16 @@ export function createSpace2D(canvas) {
   function draw(frame) {
     const { time: t, compact, yaw, pitch, impulse, scroll, comet, focus } = frame;
     const theater = clamp(frame.immersive ?? 0);
+    const journey = flightAt(scroll);
+    const activity = frame.activity ?? {};
+    const sunEvent = activityPhase(activity.sun);
+    const holeEvent = activityPhase(activity.horizon);
+    const planetEvent = activityPhase(activity.planet);
+    const spiralEvent = activityPhase(activity.galaxy);
+    targets = [];
+    const target = (body, x, y, r, part) => {
+      if (x >= 0 && x <= w && y >= 0 && y <= h && r >= 4) targets.push({ body, part, x, y, r });
+    };
     const unit = (compact ? Math.min(w * 1.10, h * 1.20) : Math.min(w * .64, h * 1.17)) * (1 + .10 * theater);
     const v0 = clamp(focus), v1 = clamp(focus - 1);
     const camera = (a, b, c) => mix(mix(a, b, v0), c, v1);
@@ -365,29 +596,67 @@ export function createSpace2D(canvas) {
       ctx.drawImage(image, -32 + px * 130 * (i + 1), -18 + py * 110 * (i + 1));
     });
     ctx.globalAlpha = 1;
-    const galaxies = compact
-      ? [[.36, .27, .40, -.36, .58], [.80, .14, .19, .28, .70]]
-      : [[.57, .35, .51, -.42, .56], [.88, .18, .28, .22, .70]];
-    galaxies.forEach(([x, y, scale, angle, tilt], i) => {
-      const gx = compact ? x : mix(x, i ? .84 : .35, theater);
-      const [cx, cy] = center(gx, y, i ? .18 : .41);
-      const r = unit * scale * camera(1, .94, .82);
+    const g = journey.galaxies;
+    const [sunAnchorX, sunAnchorY, sunScale, holeX, holeY, holeScale, planetAnchorX, planetAnchorY, planetScale] = journey.bodies;
+    const mainGalaxyShift = compact ? -.21 : -.22 * theater;
+    const smallGalaxyShift = compact ? -.08 : -.04 * theater;
+    const renderedGalaxies = [];
+    for (let i = 0; i < 2; i++) {
+      const [x, y, scale, angle, tilt, alpha] = g.slice(i * 6, i * 6 + 6);
+      let gx = x + (i ? smallGalaxyShift : mainGalaxyShift) * journey.original;
+      const gy = y - (compact ? (i ? .04 : .08) : 0) * journey.original;
+      if (journey.pair) gx += Math.sin(t * .085) * .025 * journey.pair * (i ? 1 : -1);
+      const [cx, cy] = center(gx, gy, i ? .18 : .41);
+      const r = unit * (scale - (compact ? (i ? .09 : .11) : 0) * journey.original) * camera(1, .94, .82);
       ctx.save(); ctx.translate(cx, cy); ctx.rotate(angle + yaw * .025);
       ctx.scale(1, tilt + pitch * .025); ctx.rotate(t * (i ? -.093 : .101) + i * 1.2);
-      ctx.globalAlpha = i ? .67 : .85;
-      ctx.drawImage(spirals[i], -r, -r, 2 * r, 2 * r); ctx.restore();
-    });
-
-    const [sunX, sunY] = center(compact ? .18 : mix(.48, .22, theater), compact ? .19 : .22, .63);
-    const sr = unit * (compact ? .038 : .035) * camera(1, .83, .67);
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(spirals[i], -r, -r, 2 * r, 2 * r);
+      densityWave(ctx, r, spiralEvent);
+      ctx.restore();
+      target('galaxy', cx, cy, r * Math.min(.42, tilt * .72));
+      renderedGalaxies.push({ x: cx, y: cy });
+    }
+    tidalBridge(ctx, renderedGalaxies[0], renderedGalaxies[1], journey.pair, t);
+    if (journey.nursery + journey.outer + journey.deep > .02) {
+      nurseryPlate ??= gasCloud();
+      const layers = [
+        [journey.outer * .76, .74, .72, -.31, 1.14],
+        [journey.nursery, .42, .54, -.44, 1.80],
+        [journey.deep * .69, .28, .60, .62, 1.20]
+      ];
+      for (const [strength, x, y, angle, scale] of layers) {
+        if (strength < .01) continue;
+        const [cx, cy] = center(x, y, .41);
+        const rw = unit * scale, rh = rw * .58;
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(angle + Math.sin(t * .045) * .055);
+        ctx.globalAlpha = strength;
+        ctx.drawImage(nurseryPlate, -rw * .5, -rh * .5, rw, rh);
+        for (const star of youngStars) {
+          const v = -.35 * star.x + .20 * Math.sin(4.8 * star.x + star.phase * .11) + star.error;
+          const radius = Math.max(.25, unit / 640) * star.scale;
+          const light = .52 + .48 * Math.sin(t * .52 + star.phase) ** 2;
+          ctx.globalAlpha = strength * light;
+          if (star.scale > 2.5) glint(ctx, star.x * rw * .5, v * rh * .5, radius, '255,224,173');
+          else { ctx.fillStyle = '#dae5ed'; ctx.fillRect(star.x * rw * .5, v * rh * .5, radius, radius); }
+        }
+        ctx.restore();
+      }
+    }
+    const [sunX, sunY] = center(sunAnchorX + journey.original * (compact ? -.30 : -.26 * theater), sunAnchorY - (compact ? .03 * journey.original : 0), .63);
+    const sr = unit * (compact ? .038 : .035) * sunScale * camera(1, .83, .67);
+    target('sun', sunX, sunY, sr * 1.23);
+    solarEruption(ctx, sunX, sunY, sr, sunEvent, t);
     ctx.save(); ctx.translate(sunX, sunY);
     ctx.rotate(t * .075); const glow = sr * 2.35 * (1 + Math.sin(t * 1.13) * .035 + impulse * .14);
     ctx.drawImage(flare, -glow, -glow, 2 * glow, 2 * glow); ctx.restore();
     ctx.drawImage(sunTexture(t), sunX - sr, sunY - sr, sr * 2, sr * 2);
     haze(ctx, sunX, sunY, sr * 5, sr * .10, '255,216,146', .35);
 
-    const [bx, by] = center(compact ? camera(.51, .49, .65) : mix(camera(.72, .72, .85), camera(.57, .52, .79), theater), camera(.47, .48, .33), .83);
-    const r = unit * (compact ? .102 : .093) * camera(1, 1.39, .67) * (1 + impulse * .034);
+    const baseHoleX = compact ? camera(.51, .49, .65) : mix(camera(.72, .72, .85), camera(.57, .52, .79), theater);
+    const [bx, by] = center(holeX + (baseHoleX - .72) * journey.original, holeY + (camera(.47, .48, .33) - .47) * journey.original, .83);
+    const r = unit * (compact ? .102 : .093) * holeScale * camera(1, 1.39, .67) * (1 + impulse * .034);
+    target('horizon', bx, by, r * 1.12);
     ctx.save(); ctx.translate(bx, by); ctx.rotate(-.125 + yaw * .032 + .017 * Math.sin(t * .15));
     haze(ctx, 0, -r * .23, r * 3.65, r * 1.87, '215,128,49', .29 + impulse * .13);
     haze(ctx, -r * .42, 0, r * 4, r * .30, '255,180,77', .43);
@@ -414,23 +683,33 @@ export function createSpace2D(canvas) {
         ctx.beginPath(); ctx.moveTo(x0 * r, y0 * r); ctx.lineTo(x1 * r, y1 * r); ctx.stroke();
       }
     }
+    horizonSurge(ctx, r, holeEvent, t);
     ctx.restore();
 
-    const [planetX, planetY] = center(compact ? camera(.76, .94, .52) : mix(camera(.86, .96, .69), camera(.78, .93, .54), theater), camera(.77, .84, .59), 1.34);
-    const pr = unit * (compact ? .113 : .128) * camera(1, .64, 2.00);
-    const lunar = t * .31 + .74, lx = Math.cos(lunar) * pr * 1.7;
+    const basePlanetX = compact ? camera(.76, .94, .52) : mix(camera(.86, .96, .69), camera(.78, .93, .54), theater);
+    const [planetX, planetY] = center(planetAnchorX + (basePlanetX - .86) * journey.original, planetAnchorY + (camera(.77, .84, .59) - .77) * journey.original, 1.34);
+    const pr = unit * (compact ? .113 : .128) * planetScale * camera(1, .64, 2.00);
+    const lunar = t * .31 + .74 + (planetEvent ? planetEvent.progress * TAU : 0);
+    const lx = Math.cos(lunar) * pr * (1.7 + (planetEvent ? .40 * planetEvent.strength : 0));
     const ly = Math.sin(lunar) * pr * .38 - lx * .22;
     const mr = pr * (.174 + .025 * Math.sin(lunar));
     const drawMoon = () => ctx.drawImage(moon, planetX + lx - mr, planetY + ly - mr, 2 * mr, 2 * mr);
     if (Math.sin(lunar) < 0) drawMoon();
+    ctx.save(); ctx.translate(planetX, planetY); ringEvent(ctx, pr, planetEvent, t, false); ctx.restore();
     haze(ctx, planetX, planetY, pr * 1.23, pr * 1.23, '130,152,178', .28);
     ctx.save(); ctx.translate(planetX, planetY); ctx.rotate(-.28 + yaw * .022);
-    ctx.drawImage(planetTexture(t), -pr, -pr, 2 * pr, 2 * pr); ctx.restore();
+    ctx.drawImage(planetTexture(t), -pr, -pr, 2 * pr, 2 * pr);
+    planetAurora(ctx, pr, planetEvent, t);
+    ctx.restore();
+    ctx.save(); ctx.translate(planetX, planetY); ringEvent(ctx, pr, planetEvent, t, true); ctx.restore();
     if (Math.sin(lunar) >= 0) drawMoon();
+    if (Math.sin(lunar) >= 0 || Math.hypot(lx, ly) > pr) target('planet', planetX + lx, planetY + ly, mr, 'moon');
+    // Reverse painter order for picking, with the primary planet before its moon.
+    target('planet', planetX, planetY, pr * 1.03);
     drawComet(ctx, comet, w, h, unit, compact);
 
     if (!compact) {
-      ctx.globalAlpha = 1 - theater;
+      ctx.globalAlpha = (1 - theater) * journey.original;
       const shade = ctx.createLinearGradient(0, 0, w * .56, 0);
       shade.addColorStop(0, 'rgba(4,6,10,.78)'); shade.addColorStop(.55, 'rgba(4,6,10,.58)'); shade.addColorStop(1, 'rgba(4,6,10,0)');
       ctx.fillStyle = shade; ctx.fillRect(0, 0, w * .56, h);
@@ -438,5 +717,5 @@ export function createSpace2D(canvas) {
     }
   }
 
-  return { resize, draw, destroy() { skies = []; } };
+  return { resize, draw, getTargets() { return targets.slice().reverse(); }, destroy() { skies = []; targets = []; nurseryPlate = null; } };
 }

@@ -1,3 +1,4 @@
+import { projectSpace, hitTargets } from './spaceCamera.js'
 import { fragmentSource, vertexSource } from './celestialShader.js'
 
 function seededRandom(seed) {
@@ -98,8 +99,11 @@ export function createSpaceGL(canvas) {
     const position = gl.getAttribLocation(program, 'aPosition')
     gl.enableVertexAttribArray(position)
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0)
-    const names = ['uNoise', 'uStars', 'uSize', 'uLook', 'uTime', 'uCompact', 'uFocus', 'uImpulse', 'uComet', 'uScroll', 'uTheater']
+    const names = ['uNoise', 'uStars', 'uSize', 'uLook', 'uPlay', 'uView', 'uBodies[0]', 'uRoute', 'uVault', 'uShapes', 'uActivity']
     const uniforms = Object.fromEntries(names.map(name => [name, gl.getUniformLocation(program, name)]))
+    let cssWidth = 1
+    let cssHeight = 1
+    let targets = []
 
     function sample(unit, location, size, format, bytes) {
       const texture = gl.createTexture()
@@ -120,6 +124,8 @@ export function createSpaceGL(canvas) {
 
     return {
       resize(width, height, dpr) {
+        cssWidth = width
+        cssHeight = height
         const w = Math.max(1, Math.round(width * dpr))
         const h = Math.max(1, Math.round(height * dpr))
         if (canvas.width !== w) canvas.width = w
@@ -127,17 +133,21 @@ export function createSpaceGL(canvas) {
         gl.viewport(0, 0, w, h)
         gl.uniform2f(uniforms.uSize, w, h)
       },
-      draw({ time, yaw, pitch, focus, impulse, comet, compact, scroll, immersive = 0 }) {
-        gl.uniform1f(uniforms.uTime, time)
+      draw(frame) {
+        const { time, yaw, pitch, focus, impulse, comet, compact, scroll, immersive = 0, activity = {} } = frame
+        const camera = projectSpace(frame, cssWidth, cssHeight)
         gl.uniform2f(uniforms.uLook, yaw, pitch)
-        gl.uniform1f(uniforms.uFocus, focus)
-        gl.uniform1f(uniforms.uImpulse, impulse)
-        gl.uniform1f(uniforms.uComet, comet)
-        gl.uniform1f(uniforms.uCompact, compact ? 1 : 0)
-        gl.uniform1f(uniforms.uScroll, scroll)
-        gl.uniform1f(uniforms.uTheater, immersive)
+        gl.uniform4f(uniforms.uPlay, time, compact ? 1 : 0, focus, impulse)
+        gl.uniform4f(uniforms.uView, comet, scroll, immersive, 0)
+        gl.uniform4fv(uniforms['uBodies[0]'], camera.planes.flat())
+        gl.uniform4fv(uniforms.uRoute, camera.weights)
+        gl.uniform4fv(uniforms.uVault, camera.vault)
+        gl.uniform2fv(uniforms.uShapes, camera.shapes)
+        gl.uniform4f(uniforms.uActivity, activity.sun ?? -1, activity.horizon ?? -1, activity.planet ?? -1, activity.galaxy ?? -1)
+        targets = hitTargets(camera.planes, cssWidth, cssHeight, frame)
         gl.drawArrays(gl.TRIANGLES, 0, 3)
       },
+      getTargets: () => targets,
       destroy,
     }
   } catch {

@@ -20,5 +20,6 @@
     height: clamp(245px, 52svh, 560px);
     background-image: url('/cinema-portrait.webp');
   }
+  .surface[data-reading="true"] { inset: var(--nav-h) 0 0; height: auto; }
   :global(html[data-cinema-theater="true"]) .surface { inset: 0; height: 100%; }
 }
