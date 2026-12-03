@@ -57,10 +57,23 @@
 }
 .theater[open] { display: flex; flex-direction: column; justify-content: space-between; }
 .theater::backdrop { background: transparent; }
-.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; pointer-events: none; }
+.top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; pointer-events: none; }
 .top h2 { color: #e5d7b7; font: 500 .78rem/1.4 var(--font-mono); letter-spacing: .065em; text-transform: uppercase; text-shadow: 0 1px 8px #000; }
 .exit { pointer-events: auto; border: 1px solid #cbae795a; background: #101012d9; }
-.console { display: grid; align-self: center; justify-items: center; gap: .65rem; text-align: center; }
+.console { position: relative; display: grid; align-self: center; justify-items: center; gap: .65rem; text-align: center; }
 @media (max-width: 360px) {
   .rail button { padding-inline: .45rem; font-size: .8rem; }
 }
+
+.theaterViewport { flex: 1; min-height: 0; width: 100%; margin-block: .6rem; pointer-events: none; }
+.bodyActions { display: flex; flex-wrap: wrap; gap: .15rem .5rem; justify-content: center; }
+.bodyActions button {
+  min-height: 44px;
+  padding: .35rem .45rem;
+  border: 0;
+  border-bottom: 1px solid #ac946650;
+  background: rgb(8 11 15 / .60);
+  color: #e9dbba;
+  font: 500 .84rem/1.25 var(--font-sans);
+}
+.bodyActions button:is(:hover,:focus-visible) { color: #fff0c7; border-color: #eac68e; }
