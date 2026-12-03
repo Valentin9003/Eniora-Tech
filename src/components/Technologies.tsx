@@ -1,4 +1,3 @@
-import { CelestialTargets } from './cinema/CelestialTargets'
 import { useI18n } from '../i18n/I18nContext'
 import shared from './StudioSections.module.css'
 import styles from './Technologies.module.css'
@@ -30,18 +29,21 @@ export function Technologies() {
   const copy = stack[lang]
   return (
     <section id="technologies" className={shared.section} aria-labelledby="tech-heading">
-      <div className={`container ${shared.spread}`}>
-        <header className={shared.chapterHead}>
+      <div className={`container ${shared.spread} ${styles.layout}`}>
+        <header className={shared.chapterHead} data-signal-ignore>
           <p className={shared.kicker}>{copy.kicker}</p>
           <h2 className={shared.title} id="tech-heading">{copy.title}</h2>
           <p className={shared.intro}>{copy.intro}</p>
         </header>
-        <CelestialTargets className={shared.aperture} />
-        <dl className={`${shared.chapterBody} ${styles.layers}`}>
+        <dl data-signal-ignore className={`${shared.chapterBody} ${styles.layers}`}>
           {layers.map((technologies, index) => (
             <div key={technologies[0]}>
               <dt>{copy.layers[index]}</dt>
-              <dd>{technologies.join(' · ')}</dd>
+              <dd>
+                <ul className={styles.names}>
+                  {technologies.map(name => <li key={name}>{name}</li>)}
+                </ul>
+              </dd>
             </div>
           ))}
         </dl>

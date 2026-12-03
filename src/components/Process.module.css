@@ -8,7 +8,8 @@
 .steps li {
   position: relative;
   padding: 1.15rem clamp(1rem, 2.2vw, 2rem) 0 0;
-  border-top: 1px solid #434047;
+  border-top: 1px solid #696044;
+  background: linear-gradient(90deg, #080909dc, #080909ba 83%, transparent);
 }
 .steps li::before {
   position: absolute;
