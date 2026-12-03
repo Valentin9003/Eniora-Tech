@@ -12,7 +12,8 @@ const copy = {
     contact: 'Обсъдете проект', demo: 'Вижте примера', stack: 'Технологии',
     pulse: 'Отклони астероид', sent: 'Траекторията е променена.', pause: 'Спри движението', play: 'Пусни движението',
     expand: 'Разгъни', expandLabel: 'Разгъни анимацията', exit: 'Затвори', exitLabel: 'Затвори анимацията',
-    field: 'Орбитална сцена', hint: 'Докоснете астероид, планетата или спътника.',
+    sunAction: 'Изригване', earthAction: 'Земна вълна', satelliteAction: 'Сигнал от спътника',
+    field: 'Орбитална сцена', hint: 'Плъзнете астероид и пуснете. Докоснете Слънцето, Земята или спътника.',
   },
   en: {
     eyebrow: 'Software engineering studio', title: 'Custom', emphasis: 'software.',
@@ -20,7 +21,8 @@ const copy = {
     contact: 'Discuss a project', demo: 'Explore the demo', stack: 'Technologies',
     pulse: 'Deflect asteroid', sent: 'Trajectory changed.', pause: 'Pause motion', play: 'Play motion',
     expand: 'Expand', expandLabel: 'Expand the animation', exit: 'Close', exitLabel: 'Close the animation',
-    field: 'Orbital scene', hint: 'Tap an asteroid, the planet or the satellite.',
+    sunAction: 'Solar flare', earthAction: 'Earth wave', satelliteAction: 'Satellite signal',
+    field: 'Orbital scene', hint: 'Swipe an asteroid and release. Tap the Sun, Earth or satellite.',
   },
 }
 
@@ -69,7 +71,7 @@ function SignalControls({ labels, openButton }: { labels: Labels; openButton?: R
 export function Hero() {
   const { lang } = useI18n()
   const t = copy[lang]
-  const { ready, theater, setTheater } = useCinema()
+  const { ready, theater, setTheater, activate } = useCinema()
   const dialog = useRef<HTMLDialogElement>(null)
   const openButton = useRef<HTMLButtonElement>(null)
 
@@ -92,7 +94,7 @@ export function Hero() {
             <h1 id="hero-title" className={styles.title}>{t.title} <em>{t.emphasis}</em></h1>
           </header>
           <div className={styles.field} data-signal-field>
-            <div data-orbit-viewport className={styles.viewport} />
+            <div data-orbit-viewport className={styles.viewport}><div data-asteroid-grips aria-hidden="true" /></div>
             <div className={styles.instruments} style={{ visibility: ready ? undefined : 'hidden' }}>
               <p className={controls.hint}>{t.hint}</p>
               <SignalControls labels={t} openButton={openButton} />
@@ -123,11 +125,18 @@ export function Hero() {
         aria-describedby="signal-instructions"
         onCancel={(event) => { event.preventDefault(); setTheater(false) }}
       >
+        <div data-asteroid-grips aria-hidden="true" />
         <div className={controls.top}>
           <h2 id="signal-title">{t.field}</h2>
           <button className={controls.exit} type="button" aria-label={t.exitLabel} onClick={() => setTheater(false)}><Glyph name="close" />{t.exit}</button>
         </div>
+        <div className={controls.theaterViewport} data-theater-viewport />
         <div className={controls.console}>
+          <div className={controls.bodyActions}>
+            <button type="button" onClick={() => activate('sun')}>{t.sunAction}</button>
+            <button type="button" onClick={() => activate('earth')}>{t.earthAction}</button>
+            <button type="button" onClick={() => activate('satellite')}>{t.satelliteAction}</button>
+          </div>
           <p id="signal-instructions" className={controls.hint}>{t.hint}</p>
           {theater && <SignalControls labels={t} />}
         </div>

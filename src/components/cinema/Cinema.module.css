@@ -1,10 +1,10 @@
 .space, .feedback { position: fixed; inset: 0; overflow: hidden; pointer-events: none; contain: strict; }
-.space { z-index: -1; background: #05070b url('/cinema-panorama.webp?orbit=2') center / cover no-repeat; }
+.space { z-index: -1; background: #05070b url('/cinema-panorama.webp?orbit=3') center / cover no-repeat; }
 .space canvas { display: block; visibility: hidden; width: 100%; height: 100%; }
 .space canvas[data-ready] { visibility: visible; }
 .feedback { z-index: 5; }
 @media (max-width: 839px) and (orientation: portrait) {
-  .space { background-image: url('/cinema-portrait.webp?orbit=2'); }
+  .space { background-image: url('/cinema-portrait.webp?orbit=3'); }
 }
 .spark {
   position: absolute;
@@ -21,3 +21,18 @@
   to { transform: scale(1.7); opacity: 0; }
 }
 .spark[data-still] { animation: none; opacity: .5; }
+
+/* Invisible, object-sized grab surfaces opt into free-axis drag before the
+   browser chooses a pan gesture. The space around each rock stays scrollable. */
+[data-asteroid-grips] { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+[data-asteroid-grips] > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+[data-asteroid-grips] > span:active { cursor: grabbing; }

@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+import type { InteractiveWorld } from './types'
 import { mountCinema } from './mountCinema'
 import styles from './Cinema.module.css'
 
@@ -7,6 +8,7 @@ interface CinemaControls {
   ready: boolean
   playing: boolean
   togglePlaying: () => void
+  activate: (world: InteractiveWorld) => void
   deflect: () => boolean
   theater: boolean
   setTheater: (opened: boolean) => void
@@ -41,6 +43,7 @@ export function CinemaProvider({ children }: { children: ReactNode }) {
     <CinemaContext.Provider value={{
       playing, ready, theater, setTheater,
       togglePlaying: () => controller.current?.togglePlaying(),
+      activate: world => controller.current?.activate(world),
       deflect: () => controller.current?.deflect() ?? false,
     }}>
       <div className={styles.space} aria-hidden="true">

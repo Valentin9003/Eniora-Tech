@@ -1,5 +1,6 @@
+import { createGripLayer } from './gripLayer'
 import { bindSignalInput } from './signalInput'
-import type { SceneField, SpaceFrame, SpaceScene } from './types'
+import type { InteractiveWorld, SceneField, SpaceFrame, SpaceScene } from './types'
 
 const clamp = (n: number, min = 0, max = 1) => Math.max(min, Math.min(max, n))
 
@@ -14,7 +15,9 @@ export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onP
   const frame: SpaceFrame = { time: 0, yaw: 0, pitch: 0, scroll: 0, compact: false, immersive: 0, detail: 1, field: { x: 0, y: 0, w: 1, h: 1 } }
   let scene: SpaceScene | null = null, disposed = false, theater = false, playing = !reduced.matches
   let w = 0, h = 0, ratio = 0, raf = 0, stillTimer = 0, last = 0, pressure = 0, aimX = 0, aimY = 0
+  let theaterField: SceneField | null = null
   let pageHeight = 1, field: SceneField | null = null
+  const grips = createGripLayer()
   const pending: { x: number; y: number }[] = []
 
   function position() {
@@ -23,7 +26,7 @@ export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onP
     const wide = !frame.compact
     const ambient = { x: w * (wide ? .32 : .035), y: h * .19, w: w * (wide ? .64 : .93), h: h * .59 }
     if (theater) {
-      frame.field = { x: w * .05, y: Math.max(64, h * .11), w: w * .90, h: Math.max(65, h - Math.max(64, h * .11) - Math.max(108, h * .15)) }
+      frame.field = theaterField ?? { x: w * .05, y: Math.max(64, h * .11), w: w * .90, h: Math.max(65, h - Math.max(64, h * .11) - Math.max(108, h * .15)) }
       return
     }
     if (!field) { frame.field = ambient; return }
@@ -36,9 +39,10 @@ export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onP
       h: field.h + (ambient.h - field.h) * mix,
     }
   }
-  function paint() {
+  function paint(forceTargets = false) {
     if (!scene || !w || !h || document.hidden) return
     scene.draw(frame)
+    grips.update(scene, frame, field, theater, forceTargets)
     if (!canvas.hasAttribute('data-ready')) {
       canvas.dataset.ready = 'true'
       onReady(true)
@@ -60,14 +64,16 @@ export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onP
     frame.compact = w <= 839 && h >= w
     const area = document.querySelector('[data-orbit-viewport]')?.getBoundingClientRect()
     field = area && area.width && area.height ? { x: area.left, y: area.top + window.scrollY, w: area.width, h: area.height } : null
+    const stage = document.querySelector('dialog[open] [data-theater-viewport]')?.getBoundingClientRect()
+    theaterField = stage && stage.width && stage.height ? { x: stage.x, y: stage.y, w: stage.width, h: stage.height } : null
     pageHeight = document.documentElement.scrollHeight
     position()
     if (changed) scene?.resize(w, h, ratio)
-    paint()
+    paint(true)
   }
   function scroll() {
     position()
-    if (!playing) paint()
+    if (!playing) paint(true)
   }
   function tick(now: number) {
     if (disposed || !scene || !playing || document.hidden) return
@@ -94,6 +100,19 @@ export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onP
     if (playing && scene && !document.hidden && !disposed) raf = requestAnimationFrame(tick)
   }
   const input = bindSignalInput(overlay, {
+    begin(x, y) { return scene?.begin(x, y, frame) ?? null },
+    drag(rock, dx, dy) {
+      scene?.drag(rock, dx, dy, frame)
+      if (!playing) paint()
+    },
+    launch(rock, dx, dy, duration) {
+      scene?.launch(rock, dx, dy, duration, frame, !playing)
+      paintInteraction()
+    },
+    release(rock) {
+      scene?.release(rock)
+      if (!playing) paint()
+    },
     tap(x, y) {
       if (!scene) { if (pending.length >= 4) pending.shift(); pending.push({ x, y }); return }
       scene.touch(x, y, frame, !playing)
@@ -139,6 +158,8 @@ export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onP
   observer?.observe(document.body)
   const viewport = document.querySelector('[data-orbit-viewport]')
   if (viewport) observer?.observe(viewport)
+  const theaterViewport = document.querySelector('[data-theater-viewport]')
+  if (theaterViewport) observer?.observe(theaterViewport)
   window.addEventListener('resize', measure)
   window.addEventListener('scroll', scroll, { passive: true })
   window.addEventListener('keydown', onKey)
@@ -165,6 +186,7 @@ export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onP
     if (!disposed) onReady(false)
   })
   return {
+    activate(world: InteractiveWorld) { scene?.activate(world, frame, !playing); paintInteraction() },
     deflect() {
       if (!scene) return false
       const success = scene.deflect(frame, !playing)
@@ -177,7 +199,7 @@ export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onP
       frame.immersive = Number(value)
       input.reset()
       position()
-      paint()
+      paint(true)
     },
     destroy() {
       disposed = true
@@ -191,6 +213,7 @@ export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onP
       reduced.removeEventListener('change', preference)
       resolution.removeEventListener('change', updateResolution)
       input.destroy()
+      grips.clear()
       scene?.destroy()
       delete canvas.dataset.ready
     },
