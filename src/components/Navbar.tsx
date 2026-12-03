@@ -24,8 +24,8 @@ export function Navbar() {
     { id: 'technologies', label: bg ? 'Технологии' : 'Technologies' },
   ]
   const motionLabel = playing
-    ? (bg ? 'Спрете космическия фон' : 'Pause cosmic background')
-    : (bg ? 'Пуснете космическия фон' : 'Play cosmic background')
+    ? (bg ? 'Спрете движението на фона' : 'Pause background motion')
+    : (bg ? 'Пуснете движението на фона' : 'Play background motion')
   const motionControl = ready && active !== 'top' && scrolled && (
     <button className={styles.motionButton} type="button" aria-label={motionLabel} title={motionLabel} onClick={togglePlaying}>
       <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
@@ -70,7 +70,7 @@ export function Navbar() {
         </ul>
         <div className={styles.actions}>{motionControl}<LanguageToggle /><a href="#contact" className={styles.navCta}>{contact}</a></div>
         <div className={styles.mobileActions}>
-          {motionControl}<LanguageToggle />
+          {motionControl}<LanguageToggle compact />
           <button ref={menuButton} type="button" className={styles.menuBtn} aria-label={open ? (bg ? 'Затвори менюто' : 'Close menu') : (bg ? 'Отвори менюто' : 'Open menu')} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>
             {open ? <IconClose /> : <IconMenu />}
           </button>

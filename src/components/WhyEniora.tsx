@@ -1,5 +1,4 @@
 import shared from './StudioSections.module.css'
-import { CelestialTargets } from './cinema/CelestialTargets'
 import { useI18n } from '../i18n/I18nContext'
 import styles from './WhyEniora.module.css'
 
@@ -25,12 +24,11 @@ export function WhyEniora() {
   const t = notes[lang]
   return (
     <section id="why" className={shared.section} aria-labelledby="studio-heading">
-      <div className={`container ${shared.spread} ${shared.band}`}>
-        <header className={shared.chapterHead}><p className="eyebrow">{t.eyebrow}</p><h2 id="studio-heading" className={styles.heading}>{t.title}</h2></header>
-        <CelestialTargets className={shared.aperture} />
+      <div className={`container ${shared.spread}`}>
+        <header className={shared.chapterHead} data-signal-ignore><p className="eyebrow">{t.eyebrow}</p><h2 id="studio-heading" className={styles.heading}>{t.title}</h2></header>
         <div className={`${shared.chapterBody} ${styles.notes}`}>
-          <div id="audience"><h3>{t.audience}</h3><p>{t.audienceText}</p></div>
-          <div id="boundaries"><h3>{t.scope}</h3><p>{t.scopeText}</p></div>
+          <div id="audience" data-signal-ignore><h3>{t.audience}</h3><p>{t.audienceText}</p></div>
+          <div id="boundaries" data-signal-ignore><h3>{t.scope}</h3><p>{t.scopeText}</p></div>
         </div>
       </div>
     </section>

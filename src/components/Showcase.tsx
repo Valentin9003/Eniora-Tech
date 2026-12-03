@@ -1,6 +1,5 @@
-import { CelestialTargets } from './cinema/CelestialTargets'
 import { useRef, useState } from 'react'
-import type { KeyboardEvent } from 'react'
+import type { CSSProperties, KeyboardEvent } from 'react'
 import { useReveal } from '../hooks/useReveal'
 import { useI18n } from '../i18n/I18nContext'
 import { IconCart, IconIntegration, IconStore } from './icons'
@@ -86,14 +85,18 @@ export function Showcase() {
   return (
     <section id="work" className={shared.section} aria-labelledby="work-heading">
       <div className={`container ${shared.spread}`}>
-        <header className={shared.chapterHead}>
+        <header className={shared.chapterHead} data-signal-ignore>
           <p className={shared.kicker}>{copy.kicker}</p>
           <h2 className={shared.title} id="work-heading">{copy.title}</h2>
           <p className={shared.intro}>{copy.intro}</p>
         </header>
-        <CelestialTargets className={shared.aperture} />
-        <div ref={consoleRef} className={`${shared.chapterBody} ${styles.console} ${visible ? styles.online : ''}`}>
-          <div role="tablist" aria-label={copy.tabs} className={styles.tabs}>
+        <div ref={consoleRef} data-signal-ignore className={`${shared.chapterBody} ${styles.console} ${visible ? styles.online : ''}`}>
+          <div
+            role="tablist"
+            aria-label={copy.tabs}
+            className={styles.tabs}
+            style={{ '--active-step': selected, '--step-count': copy.steps.length } as CSSProperties}
+          >
             {copy.steps.map((step, index) => {
               const Icon = icons[index]
               return (

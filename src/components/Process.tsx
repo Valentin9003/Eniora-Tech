@@ -1,4 +1,3 @@
-import { CelestialTargets } from './cinema/CelestialTargets'
 import { useI18n } from '../i18n/I18nContext'
 import shared from './StudioSections.module.css'
 import styles from './Process.module.css'
@@ -32,14 +31,13 @@ export function Process() {
   return (
     <section id="process" className={shared.section} aria-labelledby="process-heading">
       <div className={`container ${shared.spread} ${shared.band}`}>
-        <header className={shared.chapterHead}>
+        <header className={shared.chapterHead} data-signal-ignore>
           <p className={shared.kicker}>{copy.kicker}</p>
           <h2 className={shared.title} id="process-heading">{copy.title}</h2>
         </header>
-        <CelestialTargets className={shared.aperture} />
         <ol className={`${shared.chapterBody} ${styles.steps}`}>
           {copy.items.map((step, index) => (
-            <li key={index}>
+            <li key={index} data-signal-ignore>
               <span aria-hidden="true" className={styles.index}>{String(index + 1).padStart(2, '0')}</span>
               <h3>{step.title}</h3>
               <p>{step.text}</p>

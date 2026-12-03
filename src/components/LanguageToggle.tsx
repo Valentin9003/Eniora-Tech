@@ -7,10 +7,25 @@ const languages: { code: Lang; name: string }[] = [
   { code: 'en', name: 'English' },
 ]
 
-export function LanguageToggle() {
+export function LanguageToggle({ compact = false }: { compact?: boolean }) {
   const { lang, setLang } = useI18n()
+  const label = lang === 'bg' ? 'Език' : 'Language'
+  if (compact) {
+    return (
+      <label className={styles.compact} title={label}>
+        <span aria-hidden="true">{lang.toUpperCase()}</span>
+        <svg aria-hidden="true" viewBox="0 0 12 12" width="10" height="10"><path d="m2.5 4.5 3.5 3 3.5-3" fill="none" stroke="currentColor" strokeWidth="1.35" /></svg>
+        <select aria-label={label} value={lang} onChange={({ currentTarget }) => {
+          const value = currentTarget.value
+          if (value === 'bg' || value === 'en') setLang(value)
+        }}>
+          {languages.map(({ code, name }) => <option key={code} value={code} lang={code}>{name}</option>)}
+        </select>
+      </label>
+    )
+  }
   return (
-    <div className={styles.toggle} role="group" aria-label={lang === 'bg' ? 'Език' : 'Language'}>
+    <div className={styles.toggle} role="group" aria-label={label}>
       {languages.map(({ code, name }) => (
         <button
           key={code}

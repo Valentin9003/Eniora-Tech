@@ -1,3 +1,5 @@
+.serviceHeading { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.72fr); align-items: end; gap: 2.5rem; }
+.browserDots { stroke: var(--drawing); stroke-width: 2; }
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -13,22 +15,22 @@
   min-width: 0;
   overflow: hidden;
   border: 1px solid #343437;
-  border-radius: 0.85rem;
+  border-radius: .38rem;
   background: linear-gradient(145deg, rgb(21 22 27 / .88), rgb(10 12 16 / .87) 74%);
   transition: border-color 250ms, transform 250ms;
 }
 
 .card:nth-child(2) {
-  --drawing: #adbfe5;
-  --highlight: #e7f1ff;
-  --art-bg: #151a23;
-  --glow: #384c6655;
+  --drawing: #dccfad;
+  --highlight: #fff7dc;
+  --art-bg: #191a19;
+  --glow: #63594455;
 }
 .card:nth-child(3) {
-  --drawing: #dfad94;
-  --highlight: #ffe2cc;
-  --art-bg: #1e1919;
-  --glow: #61413555;
+  --drawing: #d5b26e;
+  --highlight: #ffe4ac;
+  --art-bg: #1b1916;
+  --glow: #67532c55;
 }
 
 .art {
@@ -72,10 +74,10 @@
 .hairline { opacity: 0.52; stroke-width: 0.5; }
 .light { stroke: none; fill: var(--highlight); filter: drop-shadow(0 0 2px var(--drawing)); }
 .spark { stroke: var(--highlight); stroke-width: 0.85; filter: drop-shadow(0 0 2px var(--drawing)); }
-.plateBack { fill: #243042; }
+.plateBack { fill: #332f25; }
 .plate { fill: var(--art-bg); }
-.chipFace { fill: #553c36; }
-.haloLayer, .objectLayer, .foreLayer {
+.chipFace { fill: #57482b; }
+.backLayer, .objectLayer, .foreLayer {
   transform-box: fill-box;
   transform-origin: center;
   transition: transform 650ms cubic-bezier(.19,1,.22,1);
@@ -110,7 +112,7 @@
   .card:focus-within .packet { animation: inspect 1.65s ease-out 2; }
   .exposed .delayed .packet, .card:focus-within .delayed .packet { animation-delay: 230ms; }
   .card:focus-within .foreLayer { transform: translate(0, -3px); }
-  .card:focus-within .haloLayer { transform: translate(0, 2px); }
+  .card:focus-within .backLayer { transform: translate(0, 2px); }
 }
 
 .body {
@@ -171,7 +173,7 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .card:hover { border-color: #79726a; transform: translateY(-3px); }
   .card:hover .art svg { transform: rotateY(-5deg) rotateX(4deg) scale(1.045); }
-  .card:hover .haloLayer { transform: translate(-2px, 3px); }
+  .card:hover .backLayer { transform: translate(-2px, 3px); }
   .card:hover .objectLayer { transform: translate(1px, -1px); }
   .card:hover .foreLayer { transform: translate(3px, -4px); }
   .card:hover .packet { animation: inspect 1.65s ease-out 2; }
@@ -187,4 +189,12 @@
   .card { display: block; }
   .art { height: 8rem; min-height: 0; border: 0; border-bottom: 1px solid #ffffff13; }
   .art svg { height: 100%; }
+}
+
+.card:has(details[open]) { border-color: #8b7853; }
+.card:has(details[open]) .art { box-shadow: inset 0 -2px 0 -1px var(--drawing); }
+.details[open] p { padding-left: .8rem; border-left: 1px solid var(--drawing); }
+.details summary:focus-visible { outline-offset: 3px; }
+@media (max-width: 760px) {
+  .serviceHeading { grid-template-columns: minmax(0,1fr); gap: 0; }
 }

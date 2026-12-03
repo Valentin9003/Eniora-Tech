@@ -1,32 +1,23 @@
-export type CinemaView = 'panorama' | 'horizon' | 'planet'
-
-export type CelestialBody = 'sun' | 'horizon' | 'planet' | 'galaxy'
-
-export interface BodyTarget {
-  body: CelestialBody
-  part?: 'planet' | 'moon'
+export interface SignalContact {
   x: number
   y: number
-  r: number
+  age: number
+  strength: number
 }
 
 export interface SpaceFrame {
   time: number
   yaw: number
   pitch: number
-  focus: number
-  impulse: number
-  comet: number
   compact: boolean
   immersive: number
   scroll: number
-  activity: Record<CelestialBody, number>
+  contacts: SignalContact[]
 }
 
 export interface SpaceRenderer {
   resize(width: number, height: number, dpr: number): void
   draw(frame: SpaceFrame): void
-  getTargets(): BodyTarget[]
   destroy(): void
 }
 export type CreateRenderer = (canvas: HTMLCanvasElement) => SpaceRenderer | null

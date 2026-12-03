@@ -1,5 +1,4 @@
 import shared from './StudioSections.module.css'
-import { CelestialTargets } from './cinema/CelestialTargets'
 import type { ChangeEvent, FormEvent } from 'react'
 import { useRef, useState } from 'react'
 import { useI18n } from '../i18n/I18nContext'
@@ -156,7 +155,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-heading" className={shared.section}>
       <div className={`container ${shared.spread} ${shared.reverse}`}>
-        <div className={shared.chapterHead}>
+        <div className={shared.chapterHead} data-signal-ignore>
           <span className="eyebrow">{t.contact.eyebrow}</span>
           <h2 id="contact-heading" className={styles.title}>
             {t.contact.titleStart} <em>{t.contact.titleHighlight}</em>
@@ -174,8 +173,7 @@ export function Contact() {
           ))}
         </div>
 
-        <CelestialTargets className={shared.aperture} />
-        <div className={`${shared.chapterBody} ${styles.formWrap}`}>
+        <div data-signal-ignore className={`${shared.chapterBody} ${styles.formWrap}`}>
           {status === 'sent' ? (
             <div className={styles.success} role="status">
               <span className={styles.successIcon} aria-hidden="true"><IconCheck width={26} height={26} /></span>

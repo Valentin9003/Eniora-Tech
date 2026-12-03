@@ -20,13 +20,17 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(DEFAULT_LANG)
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY)
-    if (stored === 'bg' || stored === 'en') setLangState(stored)
+    try {
+      const stored = window.localStorage.getItem(STORAGE_KEY)
+      if (stored === 'bg' || stored === 'en') setLangState(stored)
+    } catch {
+      // In restricted browser views, keep the language for this visit.
+    }
   }, [])
 
   useEffect(() => {
     document.documentElement.lang = lang
-    window.localStorage.setItem(STORAGE_KEY, lang)
+    try { window.localStorage.setItem(STORAGE_KEY, lang) } catch { /* Storage is optional. */ }
   }, [lang])
 
   const setLang = useCallback((next: Lang) => setLangState(next), [])

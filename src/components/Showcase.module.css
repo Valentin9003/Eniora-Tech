@@ -1,18 +1,31 @@
 .console {
   overflow: hidden;
-  border: 1px solid #393d47;
-  border-radius: 1rem;
-  background: #11141b;
+  border: 1px solid #514d41;
+  border-radius: .38rem;
+  background: #111212;
   box-shadow: 0 24px 75px -32px #000;
 }
 .tabs {
-  display: flex;
-  flex-wrap: wrap;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--step-count), minmax(0,1fr));
   border-bottom: 1px solid #32343c;
-  background: #101217;
+  background: #101111;
+}
+.tabs::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: calc(100% / var(--step-count));
+  height: 2px;
+  background: linear-gradient(90deg, #a2854b, #fbe1a3 70%, #b59c68);
+  transform: translateX(calc(var(--active-step) * 100%));
+  transition: transform 320ms cubic-bezier(.21,.7,.22,1);
+  pointer-events: none;
 }
 .tabs button {
-  flex: 1 1 auto;
+  min-width: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -26,12 +39,12 @@
   color: #aeb2bc;
   font-size: 0.94rem;
 }
-.tabs button[aria-selected="true"] { color: #ead2ac; border-color: #d6b685; background: #d6b6850b; }
+.tabs button[aria-selected="true"] { color: #ffe3a7; background: linear-gradient(0deg, #d6b68512, transparent); }
 .tabs button:focus-visible { outline-offset: -5px; }
 .panel {
   min-height: 20rem;
   padding: clamp(1.3rem, 4vw, 2.6rem);
-  background: radial-gradient(ellipse at right bottom, #26304444, transparent 62%);
+  background: radial-gradient(ellipse at right bottom, #66593130, transparent 62%);
 }
 .panel:focus-visible { outline-offset: -4px; }
 .panel h3 {
@@ -53,10 +66,10 @@
 .signal span { color: #aeb2bc; }
 .signal code {
   padding: 0.25rem 0.54rem;
-  border: 1px solid #465668;
-  background: #19232e;
+  border: 1px solid #706349;
+  background: #262319;
   border-radius: 4px;
-  color: #bbd3e8;
+  color: #f0d9a7;
 }
 .route {
   --line: #d3b68b;
@@ -65,8 +78,8 @@
   padding: 1rem 0 0;
   border-top: 1px solid #313541;
 }
-.panel:nth-of-type(3) .route { --line: #a2bddc; --lit: #e2f3ff; }
-.panel:nth-of-type(4) .route { --line: #d5a590; --lit: #ffe3cd; }
+.panel:nth-of-type(3) .route { --line: #d5ccad; --lit: #fff7dd; }
+.panel:nth-of-type(4) .route { --line: #d1a765; --lit: #ffeac0; }
 .trace {
   display: block;
   width: 100%;

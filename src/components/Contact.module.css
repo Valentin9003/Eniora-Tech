@@ -10,7 +10,8 @@
 .title em {
   display: block;
   color: #e9c89a;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-display);
+  font-style: normal;
   font-weight: 400;
   letter-spacing: -0.05em;
 }
@@ -55,8 +56,8 @@
   position: relative;
   padding: clamp(1.25rem, 3.4vw, 3rem);
   border: 1px solid #343941;
-  border-radius: 1.1rem;
-  background: linear-gradient(145deg, #191e25 0%, #101419 72%);
+  border-radius: .42rem;
+  background: linear-gradient(145deg, #1b1b19 0%, #111313 72%);
 }
 .formWrap::after {
   content: '';
@@ -81,7 +82,7 @@
   min-height: 3rem;
   border: 1px solid #4b525c;
   border-radius: 0.45rem;
-  background: #0b1016;
+  background: #0c0e0f;
   color: #f3f2ef;
   font: inherit;
   font-size: 1rem;
@@ -90,7 +91,8 @@
 }
 textarea.input { resize: vertical; min-height: 7.5rem; }
 .input::placeholder { color: #a1a9b5; }
-.input:hover { border-color: #69737e; }
+.input:hover { border-color: #756f61; }
+.field:focus-within label { color: #ffe4af; }
 .input:focus {
   outline: 2px solid #e1c49b;
   outline-offset: 2px;
@@ -106,7 +108,7 @@ textarea.input { resize: vertical; min-height: 7.5rem; }
   align-self: flex-start;
   min-height: 3rem;
   border: 1px solid transparent;
-  border-radius: 99px;
+  border-radius: .28rem;
   padding: 0.65rem 1.4rem;
   font: inherit;
   font-size: 0.98rem;
