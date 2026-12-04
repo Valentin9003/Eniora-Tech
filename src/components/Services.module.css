@@ -129,48 +129,24 @@
   line-height: 1.59;
   font-size: 1rem;
 }
-.details { margin-top: 1.25rem; }
-.details summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding-top: 0.65rem;
+.capabilities {
+  display: grid;
+  gap: .75rem;
+  margin: 1.15rem 0 0;
+  padding: 1.05rem 0 0 1.1rem;
   border-top: 1px solid #ffffff1c;
-  color: var(--drawing);
-  cursor: pointer;
-  list-style: none;
-  font-size: 0.92rem;
+  color: #d3d4da;
+  font-size: 1rem;
+  line-height: 1.6;
 }
-.details summary::-webkit-details-marker { display: none; }
-.details summary span {
-  position: relative;
-  width: 13px;
-  height: 13px;
-  flex: none;
-}
-.details summary span::before, .details summary span::after {
-  content: '';
-  position: absolute;
-  left: 1px;
-  top: 6px;
-  width: 11px;
-  height: 1px;
-  background-color: currentColor;
-}
-.details summary span::after { transform: rotate(90deg); transition: transform 200ms; }
-.details[open] summary span::after { transform: rotate(0); }
-.details p { color: #d3d4da; margin-top: 0.3rem; }
-.detailCopy p + p { margin-top: 1rem; }
-.detailCopy strong { font-weight: 600; }
+.capabilities li { padding-left: .2rem; }
+.capabilities li::marker { color: var(--drawing); }
 
 @media (min-width: 821px) {
   .grid { align-items: stretch; }
   .card, .body { display: flex; flex-direction: column; }
   .art { flex: none; }
   .body { flex: 1; }
-  .details { margin-top: auto; padding-top: 1.25rem; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .card:hover { border-color: #79726a; transform: translateY(-3px); }
@@ -193,10 +169,6 @@
   .art svg { height: 100%; }
 }
 
-.card:has(details[open]) { border-color: #8b7853; }
-.card:has(details[open]) .art { box-shadow: inset 0 -2px 0 -1px var(--drawing); }
-.details[open] p { padding-left: .8rem; border-left: 1px solid var(--drawing); }
-.details summary:focus-visible { outline-offset: 3px; }
 @media (max-width: 760px) {
   .serviceHeading { grid-template-columns: minmax(0,1fr); gap: 0; }
 }

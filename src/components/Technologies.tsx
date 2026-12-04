@@ -6,66 +6,50 @@ const engineering = {
   bg: {
     kicker: 'Архитектура и реализация',
     title: 'Архитектура на сложни системи',
-    intro: 'Проектираме как работи цялата система: бизнес правила, данни, услуги, интерфейси и инфраструктура. Пишем и развиваме кода с контрол върху зависимостите, производителността и поведението при отказ.',
-    aiTitle: 'AI в инженерния процес',
-    aiText: 'Използваме AI в анализа, реализацията, рефакторирането и тестовете. Архитектурата, прегледът на кода, сигурността и качеството остават наша отговорност.',
+    intro: 'Проектираме архитектурата, пишем кода и поемаме внедряването. От бизнес логиката и данните до производителността, сигурността и работата в реална среда.',
+    aiTitle: 'AI в разработката',
+    aiText: 'Използваме AI в разработката и тестовете. Архитектурните решения, прегледът на кода и качеството остават наша отговорност.',
     layers: [
       {
         title: 'Бизнес логика и архитектура',
-        text: 'Проектираме границите между модулите, отговорността за данните и обмена между услугите. Архитектурата отчита сложните бизнес правила, натоварването и бъдещото развитие.',
-        more: 'Архитектурни решения',
-        detail: 'Domain-Driven Design, Clean Architecture и CQRS. Модулни и микросървисни решения с ясна отговорност за данните, API и транзакциите. Определяме кои процеси изискват незабавна съгласуваност и къде е подходящ асинхронен обмен.',
+        text: 'Моделираме архитектурата около бизнес процесите (Domain-Driven Design). Определяме границите на модулите или микросървисите, отговорностите за данните и приложните интерфейси (API).',
       },
       {
         title: 'Реално време и фонови процеси',
-        text: 'Изграждаме системи в реално време, обработка на събития и продължителни фонови задачи. Контролираме последователността, повторните изпълнения и възстановяването при прекъсване.',
-        more: 'Съобщения и възстановяване',
-        detail: 'RabbitMQ, фонови workers, outbox/inbox и идемпотентност. Управляваме дублирани събития, временно недостъпни услуги и частично изпълнени операции, като отчитаме съгласуваността между системите.',
+        text: 'Изграждаме приложения в реално време, обработка на събития и фонови задачи. Предвиждаме повторни изпълнения, прекъсвания и дублирани съобщения, за да запазим последователността на операциите.',
       },
       {
         title: 'Качество и диагностика',
-        text: 'Проверяваме бизнес правилата, интеграциите, достъпа и поведението при голямо натоварване. Предвиждаме диагностика още при проектирането.',
-        more: 'Тестове и наблюдение',
-        detail: 'Автоматизирани тестове, интеграционни сценарии, проверки при натоварване и преглед на сигурността. Структурирани логове, метрики и проследяване на операциите подпомагат анализа на проблеми в реална среда.',
+        text: 'Проверяваме бизнес правилата, интеграциите, сигурността и поведението при натоварване с автоматизирани тестове. Добавяме логове, метрики и проследяване, за да откриваме и анализираме проблеми в работещата система.',
       },
       {
         title: 'Внедряване и развитие',
-        text: 'Подготвяме Linux сървъри и облачни среди. Автоматизираме публикуването, миграциите на данни и наблюдението и развиваме съществуващите системи.',
-        more: 'Инфраструктура и модернизация',
-        detail: 'Linux, контейнери и CI/CD за облачни и локални среди, включително Azure и AWS. Планираме миграции, обновления, интеграции със съществуващ код и наблюдение след внедряването.',
+        text: 'Внедряваме в Linux, AWS, Azure и локална инфраструктура. Автоматизираме публикуването и миграциите, следим работата на системата и планираме обновленията според зависимостите и риска.',
       },
     ],
   },
   en: {
     kicker: 'Architecture and implementation',
     title: 'Architecture for complex systems',
-    intro: 'We design how the whole system works: business rules, data, services, interfaces and infrastructure. We write and evolve the code with control over dependencies, performance and failure behaviour.',
-    aiTitle: 'AI in the engineering process',
-    aiText: 'We use AI in analysis, implementation, refactoring and testing. Architecture, code review, security and quality remain our responsibility.',
+    intro: 'We design the architecture, write the code and deliver to production. Business logic, data, performance and security are part of the same responsibility.',
+    aiTitle: 'AI in development',
+    aiText: 'We use AI in development and testing. Architectural decisions, code review and quality remain our responsibility.',
     layers: [
       {
         title: 'Business logic and architecture',
-        text: 'We design module boundaries, data ownership and communication between services. The architecture accounts for complex business rules, workloads and future development.',
-        more: 'Architectural decisions',
-        detail: 'Domain-Driven Design, Clean Architecture and CQRS. Modular and microservice designs with clear ownership of data, APIs and transactions. We determine which workflows need immediate consistency and where asynchronous communication is appropriate.',
+        text: 'We design around business processes using Domain-Driven Design. We define module or microservice boundaries, responsibility for data and the application interfaces (APIs) connecting the system.',
       },
       {
         title: 'Real-time and background processing',
-        text: 'We build real-time systems, event processing and long-running background tasks. We control ordering, retries and recovery from interruption.',
-        more: 'Messaging and recovery',
-        detail: 'RabbitMQ, background workers, outbox/inbox and idempotency. We handle duplicate events, temporarily unavailable services and partially completed operations, accounting for consistency across systems.',
+        text: 'We build real-time applications, event processing and background jobs. We account for retries, interruptions and duplicate messages to preserve the intended order and outcome of operations.',
       },
       {
         title: 'Quality and diagnostics',
-        text: 'We verify business rules, integrations, access control and behaviour under heavy load. Diagnostics are part of the design from the start.',
-        more: 'Testing and observability',
-        detail: 'Automated tests, integration scenarios, load testing and security review. Structured logs, metrics and operation tracing support the investigation of problems in production.',
+        text: 'We use automated tests to verify business rules, integrations, security and behaviour under load. Logs, metrics and tracing help us identify and investigate problems in production.',
       },
       {
         title: 'Deployment and evolution',
-        text: 'We configure Linux servers and cloud environments. We automate releases, data migrations and monitoring, and develop existing systems.',
-        more: 'Infrastructure and modernisation',
-        detail: 'Linux, containers and CI/CD for cloud and on-premises environments, including Azure and AWS. We plan migrations, upgrades, integration with existing code and monitoring after deployment.',
+        text: 'We deploy to Linux, AWS, Azure and on-premises environments. We automate releases and migrations, monitor the running system and plan upgrades around dependencies and operational risk.',
       },
     ],
   },
@@ -92,10 +76,6 @@ export function Technologies() {
               <dt>{layer.title}</dt>
               <dd>
                 <p>{layer.text}</p>
-                <details className={styles.technical}>
-                  <summary>{layer.more}</summary>
-                  <p>{layer.detail}</p>
-                </details>
               </dd>
             </div>
           ))}

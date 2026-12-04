@@ -6,46 +6,46 @@ const process = {
   bg: {
     kicker: 'Подход',
     title: 'От архитектурата до внедряването',
-    intro: 'Цял продукт или конкретен слой от системата. Изграждаме самостоятелно, развиваме съществуващ код и работим съвместно с вътрешни технически екипи.',
+    intro: 'Поемаме цял продукт или конкретен модул. Развиваме съществуващ код и работим с вътрешни технически екипи.',
     items: [
       {
         title: 'Технически анализ',
-        text: 'Бизнес правила, съществуващ код, данни и зависимости. Уточняваме критичните сценарии, натоварването и ограниченията, преди да изберем решение.',
+        text: 'Уточняваме бизнес правилата, зависимостите, натоварването и критичните сценарии.',
       },
       {
         title: 'Архитектура и обхват',
-        text: 'Модули, модел на данните и договори между услугите. Описваме техническите решения, рисковете, етапите и критериите за приемане.',
+        text: 'Определяме модулите, обмена на данни, етапите и критериите за приемане.',
       },
       {
         title: 'Разработка и проверка',
-        text: 'Интерфейси, услуги и интеграции в работещи версии. Промените минават през преглед на кода, автоматизирани тестове и проверки на бизнес сценариите.',
+        text: 'Предаваме работещи версии с преглед на кода, автоматизирани тестове и проверки на бизнес сценариите.',
       },
       {
         title: 'Внедряване и развитие',
-        text: 'CI/CD, миграции и наблюдение в целевата среда. Предаваме изходния код и техническата документация и планираме следващите версии.',
+        text: 'Внедряваме, предаваме кода и документацията и планираме поддръжката и следващите версии.',
       },
     ],
   },
   en: {
     kicker: 'Delivery',
     title: 'From architecture to production',
-    intro: 'A complete product or a specific part of the system. We build independently, extend existing codebases and collaborate with internal engineering teams.',
+    intro: 'We take on complete products or individual modules, extend existing codebases and collaborate with internal engineering teams.',
     items: [
       {
         title: 'Technical discovery',
-        text: 'Business rules, existing code, data and dependencies. We establish critical scenarios, workload requirements and constraints before choosing an approach.',
+        text: 'We define business rules, dependencies, expected workloads and critical scenarios.',
       },
       {
         title: 'Architecture and scope',
-        text: 'Modules, data models and service contracts. We document technical decisions, risks, delivery stages and acceptance criteria.',
+        text: 'We define modules, data exchange, delivery stages and acceptance criteria.',
       },
       {
         title: 'Build and verify',
-        text: 'Interfaces, services and integrations delivered in working increments. Changes go through code review, automated tests and checks against business scenarios.',
+        text: 'We deliver working releases with code review, automated tests and checks against business scenarios.',
       },
       {
         title: 'Deploy and evolve',
-        text: 'CI/CD, migrations and monitoring in the target environment. We hand over source code and technical documentation and plan subsequent releases.',
+        text: 'We deploy, hand over the code and documentation, and plan maintenance and future releases.',
       },
     ],
   },

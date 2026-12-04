@@ -8,8 +8,8 @@ import styles from './Hero.module.css'
 const copy = {
   bg: {
     eyebrow: '10+ години инженерен опит', title: 'Софтуерна', emphasis: 'разработка.',
-    lead: 'Проектираме сложни софтуерни архитектури. Разработваме корпоративни платформи, системи в реално време и AI приложения. Свързваме банков, търговски и производствен софтуер с външни системи и устройства.',
-    contact: 'Обсъдете проект', demo: 'Опит и разработки',
+    lead: 'Проектираме сложни архитектури и разработваме корпоративен софтуер, системи в реално време и AI приложения. Свързваме бизнес процеси, данни и устройства. Поемаме целия продукт, от самостоятелен сайт до платформа с множество интеграции.',
+    contact: 'Обсъдете проект', demo: 'Нашият опит',
     pulse: 'Отклони астероид', sent: 'Траекторията е променена.', pause: 'Спри движението', play: 'Пусни анимацията',
     expand: 'Разгъни', expandLabel: 'Разгъни анимацията', exit: 'Затвори', exitLabel: 'Затвори анимацията',
     sunAction: 'Изригване', earthAction: 'Земна вълна', satelliteAction: 'Сигнал от спътника',
@@ -19,8 +19,8 @@ const copy = {
   },
   en: {
     eyebrow: '10+ years in engineering', title: 'Custom', emphasis: 'software.',
-    lead: 'We design complex software architectures. We build enterprise platforms, real-time systems and AI applications. We connect banking, commerce and manufacturing software to external systems and devices.',
-    contact: 'Discuss a project', demo: 'Engineering experience',
+    lead: 'We design complex architectures and build enterprise software, real-time systems and AI applications. We connect business processes, data and devices. We take responsibility for the whole product, from a standalone website to a platform with multiple integrations.',
+    contact: 'Discuss a project', demo: 'Our experience',
     pulse: 'Deflect asteroid', sent: 'Trajectory changed.', pause: 'Pause motion', play: 'Play animation',
     expand: 'Expand', expandLabel: 'Expand the animation', exit: 'Close', exitLabel: 'Close the animation',
     sunAction: 'Solar flare', earthAction: 'Earth wave', satelliteAction: 'Satellite signal',
@@ -38,6 +38,7 @@ const glyphs = {
   expand: <path d="M10 4H4v6m10-6h6v6M4 14v6h6m4 0h6v-6" />,
   close: <path d="m6 6 12 12M18 6 6 18" />,
   arrow: <path d="M4 12h15m-6-6 6 6-6 6" />,
+  experience: <path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" />,
 }
 
 function Glyph({ name }: { name: keyof typeof glyphs }) {
@@ -112,7 +113,7 @@ export function Hero() {
             <p className={styles.lead}>{t.lead}</p>
             <div className={styles.ctas}>
               <a href="#contact" className={styles.contact}><span>{t.contact}</span><Glyph name="arrow" /></a>
-              <a href="#work" className={styles.demo}><Glyph name="play" />{t.demo}</a>
+              <a href="#work" className={styles.demo}><Glyph name="experience" />{t.demo}</a>
             </div>
           </div>
         </div>
