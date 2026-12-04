@@ -2,7 +2,6 @@ import { CinemaProvider } from './components/cinema/CinemaContext'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
 import { Services } from './components/Services'
-import { WhyEniora } from './components/WhyEniora'
 import { Technologies } from './components/Technologies'
 import { Process } from './components/Process'
 import { Showcase } from './components/Showcase'
@@ -24,7 +23,6 @@ export default function App() {
         <Showcase />
         <Process />
         <Technologies />
-        <WhyEniora />
         <FAQ />
         <Contact />
       </main>

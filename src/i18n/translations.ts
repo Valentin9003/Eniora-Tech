@@ -106,35 +106,35 @@ const bg: Dict = {
     eyebrow: 'Преди проекта',
     titleStart: 'Практични',
     titleHighlight: 'въпроси.',
-    subtitle: 'За бюджета, сроковете и работата след старта.',
+    subtitle: 'Обхват, цена и работа след старта.',
     items: [
       {
-        q: 'Какво ви трябва за първа оценка?',
-        a: 'Опишете за кого е проектът, какво трябва да може потребителят и как го прави днес. Ако имате съществуващ сайт, пример или краен срок, добавете ги към запитването.',
+        q: 'Работите ли и по малки проекти?',
+        a: 'Да. От едностраничен сайт за един човек до онлайн магазин или корпоративна система. Определяме обхвата според целта и бюджета.',
       },
       {
-        q: 'Поемате ли малки сайтове?',
-        a: 'Да. Една добре подредена страница може да е достатъчна за портфолио, представяне на услуга или кампания.',
+        q: 'Можете ли да свържете сегашните ни системи?',
+        a: 'Преглеждаме софтуера, устройствата и наличните начини за обмен на данни. След това предлагаме подход за интеграция и уточняваме ограниченията.',
       },
       {
-        q: 'Как определяте цената и срока?',
-        a: 'Първо уточняваме страниците, функциите и връзките с други системи. На тази основа даваме оценка за бюджета и график за изпълнение.',
+        q: 'Как получавам цена и срок?',
+        a: 'Опишете целта, основните функции, наличните системи и желания срок. Уточняваме обхвата и предлагаме бюджет и план по етапи.',
       },
       {
-        q: 'Чии са кодът и данните?',
-        a: 'Ваши са. След предаването можете да поддържате и развивате проекта с екип по ваш избор.',
+        q: 'Кой притежава кода и данните?',
+        a: 'Получавате изходния код и нужните достъпи. Правата и начинът на предаване се описват в договора.',
       },
       {
-        q: 'Какво се случва след публикуването?',
-        a: 'Можем да продължим с техническа поддръжка, обновления и нови функции. Уточняваме заедно каква помощ ще ви е нужна.',
+        q: 'Предлагате ли поддръжка?',
+        a: 'Да. Можем да поемем публикуване, наблюдение, обновления и развитие. Обхватът и условията за поддръжка се уговарят според проекта.',
       },
     ],
   },
   contact: {
     eyebrow: 'Контакт',
-    titleStart: 'Какво искате',
-    titleHighlight: 'да изградим?',
-    subtitle: 'Разкажете ни за хората, които ще ползват софтуера, и за задачата, която искате да им улесните.',
+    titleStart: 'Разкажете',
+    titleHighlight: 'за проекта.',
+    subtitle: 'Достатъчни са целта, системите, които ползвате, и желаният срок. Ще уточним останалото заедно.',
     details: [
       { id: 'phone', label: 'За разговор', value: '0894 434 762', href: 'tel:+359894434762' },
     ],
@@ -142,7 +142,7 @@ const bg: Dict = {
     emailLabel: 'Имейл за отговор',
     phoneLabel: 'Телефон за връзка',
     messageLabel: 'За вашия проект',
-    messagePlaceholder: 'Какво искате да могат да правят вашите клиенти или екип?',
+    messagePlaceholder: 'Какво искате да постигнете? Имате ли сайт, система или срок?',
     submit: 'Изпратете запитването',
     sending: 'Изпращане…',
     note: 'Всички полета са задължителни.',
@@ -159,20 +159,20 @@ const bg: Dict = {
     successAgain: 'Ново запитване',
   },
   footer: {
-    tagline: 'Уебсайтове, онлайн магазини и софтуер по поръчка.',
+    tagline: 'От едностраничен сайт до корпоративна система.',
     columns: [
       {
-        title: 'Студиото',
+        title: 'Разработка',
         links: [
           { label: 'Услуги', href: '#services' },
+          { label: 'Опит', href: '#work' },
           { label: 'Технологии', href: '#technologies' },
-          { label: 'Процес на работа', href: '#process' },
         ],
       },
       {
-        title: 'За вашия проект',
+        title: 'Работа с нас',
         links: [
-          { label: 'Демонстрация', href: '#work' },
+          { label: 'Как работим', href: '#process' },
           { label: 'Чести въпроси', href: '#faq' },
           { label: 'Изпратете запитване', href: '#contact' },
         ],
@@ -235,35 +235,35 @@ const en: Dict = {
     eyebrow: 'Before we start',
     titleStart: 'Project',
     titleHighlight: 'questions.',
-    subtitle: 'A few details about estimates, timing and support after launch.',
+    subtitle: 'Scope, estimates and support after launch.',
     items: [
       {
-        q: 'What do you need for an initial estimate?',
-        a: 'Tell us who will use the software, what they need to do and how they do it today. Include a link to your existing site, a reference or a target date if you have one.',
+        q: 'Do you take on small projects too?',
+        a: 'Yes. From a single page for one person to an online store or enterprise system. We define the scope around your goal and budget.',
       },
       {
-        q: 'Do you take on small websites?',
-        a: 'Yes. A single page can be the right fit for a portfolio, a service or a campaign.',
+        q: 'Can you connect our existing systems?',
+        a: 'We review your software, devices and available ways to exchange data. Then we propose an integration approach and identify its constraints.',
       },
       {
-        q: 'How do you estimate cost and time?',
-        a: 'We agree on the pages, features and integrations first. That scope gives us the basis for a budget estimate and a delivery schedule.',
+        q: 'How do I get a cost and time estimate?',
+        a: 'Tell us your goal, key features, existing systems and target date. We agree on the scope and propose a budget and delivery stages.',
       },
       {
         q: 'Who owns the code and data?',
-        a: 'You do. After handover, you can maintain and develop the project with the team of your choice.',
+        a: 'You receive the source code and required access. Rights and handover terms are set out in the agreement.',
       },
       {
-        q: 'What happens after launch?',
-        a: 'We can help with maintenance, updates and new features. Together we decide what ongoing support your project needs.',
+        q: 'Do you offer ongoing support?',
+        a: 'Yes. We can handle deployment, monitoring, updates and further development. Support scope and terms are agreed for your project.',
       },
     ],
   },
   contact: {
     eyebrow: 'Contact',
-    titleStart: 'What would you',
-    titleHighlight: 'like to build?',
-    subtitle: 'Tell us who will use the software and what you want to make easier for them.',
+    titleStart: 'Tell us about',
+    titleHighlight: 'your project.',
+    subtitle: 'Start with your goal, existing systems and target date. We’ll work out the details together.',
     details: [
       { id: 'phone', label: 'Call the studio', value: '+359 894 434 762', href: 'tel:+359894434762' },
     ],
@@ -271,7 +271,7 @@ const en: Dict = {
     emailLabel: 'Reply email',
     phoneLabel: 'Phone number',
     messageLabel: 'About your project',
-    messagePlaceholder: 'What should your customers or team be able to do?',
+    messagePlaceholder: 'What do you want to achieve? Do you have a website, existing system or deadline?',
     submit: 'Send inquiry',
     sending: 'Sending…',
     note: 'All fields are required.',
@@ -288,20 +288,20 @@ const en: Dict = {
     successAgain: 'Send another inquiry',
   },
   footer: {
-    tagline: 'Websites, online stores and custom software.',
+    tagline: 'From a single-page website to an enterprise system.',
     columns: [
       {
-        title: 'The studio',
+        title: 'Engineering',
         links: [
           { label: 'Services', href: '#services' },
+          { label: 'Experience', href: '#work' },
           { label: 'Technologies', href: '#technologies' },
-          { label: 'Our process', href: '#process' },
         ],
       },
       {
-        title: 'Your project',
+        title: 'Working together',
         links: [
-          { label: 'Interactive demo', href: '#work' },
+          { label: 'How we work', href: '#process' },
           { label: 'Common questions', href: '#faq' },
           { label: 'Send an inquiry', href: '#contact' },
         ],

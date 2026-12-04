@@ -7,25 +7,25 @@ import styles from './Hero.module.css'
 
 const copy = {
   bg: {
-    eyebrow: 'Софтуерно студио', title: 'Софтуер', emphasis: 'по поръчка.',
-    lead: 'Разработваме уеб платформи, онлайн магазини и вътрешни системи. Свързваме ги със софтуера, с който екипът ви вече работи.',
-    contact: 'Обсъдете проект', demo: 'Вижте примера', stack: 'Технологии',
+    eyebrow: '10+ години инженерен опит', title: 'Софтуер', emphasis: 'по поръчка.',
+    lead: 'От едностраничен сайт до корпоративна платформа. Разработваме приложения и свързваме системи за търговия, производство и работа в реално време.',
+    contact: 'Обсъдете проект', demo: 'Вижте опита ни', stack: 'Технологии',
     pulse: 'Отклони астероид', sent: 'Траекторията е променена.', pause: 'Спри движението', play: 'Пусни анимацията',
     expand: 'Разгъни', expandLabel: 'Разгъни анимацията', exit: 'Затвори', exitLabel: 'Затвори анимацията',
     sunAction: 'Изригване', earthAction: 'Земна вълна', satelliteAction: 'Сигнал от спътника',
     moonAction: 'Излитане на НЛО', shuttleAction: 'Сканиране от совалката',
-    field: 'Орбитална сцена', hint: 'Плъзнете астероид. Докоснете обект за ефект или празното небе за съзвездие.',
+    field: 'Орбитална сцена', hint: 'Плъзнете астероид. Докоснете обект за ефект или небето за звездна фигура.',
     pausedHint: 'Анимацията е на пауза. Пуснете я от бутона.',
   },
   en: {
-    eyebrow: 'Software engineering studio', title: 'Custom', emphasis: 'software.',
-    lead: 'We build web platforms, online stores and internal tools, and connect them to the software your team already uses.',
-    contact: 'Discuss a project', demo: 'Explore the demo', stack: 'Technologies',
+    eyebrow: '10+ years in engineering', title: 'Custom', emphasis: 'software.',
+    lead: 'From a one-page website to an enterprise platform. We build applications and connect systems for commerce, manufacturing and real-time operations.',
+    contact: 'Discuss a project', demo: 'Our experience', stack: 'Technologies',
     pulse: 'Deflect asteroid', sent: 'Trajectory changed.', pause: 'Pause motion', play: 'Play animation',
     expand: 'Expand', expandLabel: 'Expand the animation', exit: 'Close', exitLabel: 'Close the animation',
     sunAction: 'Solar flare', earthAction: 'Earth wave', satelliteAction: 'Satellite signal',
     moonAction: 'Launch UFO', shuttleAction: 'Shuttle scan',
-    field: 'Orbital scene', hint: 'Swipe an asteroid. Tap an object for an effect or empty sky for a constellation.',
+    field: 'Orbital scene', hint: 'Swipe an asteroid. Tap an object for an effect or the sky for a new star pattern.',
     pausedHint: 'The animation is paused. Press Play to start it.',
   },
 }
