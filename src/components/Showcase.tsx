@@ -36,7 +36,7 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
   bg: {
     kicker: 'Инженерен опит',
     title: 'Разработки със сложна бизнес логика',
-    intro: 'Валентин Стоев, основател на ENIORA TECH, има професионален опит с производствени платформи, финансов софтуер, ERP и продуктови системи. Тук са разработки от инженерните му роли и собствената платформа ENIORA.',
+    intro: 'Валентин Стоев, основател на ENIORA TECH, има професионален опит с производствени платформи, финансов софтуер, системи за управление на бизнеса и приложения в реално време. Тук са разработки от инженерните му роли и собствената платформа ENIORA.',
     tabs: 'Области на опит',
     from: 'Източник',
     to: 'Получател',
@@ -46,7 +46,7 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
       {
         label: 'Индустрия',
         badge: 'Планиране и интеграции',
-        title: 'Plex Supply Chain Planning',
+        title: 'Планиране на доставки и производство',
         text: 'Разработка и развитие на Plex Supply Chain Planning в Innovative Lab. Продуктът е част от платформата Smart Manufacturing на Rockwell Automation.',
         points: [
           {
@@ -55,25 +55,29 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
           },
           {
             title: 'Разпределени услуги и данни',
-            text: 'Услуги, API и интерактивни уеб приложения. Синхронизация на корпоративни данни, ETL автоматизация и внедрявания в облачна и локална инфраструктура.',
+            text: 'Сървърни услуги и интерактивни уеб приложения. Автоматизирано извличане, преобразуване и синхронизация на корпоративни данни. Внедрявания в облачна и локална инфраструктура.',
           },
           {
-            title: 'Допълнителен интеграционен опит',
-            text: 'SAP Business One и други ERP системи, роботика OTTO, касови апарати и индустриални принтери с етикети, които се адаптират към продуктовите данни.',
+            title: 'Свързване на бизнес системи',
+            text: 'Допълнителен интеграционен опит със SAP Business One и други системи за управление на бизнеса (ERP).',
+          },
+          {
+            title: 'Хардуер и автоматизация',
+            text: 'Интеграции с роботика OTTO, касови апарати и индустриални принтери с адаптивни шрифтове и етикети.',
           },
         ],
-        from: 'ERP и производствени данни',
+        from: 'Бизнес и производствени данни',
         to: 'Планиране и изпълнение',
       },
       {
         label: 'Финанси',
         badge: 'Правила и финансови процеси',
-        title: 'Кредитиране и финансови интеграции',
+        title: 'Кредитни процеси и банкови интеграции',
         text: 'Разработка на корпоративна платформа за кредитиране в Data Solutions. Професионалният опит включва и интеграции с банков и държавен софтуер.',
         points: [
           {
             title: 'Кредитни заявления и бизнес правила',
-            text: 'Работни процеси за кандидатстване, логика за обработка на заявленията и интерфейси, които отразяват данните и правилата на продукта.',
+            text: 'Процеси за подаване и обработка на кредитни заявления, бизнес правила и интерфейси, свързани с данните по заявленията.',
           },
           {
             title: 'API, данни и потребителски интерфейси',
@@ -89,13 +93,13 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
       },
       {
         label: 'Продукти',
-        badge: 'ERP и продуктови платформи',
-        title: 'ERP, PLM и собствена продуктова разработка',
-        text: 'Опит със системи за управление на бизнеса, жизнения цикъл на продукта и продуктови данни. Архитектура и разработка на собствена модулна платформа за електронна търговия.',
+        badge: 'Бизнес и продуктови данни',
+        title: 'Бизнес системи, продуктови данни и търговия',
+        text: 'Разработка на системи за управление на бизнеса, процесите по създаване на продукти и данните за тях. Архитектура и разработка на собствена модулна платформа за електронна търговия.',
         points: [
           {
             title: 'Корпоративни системи',
-            text: 'ERP разработка в A1, PLM в Inensia и дигитализация на данни за строителни продукти в CoBuilder. Бизнес интеграции, уеб интерфейси, SQL и търсене.',
+            text: 'Разработка на ERP система за управление на бизнеса в A1. Система за управление на разработката и жизнения цикъл на продуктите в Inensia. Дигитализация и управление на данни за строителни продукти в CoBuilder.',
           },
           {
             title: 'ENIORA Ecommerce',
@@ -110,6 +114,10 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
             title: 'Обработка на събития и AI',
             text: 'RabbitMQ, фонови задачи и outbox / inbox за надеждна комуникация. Интеграции с OpenAI и Anthropic за пакетен превод на каталога.',
           },
+          {
+            title: 'Онлайн магазини и сайт за свещи',
+            text: 'Разработка на онлайн магазини и собствен сайт за свещи и подаръци. Продуктово представяне, удобство при покупка, мобилни интерфейси и техническа оптимизация за търсачки.',
+          },
         ],
         from: 'Поръчка или промяна',
         to: 'Обработка на събитие',
@@ -119,7 +127,7 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
   en: {
     kicker: 'Engineering experience',
     title: 'Software with complex business logic',
-    intro: 'Valentin Stoev, founder of ENIORA TECH, has professional experience across manufacturing platforms, financial software, ERP and product systems. These examples come from his engineering roles and his own ENIORA platform.',
+    intro: 'Valentin Stoev, founder of ENIORA TECH, has professional experience across manufacturing platforms, financial software, business management systems and applications that operate in real time. These examples come from his engineering roles and his own ENIORA platform.',
     tabs: 'Areas of experience',
     from: 'Source',
     to: 'Recipient',
@@ -129,7 +137,7 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
       {
         label: 'Industry',
         badge: 'Planning and integration',
-        title: 'Plex Supply Chain Planning',
+        title: 'Supply chain and production planning',
         text: 'Development and enhancement of Plex Supply Chain Planning at Innovative Lab. The product is part of Rockwell Automation’s Smart Manufacturing platform.',
         points: [
           {
@@ -138,25 +146,29 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
           },
           {
             title: 'Distributed services and data',
-            text: 'Services, APIs and interactive web applications. Enterprise data synchronization, ETL automation, and deployments in cloud and on premises environments.',
+            text: 'Server services and interactive web applications. Automated extraction, transformation and synchronisation of enterprise data. Deployments in the cloud and on premises.',
           },
           {
-            title: 'Further integration experience',
-            text: 'SAP Business One and other ERP systems, OTTO robotics, fiscal devices and industrial printers with labels that adapt to product data.',
+            title: 'Business system integrations',
+            text: 'Further experience integrating SAP Business One and other ERP platforms for managing business operations.',
+          },
+          {
+            title: 'Hardware and automation',
+            text: 'Integrations with OTTO robotics, cash registers and industrial printers with adaptive fonts and labels.',
           },
         ],
-        from: 'ERP and production data',
+        from: 'Business and production data',
         to: 'Planning and execution',
       },
       {
         label: 'Finance',
         badge: 'Rules and financial workflows',
-        title: 'Lending and financial integrations',
+        title: 'Credit workflows and banking integrations',
         text: 'Development of an enterprise lending platform at Data Solutions. Professional experience also includes banking and government software integrations.',
         points: [
           {
             title: 'Credit applications and business rules',
-            text: 'Application workflows, processing logic and user interfaces that reflect the product’s data and business rules.',
+            text: 'Workflows for submitting and processing credit applications, business rules and interfaces connected to application data.',
           },
           {
             title: 'APIs, data and user interfaces',
@@ -172,13 +184,13 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
       },
       {
         label: 'Products',
-        badge: 'ERP and product platforms',
-        title: 'ERP, PLM and independent product development',
-        text: 'Experience with enterprise resource planning, product lifecycle management and product data systems. Architecture and development of an independent modular ecommerce platform.',
+        badge: 'Business and product data',
+        title: 'Enterprise systems, product data and commerce',
+        text: 'Development of systems for managing business operations, product development and product data. Architecture and development of an independent modular ecommerce platform.',
         points: [
           {
             title: 'Enterprise systems',
-            text: 'ERP development at A1, PLM at Inensia and construction product data digitization at CoBuilder. Business integrations, web interfaces, SQL and search.',
+            text: 'Development of an ERP system for managing business operations at A1. A system for managing product development and lifecycles at Inensia. Digitization and management of construction product data at CoBuilder.',
           },
           {
             title: 'ENIORA Ecommerce',
@@ -192,6 +204,10 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
           {
             title: 'Event processing and AI',
             text: 'RabbitMQ, background processing and outbox / inbox patterns for reliable communication. OpenAI and Anthropic integrations for catalog translation in batches.',
+          },
+          {
+            title: 'Online stores and a candle website',
+            text: 'Development of online stores and our own candle and gift website. Product presentation, purchasing experience, mobile interfaces and technical search optimisation.',
           },
         ],
         from: 'Order or change',

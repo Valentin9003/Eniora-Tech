@@ -118,7 +118,7 @@ const bg: Dict = {
       },
       {
         q: 'Как избирате архитектурата и технологиите?',
-        a: 'Според домейна, натоварването, интеграциите и хората, които ще поддържат продукта. Работим с .NET, Node.js, React, Vue, Angular и SQL екосистеми. Модулна система, микросървиси или събитийна комуникация се избират според конкретните зависимости и нуждата от независимо развитие.',
+        a: 'Според бизнес правилата, натоварването, интеграциите и хората, които ще поддържат продукта. Използваме .NET и Node.js за сървърната логика, React, Vue, Angular и JavaScript за интерфейсите, SQL Server и PostgreSQL за данните. Избираме модулна архитектура, отделни услуги и обработка на събития според нуждите на системата.',
       },
       {
         q: 'Как определяте бюджета и сроковете?',
@@ -130,7 +130,7 @@ const bg: Dict = {
       },
       {
         q: 'Поемате ли сайтове и по-малки проекти?',
-        a: 'Да. Едностранични сайтове, онлайн магазини, самостоятелни приложения и конкретни интеграции също са част от работата ни. Прилагаме същата инженерна дисциплина, с архитектура и обхват, съобразени с размера на проекта.',
+        a: 'Да. Едностранични сайтове, онлайн магазини, самостоятелни приложения и конкретни интеграции също са част от работата ни. Поемаме дизайна, удобството за потребителя, мобилното представяне, техническата оптимизация за търсачки и внедряването. Архитектурата и обхватът са съобразени с размера на проекта.',
       },
       {
         q: 'Какво следва след внедряването?',
@@ -170,7 +170,7 @@ const bg: Dict = {
     tagline: 'Софтуерна архитектура, продуктова разработка и системни интеграции.',
     columns: [
       {
-        title: 'Софтуерна инженерия',
+        title: 'Разработка и архитектура',
         links: [
           { label: 'Експертиза', href: '#services' },
           { label: 'Опит и разработки', href: '#work' },
@@ -255,7 +255,7 @@ const en: Dict = {
       },
       {
         q: 'How do you choose the architecture and stack?',
-        a: 'We consider the domain, workloads, integrations and the team maintaining the product. Our stack spans .NET, Node.js, React, Vue, Angular and SQL ecosystems. Modular systems, microservices and event-driven communication are selected around actual dependencies and the need for independent development.',
+        a: 'We consider business rules, workloads, integrations and the team maintaining the product. We use .NET and Node.js for server logic, React, Vue, Angular and JavaScript for interfaces, and SQL Server and PostgreSQL for data. Modular architecture, separate services and event processing are selected around the system’s needs.',
       },
       {
         q: 'How do you estimate cost and delivery time?',
@@ -267,7 +267,7 @@ const en: Dict = {
       },
       {
         q: 'Do you also build websites and smaller projects?',
-        a: 'Yes. Single-page websites, online stores, standalone applications and individual integrations are part of our work. We apply the same engineering discipline, with architecture and scope appropriate to the size of the project.',
+        a: 'Yes. Single-page websites, online stores, standalone applications and individual integrations are part of our work. We handle design, usability, mobile layouts, technical search optimisation and deployment. Architecture and scope are appropriate to the size of the project.',
       },
       {
         q: 'What happens after deployment?',
@@ -307,7 +307,7 @@ const en: Dict = {
     tagline: 'Software architecture, product engineering and systems integration.',
     columns: [
       {
-        title: 'Software engineering',
+        title: 'Development and architecture',
         links: [
           { label: 'Expertise', href: '#services' },
           { label: 'Engineering experience', href: '#work' },

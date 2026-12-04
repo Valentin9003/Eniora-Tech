@@ -20,7 +20,7 @@ export function Navbar() {
   const links = [
     { id: 'services', label: bg ? 'Експертиза' : 'Expertise' },
     { id: 'work', label: bg ? 'Опит' : 'Experience' },
-    { id: 'technologies', label: bg ? 'Инженерия' : 'Engineering' },
+    { id: 'technologies', label: bg ? 'Архитектура' : 'Architecture' },
     { id: 'process', label: bg ? 'Подход' : 'Delivery' },
   ]
   const motionLabel = playing

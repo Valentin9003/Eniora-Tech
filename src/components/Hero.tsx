@@ -7,8 +7,8 @@ import styles from './Hero.module.css'
 
 const copy = {
   bg: {
-    eyebrow: '10+ години инженерен опит', title: 'Софтуерна', emphasis: 'инженерия.',
-    lead: 'Корпоративни платформи, разпределени системи, индустриални интеграции и AI. Проектираме архитектурата и разработваме целия продукт, от интерфейса и бизнес логиката до данните и инфраструктурата.',
+    eyebrow: '10+ години инженерен опит', title: 'Софтуерна', emphasis: 'разработка.',
+    lead: 'Проектираме сложни софтуерни архитектури. Разработваме корпоративни платформи, системи в реално време и AI приложения. Свързваме банков, търговски и производствен софтуер с външни системи и устройства.',
     contact: 'Обсъдете проект', demo: 'Опит и разработки',
     pulse: 'Отклони астероид', sent: 'Траекторията е променена.', pause: 'Спри движението', play: 'Пусни анимацията',
     expand: 'Разгъни', expandLabel: 'Разгъни анимацията', exit: 'Затвори', exitLabel: 'Затвори анимацията',
@@ -18,8 +18,8 @@ const copy = {
     pausedHint: 'Анимацията е на пауза. Пуснете я от бутона.',
   },
   en: {
-    eyebrow: '10+ years in engineering', title: 'Software', emphasis: 'engineering.',
-    lead: 'Enterprise platforms, distributed systems, industrial integrations and AI. We design the architecture and engineer the complete product, from interfaces and business logic to data and infrastructure.',
+    eyebrow: '10+ years in engineering', title: 'Custom', emphasis: 'software.',
+    lead: 'We design complex software architectures. We build enterprise platforms, real-time systems and AI applications. We connect banking, commerce and manufacturing software to external systems and devices.',
     contact: 'Discuss a project', demo: 'Engineering experience',
     pulse: 'Deflect asteroid', sent: 'Trajectory changed.', pause: 'Pause motion', play: 'Play animation',
     expand: 'Expand', expandLabel: 'Expand the animation', exit: 'Close', exitLabel: 'Close the animation',
