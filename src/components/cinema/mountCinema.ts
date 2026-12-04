@@ -3,6 +3,7 @@ import { bindSignalInput } from './signalInput'
 import type { InteractiveWorld, SceneField, SpaceFrame, SpaceScene } from './types'
 
 const clamp = (n: number, min = 0, max = 1) => Math.max(min, Math.min(max, n))
+const PLAYBACK_KEY = 'eniora-cinema-playing'
 
 // Keep the retina backing store intact when reducing animation work. Very large
 // desktops share a pixel budget; a 390 × 844 phone gets its full 3× resolution.
@@ -12,8 +13,13 @@ function pixelRatio(w: number, h: number) {
 
 export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onPlayback: (playing: boolean) => void, onReady: (value: boolean) => void) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+  let playbackChoice: boolean | null = null
+  try {
+    const stored = window.localStorage.getItem(PLAYBACK_KEY)
+    if (stored === 'true' || stored === 'false') playbackChoice = stored === 'true'
+  } catch { /* Playback also works when browser storage is unavailable. */ }
   const frame: SpaceFrame = { time: 0, yaw: 0, pitch: 0, scroll: 0, compact: false, immersive: 0, detail: 1, field: { x: 0, y: 0, w: 1, h: 1 } }
-  let scene: SpaceScene | null = null, disposed = false, theater = false, playing = !reduced.matches
+  let scene: SpaceScene | null = null, disposed = false, theater = false, playing = playbackChoice ?? !reduced.matches
   let w = 0, h = 0, ratio = 0, raf = 0, stillTimer = 0, last = 0, pressure = 0, aimX = 0, aimY = 0
   let theaterField: SceneField | null = null
   let pageHeight = 1, field: SceneField | null = null
@@ -30,6 +36,9 @@ export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onP
       return
     }
     if (!field) { frame.field = ambient; return }
+    // The desktop composition already fits beside the copy. Keep its size and
+    // viewport position as the document scrolls behind the animated scene.
+    if (wide) { frame.field = { ...field }; return }
     const f = clamp(scrollY / Math.max(h * .53, field.y + field.h * .65))
     const mix = f * f * (3 - 2 * f)
     frame.field = {
@@ -145,7 +154,9 @@ export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onP
     if (!document.hidden) measure()
     schedule()
   }
-  function preference(e: MediaQueryListEvent) { setPlaying(!e.matches) }
+  function preference(e: MediaQueryListEvent) {
+    if (playbackChoice === null) setPlaying(!e.matches)
+  }
   let resolution = window.matchMedia('(resolution: ' + window.devicePixelRatio + 'dppx)')
   function updateResolution() {
     resolution.removeEventListener('change', updateResolution)
@@ -193,7 +204,11 @@ export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onP
       paintInteraction()
       return success
     },
-    togglePlaying() { setPlaying(!playing) },
+    togglePlaying() {
+      playbackChoice = !playing
+      try { window.localStorage.setItem(PLAYBACK_KEY, String(playbackChoice)) } catch { /* Keep the choice for this visit. */ }
+      setPlaying(playbackChoice)
+    },
     setTheater(value: boolean) {
       theater = value
       frame.immersive = Number(value)

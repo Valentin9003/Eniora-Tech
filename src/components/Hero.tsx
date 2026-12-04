@@ -10,19 +10,21 @@ const copy = {
     eyebrow: 'Софтуерно студио', title: 'Софтуер', emphasis: 'по поръчка.',
     lead: 'Разработваме уеб платформи, онлайн магазини и вътрешни системи. Свързваме ги със софтуера, с който екипът ви вече работи.',
     contact: 'Обсъдете проект', demo: 'Вижте примера', stack: 'Технологии',
-    pulse: 'Отклони астероид', sent: 'Траекторията е променена.', pause: 'Спри движението', play: 'Пусни движението',
+    pulse: 'Отклони астероид', sent: 'Траекторията е променена.', pause: 'Спри движението', play: 'Пусни анимацията',
     expand: 'Разгъни', expandLabel: 'Разгъни анимацията', exit: 'Затвори', exitLabel: 'Затвори анимацията',
     sunAction: 'Изригване', earthAction: 'Земна вълна', satelliteAction: 'Сигнал от спътника',
     field: 'Орбитална сцена', hint: 'Плъзнете астероид и пуснете. Докоснете Слънцето, Земята или спътника.',
+    pausedHint: 'Анимацията е на пауза. Пуснете я от бутона.',
   },
   en: {
     eyebrow: 'Software engineering studio', title: 'Custom', emphasis: 'software.',
     lead: 'We build web platforms, online stores and internal tools, and connect them to the software your team already uses.',
     contact: 'Discuss a project', demo: 'Explore the demo', stack: 'Technologies',
-    pulse: 'Deflect asteroid', sent: 'Trajectory changed.', pause: 'Pause motion', play: 'Play motion',
+    pulse: 'Deflect asteroid', sent: 'Trajectory changed.', pause: 'Pause motion', play: 'Play animation',
     expand: 'Expand', expandLabel: 'Expand the animation', exit: 'Close', exitLabel: 'Close the animation',
     sunAction: 'Solar flare', earthAction: 'Earth wave', satelliteAction: 'Satellite signal',
     field: 'Orbital scene', hint: 'Swipe an asteroid and release. Tap the Sun, Earth or satellite.',
+    pausedHint: 'The animation is paused. Press Play to start it.',
   },
 }
 
@@ -51,13 +53,15 @@ function SignalControls({ labels, openButton }: { labels: Labels; openButton?: R
 
   return (
     <div className={controls.rail} data-signal-controls data-signal-ignore>
-      <button className={controls.pulse} type="button" onClick={pulse}>
-        <span aria-hidden="true" key={pulseCount} className={pulseCount ? controls.sent : undefined}><Glyph name="asteroid" /></span>
-        {labels.pulse}
+      <button className={controls.pulse} type="button" onClick={playing ? pulse : togglePlaying}>
+        <span aria-hidden="true" key={pulseCount} className={playing && pulseCount ? controls.sent : undefined}><Glyph name={playing ? 'asteroid' : 'play'} /></span>
+        {playing ? labels.pulse : labels.play}
       </button>
-      <button className={controls.motion} type="button" title={playing ? labels.pause : labels.play} aria-label={playing ? labels.pause : labels.play} onClick={togglePlaying}>
-        <Glyph name={playing ? 'pause' : 'play'} />
-      </button>
+      {playing && (
+        <button className={controls.motion} type="button" title={labels.pause} aria-label={labels.pause} onClick={togglePlaying}>
+          <Glyph name="pause" />
+        </button>
+      )}
       {openButton && (
         <button ref={openButton} type="button" aria-haspopup="dialog" className={controls.expand} aria-label={labels.expandLabel} onClick={() => setTheater(true)}>
           <Glyph name="expand" /><span>{labels.expand}</span>
@@ -71,7 +75,7 @@ function SignalControls({ labels, openButton }: { labels: Labels; openButton?: R
 export function Hero() {
   const { lang } = useI18n()
   const t = copy[lang]
-  const { ready, theater, setTheater, activate } = useCinema()
+  const { ready, playing, theater, setTheater, activate } = useCinema()
   const dialog = useRef<HTMLDialogElement>(null)
   const openButton = useRef<HTMLButtonElement>(null)
 
@@ -96,7 +100,7 @@ export function Hero() {
           <div className={styles.field} data-signal-field>
             <div data-orbit-viewport className={styles.viewport}><div data-asteroid-grips aria-hidden="true" /></div>
             <div className={styles.instruments} style={{ visibility: ready ? undefined : 'hidden' }}>
-              <p className={controls.hint}>{t.hint}</p>
+              <p className={controls.hint}>{playing ? t.hint : t.pausedHint}</p>
               <SignalControls labels={t} openButton={openButton} />
             </div>
           </div>
@@ -137,7 +141,7 @@ export function Hero() {
             <button type="button" onClick={() => activate('earth')}>{t.earthAction}</button>
             <button type="button" onClick={() => activate('satellite')}>{t.satelliteAction}</button>
           </div>
-          <p id="signal-instructions" className={controls.hint}>{t.hint}</p>
+          <p id="signal-instructions" className={controls.hint}>{playing ? t.hint : t.pausedHint}</p>
           {theater && <SignalControls labels={t} />}
         </div>
       </dialog>
