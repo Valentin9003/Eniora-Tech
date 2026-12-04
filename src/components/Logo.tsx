@@ -27,14 +27,13 @@ interface LogoProps extends SVGProps<SVGSVGElement> {
   title?: string
 }
 
-/* "TECHNOLOGY" tagline styling — Space Grotesk, wide tracking, theme-aware fill
-   (black on light backgrounds, light on dark) so one mark works everywhere. */
+/* Keep the TECHNOLOGY tagline in the same colour as the rest of the logo. */
 const TECH_TEXT_STYLE: CSSProperties = {
   fontFamily: 'var(--font-display, "Space Grotesk", sans-serif)',
   fontSize: '200px',
   fontWeight: 700,
   letterSpacing: '0.05em',
-  fill: 'var(--text)',
+  fill: 'currentColor',
 }
 
 export function Logo({ variant = 'wordmark', title = 'ENIORA', ...rest }: LogoProps) {
