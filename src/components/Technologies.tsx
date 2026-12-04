@@ -4,25 +4,69 @@ import styles from './Technologies.module.css'
 
 const engineering = {
   bg: {
-    kicker: 'Разработка',
-    title: 'Архитектура. Код. Контрол.',
-    intro: 'Поемаме техническата работа в цялата система. Знаете какво изграждаме, как работи и как може да се развива.',
+    kicker: 'Архитектура и реализация',
+    title: 'Инженеринг на сложни системи',
+    intro: 'Бизнес модели, транзакции, разпределена обработка и инфраструктура. Поемаме решенията в архитектурата и тяхната реализация, с контрол върху зависимостите и поведението на системата.',
+    aiTitle: 'AI в инженерния процес',
+    aiText: 'Използваме AI в анализа, реализацията, рефакторирането и тестовете. Архитектурата, прегледът на кода, сигурността и качеството остават наша отговорност.',
     layers: [
-      { title: 'Архитектура', text: 'Разделяме сложните процеси на ясни модули. Планираме данните, достъпа и работата при голямо натоварване.' },
-      { title: 'Код по поръчка', text: 'Разработваме интерфейса, бизнес логиката и връзките с други системи. Кодът следва правилата на вашия бизнес.' },
-      { title: 'Проверки', text: 'Тестваме функциите, интеграциите и натоварването. Предвиждаме как системата открива проблеми и се възстановява след тях.' },
-      { title: 'Внедряване', text: 'Настройваме средата, публикуването и наблюдението. Предаваме изходния код и достъпите и уговаряме следващите стъпки.' },
+      {
+        title: 'Домейн и архитектура',
+        text: 'Моделираме бизнес правилата, границите на модулите и договорите между услугите. Избираме структурата според зависимостите и натоварването.',
+        more: 'Архитектурни решения',
+        detail: 'Domain-Driven Design, Clean Architecture и CQRS. Модулни и микросървисни решения с ясна отговорност за данните, API и транзакциите. Определяме кои процеси изискват незабавна съгласуваност и къде е подходящ асинхронен обмен.',
+      },
+      {
+        title: 'Разпределени процеси',
+        text: 'Проектираме обмена на събития и фоновата обработка с проследяване на операциите, контролирани повторения и възстановяване при отказ.',
+        more: 'Съобщения и възстановяване',
+        detail: 'RabbitMQ, фонови workers, outbox/inbox и идемпотентност. Управляваме дублирани събития, временно недостъпни услуги и частично изпълнени операции, като отчитаме съгласуваността между системите.',
+      },
+      {
+        title: 'Качество и диагностика',
+        text: 'Проверяваме бизнес правилата, интеграциите, достъпа и поведението под товар. Предвиждаме диагностика още при проектирането.',
+        more: 'Тестове и наблюдение',
+        detail: 'Автоматизирани тестове, интеграционни сценарии, проверки при натоварване и преглед на сигурността. Структурирани логове, метрики и проследяване на операциите подпомагат анализа на проблеми в реална среда.',
+      },
+      {
+        title: 'Внедряване и развитие',
+        text: 'Подготвяме средата, автоматизираме внедряването и развиваме съществуващия софтуер с контрол върху промените.',
+        more: 'Инфраструктура и модернизация',
+        detail: 'Linux, контейнери и CI/CD за облачни и локални среди, включително Azure и AWS. Планираме миграции, обновления, интеграции със съществуващ код и наблюдение след внедряването.',
+      },
     ],
   },
   en: {
-    kicker: 'Engineering',
-    title: 'Architecture. Code. Control.',
-    intro: 'We handle the engineering across the whole system. You know what we are building, how it works and how it can evolve.',
+    kicker: 'Architecture and implementation',
+    title: 'Engineering complex systems',
+    intro: 'Domain models, transactions, distributed processing and infrastructure. We own architectural decisions and their implementation, with control over dependencies and system behaviour.',
+    aiTitle: 'AI in the engineering process',
+    aiText: 'We use AI in analysis, implementation, refactoring and testing. Architecture, code review, security and quality remain our responsibility.',
     layers: [
-      { title: 'Architecture', text: 'We break complex processes into clear modules. We plan the data, access rules and behaviour under heavy load.' },
-      { title: 'Custom code', text: 'We develop the interface, business logic and connections to other systems. The code follows the rules of your business.' },
-      { title: 'Testing', text: 'We test features, integrations and load. We design how the system detects problems and recovers from them.' },
-      { title: 'Deployment', text: 'We configure the environment, releases and monitoring. We hand over source code and access, and agree on the next steps.' },
+      {
+        title: 'Domain and architecture',
+        text: 'We model business rules, module boundaries and service contracts. Dependencies and load shape the structure we choose.',
+        more: 'Architectural decisions',
+        detail: 'Domain-Driven Design, Clean Architecture and CQRS. Modular and microservice designs with clear ownership of data, APIs and transactions. We determine which workflows need immediate consistency and where asynchronous communication is appropriate.',
+      },
+      {
+        title: 'Distributed workflows',
+        text: 'We design event exchange and background processing with operation tracing, controlled retries and recovery from failure.',
+        more: 'Messaging and recovery',
+        detail: 'RabbitMQ, background workers, outbox/inbox and idempotency. We handle duplicate events, temporarily unavailable services and partially completed operations, accounting for consistency across systems.',
+      },
+      {
+        title: 'Quality and diagnostics',
+        text: 'We verify business rules, integrations, access control and behaviour under load. Diagnostics are part of the design from the start.',
+        more: 'Testing and observability',
+        detail: 'Automated tests, integration scenarios, load testing and security review. Structured logs, metrics and operation tracing support the investigation of problems in production.',
+      },
+      {
+        title: 'Deployment and evolution',
+        text: 'We prepare infrastructure, automate deployment and develop existing software with control over changes.',
+        more: 'Infrastructure and modernisation',
+        detail: 'Linux, containers and CI/CD for cloud and on-premises environments, including Azure and AWS. We plan migrations, upgrades, integration with existing code and monitoring after deployment.',
+      },
     ],
   },
 }
@@ -37,12 +81,22 @@ export function Technologies() {
           <p className={shared.kicker}>{copy.kicker}</p>
           <h2 className={shared.title} id="tech-heading">{copy.title}</h2>
           <p className={shared.intro}>{copy.intro}</p>
+          <div className={styles.aiNote}>
+            <h3>{copy.aiTitle}</h3>
+            <p>{copy.aiText}</p>
+          </div>
         </header>
         <dl data-signal-ignore className={`${shared.chapterBody} ${styles.layers}`}>
           {copy.layers.map(layer => (
             <div key={layer.title}>
               <dt>{layer.title}</dt>
-              <dd>{layer.text}</dd>
+              <dd>
+                <p>{layer.text}</p>
+                <details className={styles.technical}>
+                  <summary>{layer.more}</summary>
+                  <p>{layer.detail}</p>
+                </details>
+              </dd>
             </div>
           ))}
         </dl>

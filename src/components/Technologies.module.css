@@ -28,6 +28,12 @@
 .layers > div + div { border-top: 1px solid #3a3a34; }
 .layers dt { color: #e0c596; font: 500 1rem/1.5 var(--font-sans); }
 .layers dd { min-width: 0; margin: 0; color: #c6c6c3; font: 400 1rem/1.65 var(--font-sans); text-wrap: pretty; }
+.technical { margin-top: .6rem; }
+.technical summary { cursor: pointer; padding-block: .4rem; font: 500 .9rem/1.5 var(--font-sans); }
+.technical p { margin-top: .35rem; }
+.aiNote { margin-top: 1.75rem; }
+.aiNote h3 { font: 600 1rem/1.5 var(--font-sans); }
+.aiNote p { margin-top: .65rem; font: 400 1rem/1.65 var(--font-sans); text-wrap: pretty; }
 @media (min-width: 761px) and (max-width: 1050px) {
   .layers > div { grid-template-columns: minmax(0,1fr); gap: .45rem; }
 }

@@ -7,9 +7,9 @@ import styles from './Hero.module.css'
 
 const copy = {
   bg: {
-    eyebrow: '10+ години инженерен опит', title: 'Софтуер', emphasis: 'по поръчка.',
-    lead: 'Проектираме архитектурата, пишем кода и поемаме внедряването. От представителен сайт до корпоративна система с много потребители и сложни процеси.',
-    contact: 'Обсъдете проект', demo: 'Вижте опита ни',
+    eyebrow: '10+ години инженерен опит', title: 'Софтуерна', emphasis: 'инженерия.',
+    lead: 'Корпоративни платформи, разпределени системи, индустриални интеграции и AI. Проектираме архитектурата и разработваме целия продукт, от интерфейса и бизнес логиката до данните и инфраструктурата.',
+    contact: 'Обсъдете проект', demo: 'Опит и разработки',
     pulse: 'Отклони астероид', sent: 'Траекторията е променена.', pause: 'Спри движението', play: 'Пусни анимацията',
     expand: 'Разгъни', expandLabel: 'Разгъни анимацията', exit: 'Затвори', exitLabel: 'Затвори анимацията',
     sunAction: 'Изригване', earthAction: 'Земна вълна', satelliteAction: 'Сигнал от спътника',
@@ -18,9 +18,9 @@ const copy = {
     pausedHint: 'Анимацията е на пауза. Пуснете я от бутона.',
   },
   en: {
-    eyebrow: '10+ years in engineering', title: 'Custom', emphasis: 'software.',
-    lead: 'We design the architecture, write the code and handle deployment. From a business website to an enterprise system with many users and complex workflows.',
-    contact: 'Discuss a project', demo: 'Our experience',
+    eyebrow: '10+ years in engineering', title: 'Software', emphasis: 'engineering.',
+    lead: 'Enterprise platforms, distributed systems, industrial integrations and AI. We design the architecture and engineer the complete product, from interfaces and business logic to data and infrastructure.',
+    contact: 'Discuss a project', demo: 'Engineering experience',
     pulse: 'Deflect asteroid', sent: 'Trajectory changed.', pause: 'Pause motion', play: 'Play animation',
     expand: 'Expand', expandLabel: 'Expand the animation', exit: 'Close', exitLabel: 'Close the animation',
     sunAction: 'Solar flare', earthAction: 'Earth wave', satelliteAction: 'Satellite signal',

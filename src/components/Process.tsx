@@ -4,23 +4,49 @@ import styles from './Process.module.css'
 
 const process = {
   bg: {
-    kicker: 'Как работим',
-    title: 'Знаете какво следва',
+    kicker: 'Подход',
+    title: 'От архитектурата до внедряването',
+    intro: 'Цял продукт или конкретен слой от системата. Изграждаме самостоятелно, развиваме съществуващ код и работим съвместно с вътрешни технически екипи.',
     items: [
-      { title: 'Разбираме задачата', text: 'Как работите, къде е проблемът и какво трябва да се промени. Започваме от вашия процес.' },
-      { title: 'Уговаряме плана', text: 'Уточняваме функциите, етапите, бюджета и критериите, по които приемате работата.' },
-      { title: 'Показваме напредъка', text: 'Получавате работещи версии на етапи. Проверяваме ги с реални сценарии и обсъждаме обратната ви връзка.' },
-      { title: 'Пускаме и развиваме', text: 'Подготвяме реалната среда, внедряваме системата и уговаряме поддръжката и следващите подобрения.' },
+      {
+        title: 'Технически анализ',
+        text: 'Бизнес правила, съществуващ код, данни и зависимости. Уточняваме критичните сценарии, натоварването и ограниченията, преди да изберем решение.',
+      },
+      {
+        title: 'Архитектура и обхват',
+        text: 'Модули, модел на данните и договори между услугите. Описваме техническите решения, рисковете, етапите и критериите за приемане.',
+      },
+      {
+        title: 'Разработка и проверка',
+        text: 'Интерфейси, услуги и интеграции в работещи версии. Промените минават през преглед на кода, автоматизирани тестове и проверки на бизнес сценариите.',
+      },
+      {
+        title: 'Внедряване и развитие',
+        text: 'CI/CD, миграции и наблюдение в целевата среда. Предаваме изходния код и техническата документация и планираме следващите версии.',
+      },
     ],
   },
   en: {
-    kicker: 'How we work',
-    title: 'You know what comes next',
+    kicker: 'Delivery',
+    title: 'From architecture to production',
+    intro: 'A complete product or a specific part of the system. We build independently, extend existing codebases and collaborate with internal engineering teams.',
     items: [
-      { title: 'Understand the task', text: 'How you work, where the problem is and what needs to change. We start with your process.' },
-      { title: 'Agree on the plan', text: 'We define the features, stages, budget and criteria you will use to accept the work.' },
-      { title: 'Show the progress', text: 'You receive working versions in stages. We check real scenarios and discuss your feedback.' },
-      { title: 'Launch and develop', text: 'We prepare the production environment, deploy the system and agree on support and further improvements.' },
+      {
+        title: 'Technical discovery',
+        text: 'Business rules, existing code, data and dependencies. We establish critical scenarios, workload requirements and constraints before choosing an approach.',
+      },
+      {
+        title: 'Architecture and scope',
+        text: 'Modules, data models and service contracts. We document technical decisions, risks, delivery stages and acceptance criteria.',
+      },
+      {
+        title: 'Build and verify',
+        text: 'Interfaces, services and integrations delivered in working increments. Changes go through code review, automated tests and checks against business scenarios.',
+      },
+      {
+        title: 'Deploy and evolve',
+        text: 'CI/CD, migrations and monitoring in the target environment. We hand over source code and technical documentation and plan subsequent releases.',
+      },
     ],
   },
 }
@@ -34,6 +60,7 @@ export function Process() {
         <header className={shared.chapterHead} data-signal-ignore>
           <p className={shared.kicker}>{copy.kicker}</p>
           <h2 className={shared.title} id="process-heading">{copy.title}</h2>
+          <p className={shared.intro}>{copy.intro}</p>
         </header>
         <ol className={`${shared.chapterBody} ${styles.steps}`}>
           {copy.items.map((step, index) => (

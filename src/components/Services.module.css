@@ -162,6 +162,8 @@
 .details summary span::after { transform: rotate(90deg); transition: transform 200ms; }
 .details[open] summary span::after { transform: rotate(0); }
 .details p { color: #d3d4da; margin-top: 0.3rem; }
+.detailCopy p + p { margin-top: 1rem; }
+.detailCopy strong { font-weight: 600; }
 
 @media (min-width: 821px) {
   .grid { align-items: stretch; }

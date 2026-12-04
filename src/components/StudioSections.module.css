@@ -16,7 +16,6 @@
   background: linear-gradient(90deg, #a3936d6b, #c6b28232 40%, #c6b28216 88%, transparent);
 }
 .kicker { display: inline-flex; align-items: center; gap: .76rem; color: #e3c897; font: 500 .78rem/1.5 var(--font-mono); letter-spacing: .115em; text-transform: uppercase; }
-.kicker::before { content: ''; width: 1.8rem; height: 1px; background: #bda36e; }
 .title {
   margin: .9rem 0 0;
   font: 530 clamp(2.2rem, 4.1vw, 4.1rem)/1.045 var(--font-display);
