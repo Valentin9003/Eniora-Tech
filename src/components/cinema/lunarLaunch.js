@@ -1,4 +1,4 @@
-import { drawShuttle } from './spacecraft.js'
+import { drawLunarUfo } from './lunarUfo.js'
 
 const TAU = Math.PI * 2
 const DEPARTURE = 1.4
@@ -15,6 +15,15 @@ function normalized(point, field) {
 
 function projected(point, field) {
   return { x: field.x + point.x * field.w, y: field.y + point.y * field.h }
+}
+
+function craftRadius({ moon, field }) {
+  // Keep the dome and metal rim readable on phones without crowding the Moon.
+  return Math.min(Math.max(10.5, moon.r * .94), 22, field.w * .075, field.h * .11)
+}
+
+function liftHeight(moon, radius, age = DEPARTURE) {
+  return moon.r + radius * (.55 + .49 * smooth(age / DEPARTURE))
 }
 
 function glow(ctx, x, y, radius, alpha) {
@@ -38,8 +47,8 @@ function launchDirection(layout, size) {
   for (const turn of [0, -.55, .55, -1.1, 1.1, -1.48, 1.48]) {
     const angle = radial + turn
     const x = Math.cos(angle), y = Math.sin(angle)
-    const startX = moon.x + x * (moon.r + size * .72)
-    const startY = moon.y + y * (moon.r + size * .72)
+    const startX = moon.x + x * liftHeight(moon, size)
+    const startY = moon.y + y * liftHeight(moon, size)
     const edgeX = field.x + (x >= 0 ? field.w - inset : inset)
     const edgeY = field.y + (y >= 0 ? field.h - inset : inset)
     const roomX = Math.abs(x) < .001 ? Infinity : (edgeX - startX) / x
@@ -58,10 +67,10 @@ function launchDirection(layout, size) {
   return chosen
 }
 
-function parkedCraft(layout, event) {
+function parkedCraft(layout, event, age = DEPARTURE) {
   const { moon } = layout
-  const radius = Math.max(2, Math.min(moon.r * .66, 17))
-  const height = moon.r + radius * .72
+  const radius = craftRadius(layout)
+  const height = liftHeight(moon, radius, age)
   return {
     x: moon.x + event.direction.x * height,
     y: moon.y + event.direction.y * height,
@@ -176,7 +185,7 @@ export function createLunarLaunch() {
     acknowledgement = { at: frame.time, wall: now, still }
     // Repeated taps confirm the launch on the surface while a ship is in flight.
     if (mission && !mission.still && frame.time - mission.at < DURATION) return
-    const size = Math.max(2, Math.min(layout.moon.r * .66, 17))
+    const size = craftRadius(layout)
     mission = {
       at: frame.time,
       wall: now,
@@ -207,15 +216,15 @@ export function createLunarLaunch() {
     }
     if (age >= DEPARTURE && !mission.path) mission.path = departurePath(layout, mission)
     const progress = clamp((age - DEPARTURE) / (DURATION - DEPARTURE))
-    const body = mission.path ? flightCraft(mission.path, layout.field, progress) : parkedCraft(layout, mission)
+    const body = mission.path ? flightCraft(mission.path, layout.field, progress) : parkedCraft(layout, mission, age)
     const alpha = smooth(age / .55) * (1 - smooth((age - 13.2) / 4.3))
-    const ignition = smooth((age - .72) / .95)
+    const lift = smooth((age - .18) / .95)
     ctx.save()
     ctx.globalAlpha *= alpha
-    drawShuttle(ctx, body, frame.time, {
-      thrust: ignition * (.52 + .08 * Math.sin(age * 7.3)),
-      antenna: mission.still ? .25 : 0,
-      bank: Math.sin(progress * Math.PI) * .28,
+    drawLunarUfo(ctx, body, frame.time, {
+      lift,
+      bank: Math.sin(progress * Math.PI) * Math.cos(body.angle) * .18
+        + Math.sin(age * 1.7) * .025 * (1 - progress),
     })
     ctx.restore()
   }
