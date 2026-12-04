@@ -8,8 +8,8 @@ import styles from './Hero.module.css'
 const copy = {
   bg: {
     eyebrow: '10+ години инженерен опит', title: 'Софтуер', emphasis: 'по поръчка.',
-    lead: 'От едностраничен сайт до корпоративна платформа. Разработваме приложения и свързваме системи за търговия, производство и работа в реално време.',
-    contact: 'Обсъдете проект', demo: 'Вижте опита ни', stack: 'Технологии',
+    lead: 'Проектираме архитектурата, пишем кода и поемаме внедряването. От представителен сайт до корпоративна система с много потребители и сложни процеси.',
+    contact: 'Обсъдете проект', demo: 'Вижте опита ни',
     pulse: 'Отклони астероид', sent: 'Траекторията е променена.', pause: 'Спри движението', play: 'Пусни анимацията',
     expand: 'Разгъни', expandLabel: 'Разгъни анимацията', exit: 'Затвори', exitLabel: 'Затвори анимацията',
     sunAction: 'Изригване', earthAction: 'Земна вълна', satelliteAction: 'Сигнал от спътника',
@@ -19,8 +19,8 @@ const copy = {
   },
   en: {
     eyebrow: '10+ years in engineering', title: 'Custom', emphasis: 'software.',
-    lead: 'From a one-page website to an enterprise platform. We build applications and connect systems for commerce, manufacturing and real-time operations.',
-    contact: 'Discuss a project', demo: 'Our experience', stack: 'Technologies',
+    lead: 'We design the architecture, write the code and handle deployment. From a business website to an enterprise system with many users and complex workflows.',
+    contact: 'Discuss a project', demo: 'Our experience',
     pulse: 'Deflect asteroid', sent: 'Trajectory changed.', pause: 'Pause motion', play: 'Play animation',
     expand: 'Expand', expandLabel: 'Expand the animation', exit: 'Close', exitLabel: 'Close the animation',
     sunAction: 'Solar flare', earthAction: 'Earth wave', satelliteAction: 'Satellite signal',
@@ -31,7 +31,6 @@ const copy = {
 }
 
 type Labels = typeof copy.bg
-const technologies = ['.NET', 'React', 'PostgreSQL', 'Docker']
 const glyphs = {
   asteroid: <><path d="m14 4 3-1 4 3 1 4-4 3-4-1-2-4zM10 10l-6 6m7-2-7 7m11-6-3 3" /><path d="m16 6 2 1" /></>,
   play: <path d="m9 5 10 7-10 7z" />,
@@ -102,7 +101,10 @@ export function Hero() {
           <div className={styles.field} data-signal-field>
             <div data-orbit-viewport className={styles.viewport}><div data-asteroid-grips aria-hidden="true" /></div>
             <div className={styles.instruments} style={{ visibility: ready ? undefined : 'hidden' }}>
-              <p className={controls.hint}>{playing ? t.hint : t.pausedHint}</p>
+              <p className={`${controls.hint} ${styles.stableHint}`}>
+                <span aria-hidden={!playing} style={{ visibility: playing ? undefined : 'hidden' }}>{t.hint}</span>
+                <span aria-hidden={playing} style={{ visibility: playing ? 'hidden' : undefined }}>{t.pausedHint}</span>
+              </p>
               <SignalControls labels={t} openButton={openButton} />
             </div>
           </div>
@@ -113,14 +115,6 @@ export function Hero() {
               <a href="#work" className={styles.demo}><Glyph name="play" />{t.demo}</a>
             </div>
           </div>
-        </div>
-      </div>
-      <div className={styles.stack} data-signal-ignore>
-        <div className={`container ${styles.stackInner}`}>
-          <a href="#technologies" className={styles.stackTitle}>{t.stack}</a>
-          <ul className={styles.stackList}>
-            {technologies.map((name) => <li key={name}><a href="#technologies">{name}</a></li>)}
-          </ul>
         </div>
       </div>
       <dialog

@@ -121,7 +121,7 @@ const bg: Dict = {
         a: 'Опишете целта, основните функции, наличните системи и желания срок. Уточняваме обхвата и предлагаме бюджет и план по етапи.',
       },
       {
-        q: 'Кой притежава кода и данните?',
+        q: 'Получавам ли кода и достъпите?',
         a: 'Получавате изходния код и нужните достъпи. Правата и начинът на предаване се описват в договора.',
       },
       {
@@ -166,7 +166,7 @@ const bg: Dict = {
         links: [
           { label: 'Услуги', href: '#services' },
           { label: 'Опит', href: '#work' },
-          { label: 'Технологии', href: '#technologies' },
+          { label: 'Разработка', href: '#technologies' },
         ],
       },
       {
@@ -250,7 +250,7 @@ const en: Dict = {
         a: 'Tell us your goal, key features, existing systems and target date. We agree on the scope and propose a budget and delivery stages.',
       },
       {
-        q: 'Who owns the code and data?',
+        q: 'Do I receive the code and access?',
         a: 'You receive the source code and required access. Rights and handover terms are set out in the agreement.',
       },
       {
@@ -295,7 +295,7 @@ const en: Dict = {
         links: [
           { label: 'Services', href: '#services' },
           { label: 'Experience', href: '#work' },
-          { label: 'Technologies', href: '#technologies' },
+          { label: 'Engineering', href: '#technologies' },
         ],
       },
       {

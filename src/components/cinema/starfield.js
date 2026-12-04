@@ -170,12 +170,13 @@ export function createStarfield(canvas) {
     const t = frame.time, cameraX = frame.yaw || 0, cameraY = frame.pitch || 0, field = layout.field
     if (!painted) paintSky(frame, field)
     ctx.save()
-    const dx = Math.sin(t * .027) * 3.7 + cameraX * 3.3 + (frame.scroll || 0) * 3
-    const dy = Math.sin(t * .032) * 2.6 + cameraY * 3 - (frame.scroll || 0) * 6
-    // Align the cached deep field to the nearest device pixel. Fine speckles
-    // then retain exactly the same point spread as the foreground moves.
+    // Keep the deep field optically anchored while actors and nearby stars move.
+    // Only the expanded scene pans; fractional sampling avoids one-pixel jumps.
+    const dx = frame.immersive ? cameraX * 3.3 : 0
+    const dy = frame.immersive ? cameraY * 3 : 0
     const scaleX = distant.width / (width + 2 * pad), scaleY = distant.height / (height + 2 * pad)
-    const sx = Math.round((pad - dx) * scaleX), sy = Math.round((pad - dy) * scaleY)
+    const sx = Math.round(pad * scaleX) - dx * scaleX
+    const sy = Math.round(pad * scaleY) - dy * scaleY
     ctx.save()
     ctx.setTransform(1, 0, 0, 1, 0, 0)
     if (Math.abs(width * scaleX - canvas.width) < 1 && Math.abs(height * scaleY - canvas.height) < 1) {

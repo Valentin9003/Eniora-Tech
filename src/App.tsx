@@ -21,8 +21,8 @@ export default function App() {
         <Hero />
         <Services />
         <Showcase />
-        <Process />
         <Technologies />
+        <Process />
         <FAQ />
         <Contact />
       </main>

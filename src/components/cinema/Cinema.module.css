@@ -1,10 +1,12 @@
 .space, .feedback { position: fixed; inset: 0; overflow: hidden; pointer-events: none; contain: strict; }
-.space { z-index: -1; background: #05070b url('/cinema-panorama.webp?orbit=3') center / cover no-repeat; }
-.space canvas { display: block; visibility: hidden; width: 100%; height: 100%; }
-.space canvas[data-ready] { visibility: visible; }
+.space { z-index: -1; background: #05080e; }
+.space canvas { display: block; opacity: 0; width: 100%; height: 100%; transition: opacity .65s ease; }
+.space canvas[data-ready] { opacity: 1; }
 .feedback { z-index: 5; }
-@media (max-width: 839px) and (orientation: portrait) {
-  .space { background-image: url('/cinema-portrait.webp?orbit=3'); }
+/* Browser bars can change the visible mobile height during a swipe. Render the
+   sky on a stable, larger surface and crop it instead of resizing every star. */
+@supports (height: 100lvh) {
+  .space { bottom: auto; height: 100lvh; }
 }
 .spark {
   position: absolute;

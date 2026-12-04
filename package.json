@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "ENIORA — enterprise software engineering company website.",
+  "description": "ENIORA. enterprise software engineering company website.",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite-react-ssg build",
