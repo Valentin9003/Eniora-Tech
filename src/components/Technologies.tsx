@@ -7,16 +7,16 @@ const engineering = {
     kicker: 'Архитектура и реализация',
     title: 'Архитектура на сложни системи',
     intro: 'Проектираме архитектурата, пишем кода и поемаме внедряването. От бизнес логиката и данните до производителността, сигурността и работата в реална среда.',
-    aiTitle: 'AI в разработката',
-    aiText: 'Използваме AI в разработката и тестовете. Архитектурните решения, прегледът на кода и качеството остават наша отговорност.',
+    aiTitle: 'AI чатове и интеграции',
+    aiText: 'Внедряваме AI чатове и асистенти в сайтове, приложения и бизнес системи. Свързваме езикови модели и AI услуги с вашите данни и процеси за обработка на информация и автоматизация.',
     layers: [
       {
         title: 'Бизнес логика и архитектура',
         text: 'Моделираме архитектурата около бизнес процесите (Domain-Driven Design). Определяме границите на модулите или микросървисите, отговорностите за данните и приложните интерфейси (API).',
       },
       {
-        title: 'Реално време и фонови процеси',
-        text: 'Изграждаме приложения в реално време, обработка на събития и фонови задачи. Предвиждаме повторни изпълнения, прекъсвания и дублирани съобщения, за да запазим последователността на операциите.',
+        title: 'Данни в реално време и фонови задачи',
+        text: 'Разработваме приложения, които отразяват промените в данните в реално време и изпълняват продължителните задачи във фонов режим. При обработката на събития предвиждаме повторни опити при временни грешки и проверки срещу дублирани действия.',
       },
       {
         title: 'Качество и диагностика',
@@ -32,16 +32,16 @@ const engineering = {
     kicker: 'Architecture and implementation',
     title: 'Architecture for complex systems',
     intro: 'We design the architecture, write the code and deliver to production. Business logic, data, performance and security are part of the same responsibility.',
-    aiTitle: 'AI in development',
-    aiText: 'We use AI in development and testing. Architectural decisions, code review and quality remain our responsibility.',
+    aiTitle: 'AI chatbots and integrations',
+    aiText: 'We embed AI chatbots and assistants into websites, applications and business systems. We connect language models and AI services to your data and workflows for information processing and automation.',
     layers: [
       {
         title: 'Business logic and architecture',
         text: 'We design around business processes using Domain-Driven Design. We define module or microservice boundaries, responsibility for data and the application interfaces (APIs) connecting the system.',
       },
       {
-        title: 'Real-time and background processing',
-        text: 'We build real-time applications, event processing and background jobs. We account for retries, interruptions and duplicate messages to preserve the intended order and outcome of operations.',
+        title: 'Real-time data and background tasks',
+        text: 'We build applications that reflect data changes in real time and run long-running tasks in the background. Event processing includes retries for transient failures and safeguards against duplicate actions.',
       },
       {
         title: 'Quality and diagnostics',

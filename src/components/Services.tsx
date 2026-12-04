@@ -22,9 +22,9 @@ const services = {
         name: 'Интеграции и индустриален софтуер',
         summary: 'Свързваме системи, процеси и устройства. Разработваме софтуер за планиране на веригата за доставки, прогнози и производствени графици.',
         capabilities: [
-          'Системи за управление на бизнеса (ERP), банков и държавен софтуер.',
-          'Роботизирана логистика, касови апарати и индустриални принтери.',
-          'Етикети с адаптивни шрифтове, обмен и синхронизация на данни.',
+          'Обмен и синхронизация на данни с ERP системи, банкови системи и държавни институции.',
+          'Интеграции с роботизирани логистични системи и касови апарати.',
+          'Индустриални принтери и печат на етикети с адаптивни шрифтове.',
         ],
       },
       {
@@ -56,9 +56,9 @@ const services = {
         name: 'Integrations and industrial software',
         summary: 'We connect systems, processes and devices. We develop supply chain planning, forecasting and production scheduling software.',
         capabilities: [
-          'Business management systems (ERP), banking and government software.',
-          'Robotic logistics, cash registers and industrial printers.',
-          'Labels with adaptive fonts, data exchange and synchronisation.',
+          'Data exchange and synchronisation with ERP systems, banking systems and government institutions.',
+          'Integrations with robotic logistics systems and cash registers.',
+          'Industrial printers and label printing with adaptive fonts.',
         ],
       },
       {
