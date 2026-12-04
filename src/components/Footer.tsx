@@ -29,7 +29,7 @@ export function Footer() {
           </div>
         </div>
         <div className={styles.bottom}>
-          <p>© {new Date().getFullYear()} ENIORA TECH. {t.footer.rights}</p>
+          <p>© {new Date().getFullYear()} ENIORA. {t.footer.rights}</p>
           <a className={styles.link} href="#top">{t.footer.backToTop}</a>
         </div>
       </div>
