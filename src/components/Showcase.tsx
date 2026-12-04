@@ -34,9 +34,9 @@ type ExperienceCopy = {
 
 const experience: Record<'bg' | 'en', ExperienceCopy> = {
   bg: {
-    kicker: 'Инженерен опит',
+    kicker: 'Нашият опит',
     title: 'Разработки със сложна бизнес логика',
-    intro: 'Валентин Стоев, основател на ENIORA TECH, има професионален опит с производствени платформи, финансов софтуер, системи за управление на бизнеса и приложения в реално време. Тук са разработки от инженерните му роли и собствената платформа ENIORA.',
+    intro: 'В ENIORA разработваме софтуер за производство, финанси, управление на бизнеса и работа в реално време. Нашият опит обхваща сложни корпоративни системи, специализирани интеграции и собствени продукти.',
     tabs: 'Области на опит',
     from: 'Източник',
     to: 'Получател',
@@ -47,7 +47,7 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
         label: 'Индустрия',
         badge: 'Планиране и интеграции',
         title: 'Планиране на доставки и производство',
-        text: 'Разработка и развитие на Plex Supply Chain Planning в Innovative Lab. Продуктът е част от платформата Smart Manufacturing на Rockwell Automation.',
+        text: 'Имаме практически опит в разработката и развитието на Plex Supply Chain Planning, част от платформата Smart Manufacturing на Rockwell Automation.',
         points: [
           {
             title: 'Планиране и производство',
@@ -59,7 +59,7 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
           },
           {
             title: 'Свързване на бизнес системи',
-            text: 'Допълнителен интеграционен опит със SAP Business One и други системи за управление на бизнеса (ERP).',
+            text: 'Интеграционният ни опит включва SAP Business One и други системи за управление на бизнеса (ERP).',
           },
           {
             title: 'Хардуер и автоматизация',
@@ -73,7 +73,7 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
         label: 'Финанси',
         badge: 'Правила и финансови процеси',
         title: 'Кредитни процеси и банкови интеграции',
-        text: 'Разработка на корпоративна платформа за кредитиране в Data Solutions. Професионалният опит включва и интеграции с банков и държавен софтуер.',
+        text: 'Опитът ни включва разработка на корпоративен софтуер за кредитиране и интеграции с банкови и държавни системи.',
         points: [
           {
             title: 'Кредитни заявления и бизнес правила',
@@ -99,11 +99,11 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
         label: 'Продукти',
         badge: 'Бизнес и продуктови данни',
         title: 'Бизнес системи, продуктови данни и търговия',
-        text: 'Разработка на системи за управление на бизнеса, процесите по създаване на продукти и данните за тях. Архитектура и разработка на собствена модулна платформа за електронна търговия.',
+        text: 'Разработваме системи за управление на бизнеса, продуктовите процеси и данните. Проектираме и изграждаме собствена модулна платформа за електронна търговия.',
         points: [
           {
             title: 'Корпоративни системи',
-            text: 'Разработка на ERP система за управление на бизнеса в A1. Система за управление на разработката и жизнения цикъл на продуктите в Inensia. Дигитализация и управление на данни за строителни продукти в CoBuilder.',
+            text: 'Имаме опит със системи за управление на бизнеса и жизнения цикъл на продуктите. Дигитализираме и структурираме специализирани продуктови данни, включително за строителни продукти.',
           },
           {
             title: 'ENIORA Ecommerce',
@@ -120,7 +120,7 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
           },
           {
             title: 'Онлайн магазини и сайт за свещи',
-            text: 'Разработка на онлайн магазини и собствен сайт за свещи и подаръци. Продуктово представяне, удобство при покупка, мобилни интерфейси и техническа оптимизация за търсачки.',
+            text: 'Разработваме онлайн магазини и собствен сайт за свещи и подаръци. Работим върху продуктовото представяне, удобството при покупка, мобилните интерфейси и техническата оптимизация за търсачки.',
           },
         ],
         from: 'Поръчка или промяна',
@@ -129,9 +129,9 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
     ],
   },
   en: {
-    kicker: 'Engineering experience',
+    kicker: 'Our experience',
     title: 'Software with complex business logic',
-    intro: 'Valentin Stoev, founder of ENIORA TECH, has professional experience across manufacturing platforms, financial software, business management systems and applications that operate in real time. These examples come from his engineering roles and his own ENIORA platform.',
+    intro: 'At ENIORA, we develop software for manufacturing, finance, business operations and real-time applications. Our experience spans complex enterprise systems, specialised integrations and our own products.',
     tabs: 'Areas of experience',
     from: 'Source',
     to: 'Recipient',
@@ -142,7 +142,7 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
         label: 'Industry',
         badge: 'Planning and integration',
         title: 'Supply chain and production planning',
-        text: 'Development and enhancement of Plex Supply Chain Planning at Innovative Lab. The product is part of Rockwell Automation’s Smart Manufacturing platform.',
+        text: 'We have hands-on experience developing and enhancing Plex Supply Chain Planning, part of Rockwell Automation’s Smart Manufacturing platform.',
         points: [
           {
             title: 'Planning and manufacturing',
@@ -154,7 +154,7 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
           },
           {
             title: 'Business system integrations',
-            text: 'Further experience integrating SAP Business One and other ERP platforms for managing business operations.',
+            text: 'Our integration experience includes SAP Business One and other ERP platforms for managing business operations.',
           },
           {
             title: 'Hardware and automation',
@@ -168,7 +168,7 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
         label: 'Finance',
         badge: 'Rules and financial workflows',
         title: 'Credit workflows and banking integrations',
-        text: 'Development of an enterprise lending platform at Data Solutions. Professional experience also includes banking and government software integrations.',
+        text: 'Our experience includes enterprise lending software development and integrations with banking and government systems.',
         points: [
           {
             title: 'Credit applications and business rules',
@@ -194,11 +194,11 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
         label: 'Products',
         badge: 'Business and product data',
         title: 'Enterprise systems, product data and commerce',
-        text: 'Development of systems for managing business operations, product development and product data. Architecture and development of an independent modular ecommerce platform.',
+        text: 'We develop systems for managing business operations, product workflows and data. We also design and build our own modular ecommerce platform.',
         points: [
           {
             title: 'Enterprise systems',
-            text: 'Development of an ERP system for managing business operations at A1. A system for managing product development and lifecycles at Inensia. Digitization and management of construction product data at CoBuilder.',
+            text: 'We have experience with business management and product lifecycle systems. We digitise and structure specialised product data, including construction product information.',
           },
           {
             title: 'ENIORA Ecommerce',
@@ -215,7 +215,7 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
           },
           {
             title: 'Online stores and a candle website',
-            text: 'Development of online stores and our own candle and gift website. Product presentation, purchasing experience, mobile interfaces and technical search optimisation.',
+            text: 'We develop online stores and our own candle and gift website. We work on product presentation, the purchasing experience, mobile interfaces and technical search optimisation.',
           },
         ],
         from: 'Order or change',
