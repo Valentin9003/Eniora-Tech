@@ -1,6 +1,6 @@
 export interface SceneField { x: number; y: number; w: number; h: number }
 export interface OrbitalBody { x: number; y: number; r: number }
-export type InteractiveWorld = 'sun' | 'earth' | 'satellite'
+export type InteractiveWorld = 'sun' | 'earth' | 'moon' | 'satellite' | 'shuttle'
 export interface OrbitalLayout {
   field: SceneField
   sun: OrbitalBody

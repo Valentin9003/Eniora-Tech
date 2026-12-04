@@ -1,4 +1,5 @@
 import { createSolarEffects } from './solarEffects.js'
+import { createLunarLaunch } from './lunarLaunch.js'
 
 const TAU = Math.PI * 2
 const RAD = Math.PI / 180
@@ -578,29 +579,11 @@ function radio(ctx, satellite, earth, age) {
   ctx.restore()
 }
 
-function displacedMoon(moon, age) {
-  if (age < 0) return moon
-  const hop = moon.r * Math.sin(age * 5 + .38) * Math.exp(-1.1 * age)
-  return { ...moon, x:moon.x+hop*.75, y:moon.y-hop*.48 }
-}
-function ejectDust(ctx, moon, age) {
-  const { x, y, r } = moon
-  for(let i=0;i<28;i++) {
-    const seed=hash(i,1,382), u=age/(1.04+seed*1.28)
-    if(u>=1)continue
-    const a=-2.7+hash(i,2,946)*1.75, speed=r*(1.8+3.4*seed), k=age*speed
-    const px=x+Math.cos(a)*(.68*r+k), py=y+Math.sin(a)*(.68*r+k)+age*age*r*.61
-    const alpha=(1-u)**1.45
-    ctx.strokeStyle='rgba(226,215,191,'+alpha*.71+')';ctx.lineWidth=Math.max(.55,r*(.041+seed*.077))
-    ctx.beginPath();ctx.moveTo(px-Math.cos(a)*r*.21,py-Math.sin(a)*r*.21);ctx.lineTo(px,py);ctx.stroke()
-  }
-}
-
 export function createOrbitalAccents(canvas) {
-  const atlas = newAtlas(), solar = createSolarEffects(canvas)
+  const atlas = newAtlas(), solar = createSolarEffects(canvas), lunar = createLunarLaunch()
   let globe = null, moonSprite = null, globeTick = -1
   let ratio = 1
-  const events = { moon: null, earth: null, satellite: null }
+  const events = { earth: null, satellite: null }
   function ageOf(body, time) {
     const event=events[body]
     if(!event)return -1
@@ -610,7 +593,7 @@ export function createOrbitalAccents(canvas) {
   }
   function resize(w,h,dpr=1) { ratio=clamp(dpr,.5,3); solar.resize(w,h,ratio) }
   function pick(x,y,frame,layout,exactOnly=false) {
-    const moon = displacedMoon(layout.moon,ageOf('moon',frame.time))
+    const moon = layout.moon
     const bodies = { earth:layout.earth, sun:layout.sun, moon, satellite:layout.satellite }
     let winner=null, best=Infinity
     for(const key of ['satellite','moon','sun','earth']) {
@@ -635,7 +618,15 @@ export function createOrbitalAccents(canvas) {
   function hit(x,y,frame,layout,still=false,exactOnly=false) {
     const winner=pick(x,y,frame,layout,exactOnly)
     if(!winner)return false
+    return respond(winner,x,y,frame,layout,still)
+  }
+  function activate(name,frame,layout,still=false) {
+    const body=layout[name]
+    return respond(name,body.x,body.y,frame,layout,still)
+  }
+  function respond(winner,x,y,frame,layout,still) {
     if(winner==='sun'){solar.hit(x,y,frame,layout.sun,still);return true}
+    if(winner==='moon'){lunar.launch(frame,layout,still);return true}
     const event={at:frame.time,wall:performance.now(),still}
     if(winner==='earth'){
       const e=layout.earth
@@ -667,14 +658,17 @@ export function createOrbitalAccents(canvas) {
   function draw(ctx,frame,layout) {
     refreshSprites(layout)
     const { earth,sun,satellite }=layout,time=frame.time
-    const earthAge=ageOf('earth',time), lunarAge=ageOf('moon',time), satAge=ageOf('satellite',time)
-    const moon=displacedMoon(layout.moon,lunarAge)
+    const earthAge=ageOf('earth',time), satAge=ageOf('satellite',time)
+    const moon=layout.moon
     const deploy=deployment(satAge)
     const tick=Math.floor(time*(globe.sprite.width>360 ? 9 : 12))
     if(tick!==globeTick){paintEarth(globe,atlas,time);globeTick=tick}
     ctx.save()
     solar.draw(ctx,frame,sun)
-    const moonDisc=()=>ctx.drawImage(moonSprite,moon.x-moon.r,moon.y-moon.r,moon.r*2,moon.r*2)
+    const moonDisc=()=>{
+      ctx.drawImage(moonSprite,moon.x-moon.r,moon.y-moon.r,moon.r*2,moon.r*2)
+      lunar.draw(ctx,frame,layout)
+    }
     const station=()=>satelliteAt(ctx,satellite,time,deploy)
     if(!moon.near)moonDisc()
     halo(ctx,earth.x,earth.y,earth.r*1.25,[[0,'rgba(61,146,231,.08)'],[.73,'rgba(73,157,236,.13)'],[.82,'rgba(86,181,245,.14)'],[.88,'rgba(65,152,242,.035)'],[1,'rgba(47,130,216,0)']])
@@ -683,9 +677,8 @@ export function createOrbitalAccents(canvas) {
     if(earthAge>=0)planetResponse(ctx,earth,events.earth,earthAge,time)
     if(satAge>=0)radio(ctx,satellite,earth,satAge)
     if(moon.near)moonDisc()
-    if(lunarAge>=0)ejectDust(ctx,moon,lunarAge)
     station()
     ctx.restore()
   }
-  return { resize,draw,pick,hit,destroy(){ solar.destroy(); globe=moonSprite=null } }
+  return { resize,draw,pick,hit,activate,destroy(){ solar.destroy(); lunar.destroy(); globe=moonSprite=null } }
 }

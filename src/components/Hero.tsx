@@ -13,7 +13,8 @@ const copy = {
     pulse: 'Отклони астероид', sent: 'Траекторията е променена.', pause: 'Спри движението', play: 'Пусни анимацията',
     expand: 'Разгъни', expandLabel: 'Разгъни анимацията', exit: 'Затвори', exitLabel: 'Затвори анимацията',
     sunAction: 'Изригване', earthAction: 'Земна вълна', satelliteAction: 'Сигнал от спътника',
-    field: 'Орбитална сцена', hint: 'Плъзнете астероид и пуснете. Докоснете Слънцето, Земята или спътника.',
+    moonAction: 'Излитане от Луната', shuttleAction: 'Сканиране от совалката',
+    field: 'Орбитална сцена', hint: 'Плъзнете астероид. Докоснете Слънцето, Земята, Луната, спътника или совалката.',
     pausedHint: 'Анимацията е на пауза. Пуснете я от бутона.',
   },
   en: {
@@ -23,7 +24,8 @@ const copy = {
     pulse: 'Deflect asteroid', sent: 'Trajectory changed.', pause: 'Pause motion', play: 'Play animation',
     expand: 'Expand', expandLabel: 'Expand the animation', exit: 'Close', exitLabel: 'Close the animation',
     sunAction: 'Solar flare', earthAction: 'Earth wave', satelliteAction: 'Satellite signal',
-    field: 'Orbital scene', hint: 'Swipe an asteroid and release. Tap the Sun, Earth or satellite.',
+    moonAction: 'Lunar launch', shuttleAction: 'Shuttle scan',
+    field: 'Orbital scene', hint: 'Swipe an asteroid. Tap the Sun, Earth, Moon, satellite or shuttle.',
     pausedHint: 'The animation is paused. Press Play to start it.',
   },
 }
@@ -140,6 +142,8 @@ export function Hero() {
             <button type="button" onClick={() => activate('sun')}>{t.sunAction}</button>
             <button type="button" onClick={() => activate('earth')}>{t.earthAction}</button>
             <button type="button" onClick={() => activate('satellite')}>{t.satelliteAction}</button>
+            <button type="button" onClick={() => activate('moon')}>{t.moonAction}</button>
+            <button type="button" onClick={() => activate('shuttle')}>{t.shuttleAction}</button>
           </div>
           <p id="signal-instructions" className={controls.hint}>{playing ? t.hint : t.pausedHint}</p>
           {theater && <SignalControls labels={t} />}
