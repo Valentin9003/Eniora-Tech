@@ -241,8 +241,10 @@ export function orbitalLayout(frame, width, height) {
     ? { x: .045 * width, y: .29 * height, w: .91 * width, h: .29 * height }
     : { x: .51 * width, y: .13 * height, w: .46 * width, h: .69 * height }
   const rect = frame.field || defaults
-  const x = clamp(rect.x, 0, width - 1), y = clamp(rect.y, 0, height - 1)
-  const w = clamp(rect.w, 1, width - x), h = clamp(rect.h, 1, height - y)
+  // A field partly outside the viewport is cropped by the canvas, not squeezed
+  // into its visible remainder. Body and orbit sizes stay constant while scrolling.
+  const x = rect.x, y = rect.y
+  const w = Math.max(1, rect.w), h = Math.max(1, rect.h)
   const field = { x, y, w, h }
   const earthR = Math.max(2, Math.min(w * .151, h * .226, 143))
   const sunR = Math.max(1, Math.min(w * .071, h * .124, 71))

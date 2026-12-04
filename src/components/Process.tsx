@@ -5,22 +5,22 @@ import styles from './Process.module.css'
 const process = {
   bg: {
     kicker: 'Как работим',
-    title: 'От задача до внедряване',
+    title: 'Знаете какво следва',
     items: [
-      { title: 'Ясен обхват', text: 'Уточняваме целта, функциите, бюджета и критериите за приемане.' },
-      { title: 'Дизайн и архитектура', text: 'Проектираме UI/UX, данните и връзките между системите заедно с вас.' },
-      { title: 'Разработка и тестове', text: 'Разработваме на етапи с автоматизирани тестове, проверки на интеграциите и натоварването.' },
-      { title: 'Внедряване и поддръжка', text: 'Внедряваме в Linux и облачни среди, с наблюдение и план за поддръжка.' },
+      { title: 'Разбираме задачата', text: 'Как работите, къде е проблемът и какво трябва да се промени. Започваме от вашия процес.' },
+      { title: 'Уговаряме плана', text: 'Уточняваме функциите, етапите, бюджета и критериите, по които приемате работата.' },
+      { title: 'Показваме напредъка', text: 'Получавате работещи версии на етапи. Проверяваме ги с реални сценарии и обсъждаме обратната ви връзка.' },
+      { title: 'Пускаме и развиваме', text: 'Подготвяме реалната среда, внедряваме системата и уговаряме поддръжката и следващите подобрения.' },
     ],
   },
   en: {
     kicker: 'How we work',
-    title: 'From brief to deployment',
+    title: 'You know what comes next',
     items: [
-      { title: 'Clear scope', text: 'We agree on the goal, features, budget and acceptance criteria.' },
-      { title: 'Design and architecture', text: 'We design the UI/UX, data and system connections with you.' },
-      { title: 'Build and test', text: 'We deliver in stages with automated tests, integration checks and load testing.' },
-      { title: 'Deploy and support', text: 'We deploy to Linux and cloud environments with monitoring and a support plan.' },
+      { title: 'Understand the task', text: 'How you work, where the problem is and what needs to change. We start with your process.' },
+      { title: 'Agree on the plan', text: 'We define the features, stages, budget and criteria you will use to accept the work.' },
+      { title: 'Show the progress', text: 'You receive working versions in stages. We check real scenarios and discuss your feedback.' },
+      { title: 'Launch and develop', text: 'We prepare the production environment, deploy the system and agree on support and further improvements.' },
     ],
   },
 }

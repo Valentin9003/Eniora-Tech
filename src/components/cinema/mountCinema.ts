@@ -1,5 +1,6 @@
 import { createGripLayer } from './gripLayer'
 import { bindSignalInput } from './signalInput'
+import { approachSceneField, pageSceneField } from './scenePlacement'
 import type { InteractiveWorld, SceneField, SpaceFrame, SpaceScene } from './types'
 
 const clamp = (n: number, min = 0, max = 1) => Math.max(min, Math.min(max, n))
@@ -20,33 +21,26 @@ export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onP
   } catch { /* Playback also works when browser storage is unavailable. */ }
   const frame: SpaceFrame = { time: 0, yaw: 0, pitch: 0, scroll: 0, compact: false, immersive: 0, detail: 1, field: { x: 0, y: 0, w: 1, h: 1 } }
   let scene: SpaceScene | null = null, disposed = false, theater = false, playing = playbackChoice ?? !reduced.matches
-  let w = 0, h = 0, ratio = 0, raf = 0, stillTimer = 0, last = 0, pressure = 0, aimX = 0, aimY = 0
+  let w = 0, h = 0, ratio = 0, raf = 0, measureRaf = 0, revealRaf = 0, fontTimer = 0, stillTimer = 0, last = 0, pressure = 0, aimX = 0, aimY = 0
   let theaterField: SceneField | null = null
   let pageHeight = 1, field: SceneField | null = null
+  let targetField = frame.field, positioned = false
   const grips = createGripLayer()
   const pending: { x: number; y: number }[] = []
 
-  function position() {
+  function position(snap = false) {
     const scrollY = Math.max(0, window.scrollY)
     frame.scroll = clamp(scrollY / Math.max(1, pageHeight - h))
-    const wide = !frame.compact
-    const ambient = { x: w * (wide ? .32 : .035), y: h * .19, w: w * (wide ? .64 : .93), h: h * .59 }
     if (theater) {
-      frame.field = theaterField ?? { x: w * .05, y: Math.max(64, h * .11), w: w * .90, h: Math.max(65, h - Math.max(64, h * .11) - Math.max(108, h * .15)) }
-      return
+      // The dialog is opened by React. Keep the existing composition until its
+      // actual opening has been measured, instead of briefly using a guess.
+      if (!theaterField) return
+      targetField = theaterField
+    } else {
+      targetField = pageSceneField(field, w, h, frame.compact, scrollY)
     }
-    if (!field) { frame.field = ambient; return }
-    // The desktop composition already fits beside the copy. Keep its size and
-    // viewport position as the document scrolls behind the animated scene.
-    if (wide) { frame.field = { ...field }; return }
-    const f = clamp(scrollY / Math.max(h * .53, field.y + field.h * .65))
-    const mix = f * f * (3 - 2 * f)
-    frame.field = {
-      x: field.x + (ambient.x - field.x) * mix,
-      y: (field.y - scrollY) * (1 - mix) + ambient.y * mix,
-      w: field.w + (ambient.w - field.w) * mix,
-      h: field.h + (ambient.h - field.h) * mix,
-    }
+    if (snap || !positioned || !playing) frame.field = { ...targetField }
+    positioned = true
   }
   function paint(forceTargets = false) {
     if (!scene || !w || !h || document.hidden) return
@@ -64,11 +58,12 @@ export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onP
       stillTimer = window.setTimeout(paint, 850)
     }
   }
-  function measure() {
+  function measure(initial = false) {
     const width = canvas.clientWidth, height = canvas.clientHeight
     if (!width || !height) return
     const dpr = pixelRatio(width, height)
     const changed = w !== width || h !== height || ratio !== dpr
+    const reflow = w !== width || h !== height
     w = width; h = height; ratio = dpr
     frame.compact = w <= 839 && h >= w
     const area = document.querySelector('[data-orbit-viewport]')?.getBoundingClientRect()
@@ -76,9 +71,13 @@ export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onP
     const stage = document.querySelector('dialog[open] [data-theater-viewport]')?.getBoundingClientRect()
     theaterField = stage && stage.width && stage.height ? { x: stage.x, y: stage.y, w: stage.width, h: stage.height } : null
     pageHeight = document.documentElement.scrollHeight
-    position()
-    if (changed) scene?.resize(w, h, ratio)
-    paint(true)
+    position(initial || reflow)
+    if (changed || initial) scene?.resize(w, h, ratio)
+    if (initial || changed || !playing) paint(true)
+  }
+  function requestMeasure() {
+    if (measureRaf || disposed) return
+    measureRaf = requestAnimationFrame(() => { measureRaf = 0; measure() })
   }
   function scroll() {
     position()
@@ -95,6 +94,7 @@ export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onP
       const ease = 1 - Math.exp(-4.5 * dt)
       frame.yaw += (aimX - frame.yaw) * ease
       frame.pitch += (aimY - frame.pitch) * ease
+      frame.field = approachSceneField(frame.field, targetField, dt)
       const start = performance.now()
       paint()
       const cost = performance.now() - start
@@ -127,7 +127,9 @@ export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onP
       scene.touch(x, y, frame, !playing)
       paintInteraction()
     },
-    aim(x, y) { aimX = clamp(x, -1, 1); aimY = clamp(y, -1, 1) },
+    // Passive pointer movement must not shake the whole page background.
+    // The expanded scene still supports an intentional, very small camera pan.
+    aim(x, y) { if (theater) { aimX = clamp(x, -1, 1); aimY = clamp(y, -1, 1) } },
     playing: () => playing,
   })
   function setPlaying(value: boolean) {
@@ -151,7 +153,7 @@ export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onP
   }
   function visibility() {
     input.reset()
-    if (!document.hidden) measure()
+    if (!document.hidden) requestMeasure()
     schedule()
   }
   function preference(e: MediaQueryListEvent) {
@@ -162,16 +164,16 @@ export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onP
     resolution.removeEventListener('change', updateResolution)
     resolution = window.matchMedia('(resolution: ' + window.devicePixelRatio + 'dppx)')
     resolution.addEventListener('change', updateResolution)
-    measure()
+    requestMeasure()
   }
-  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null
+  const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(requestMeasure) : null
   observer?.observe(canvas)
   observer?.observe(document.body)
   const viewport = document.querySelector('[data-orbit-viewport]')
   if (viewport) observer?.observe(viewport)
   const theaterViewport = document.querySelector('[data-theater-viewport]')
   if (theaterViewport) observer?.observe(theaterViewport)
-  window.addEventListener('resize', measure)
+  window.addEventListener('resize', requestMeasure)
   window.addEventListener('scroll', scroll, { passive: true })
   window.addEventListener('keydown', onKey)
   document.addEventListener('visibilitychange', visibility)
@@ -180,22 +182,36 @@ export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onP
   onPlayback(playing)
   measure()
 
-  void import('./spaceScene.js').then(({ createSpaceScene }) => {
-    if (disposed) return
-    scene = createSpaceScene(canvas)
-    if (!scene) return
-    if (w && h) scene.resize(w, h, ratio)
-    paint()
-    for (const point of pending) scene.touch(point.x, point.y, frame, !playing)
-    if (pending.length) paintInteraction()
-    pending.length = 0
-    schedule()
-  }).catch(() => {
+  // Playback controls and web fonts can alter the hero opening during hydration.
+  // Wait for that committed layout, bounded so unavailable fonts cannot hide the
+  // scene indefinitely. All measurements happen before the first visible frame.
+  const fontsReady = new Promise<void>(resolve => {
+    fontTimer = window.setTimeout(resolve, 1200)
+    void document.fonts?.ready.then(() => { window.clearTimeout(fontTimer); resolve() })
+    if (!document.fonts) { window.clearTimeout(fontTimer); resolve() }
+  })
+  function failed() {
     delete canvas.dataset.ready
     scene?.destroy()
     scene = null
     if (!disposed) onReady(false)
-  })
+  }
+  void Promise.all([import('./spaceScene.js'), fontsReady]).then(([{ createSpaceScene }]) => {
+    if (disposed) return
+    revealRaf = requestAnimationFrame(() => {
+      revealRaf = 0
+      if (disposed) return
+      try {
+        scene = createSpaceScene(canvas)
+        if (!scene) return
+        measure(true)
+        for (const point of pending) scene.touch(point.x, point.y, frame, !playing)
+        if (pending.length) paintInteraction()
+        pending.length = 0
+        schedule()
+      } catch { failed() }
+    })
+  }).catch(failed)
   return {
     activate(world: InteractiveWorld) { scene?.activate(world, frame, !playing); paintInteraction() },
     deflect() {
@@ -212,16 +228,20 @@ export function mountCinema(canvas: HTMLCanvasElement, overlay: HTMLElement, onP
     setTheater(value: boolean) {
       theater = value
       frame.immersive = Number(value)
+      aimX = aimY = 0
+      if (!value) frame.yaw = frame.pitch = 0
       input.reset()
-      position()
-      paint(true)
+      requestMeasure()
     },
     destroy() {
       disposed = true
       cancelAnimationFrame(raf)
+      cancelAnimationFrame(measureRaf)
+      cancelAnimationFrame(revealRaf)
+      window.clearTimeout(fontTimer)
       window.clearTimeout(stillTimer)
       observer?.disconnect()
-      window.removeEventListener('resize', measure)
+      window.removeEventListener('resize', requestMeasure)
       window.removeEventListener('scroll', scroll)
       window.removeEventListener('keydown', onKey)
       document.removeEventListener('visibilitychange', visibility)

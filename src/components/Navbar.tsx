@@ -7,7 +7,7 @@ import { NavBrand } from './NavBrand'
 import { useCinema } from './cinema/CinemaContext'
 import styles from './Navbar.module.css'
 
-const sectionIds = ['top', 'services', 'work', 'process', 'technologies', 'contact']
+const sectionIds = ['top', 'services', 'work', 'technologies', 'process', 'contact']
 
 export function Navbar() {
   const { lang } = useI18n()
@@ -20,14 +20,15 @@ export function Navbar() {
   const links = [
     { id: 'services', label: bg ? 'Услуги' : 'Services' },
     { id: 'work', label: bg ? 'Опит' : 'Experience' },
+    { id: 'technologies', label: bg ? 'Разработка' : 'Engineering' },
     { id: 'process', label: bg ? 'Как работим' : 'Process' },
-    { id: 'technologies', label: bg ? 'Технологии' : 'Technologies' },
   ]
   const motionLabel = playing
     ? (bg ? 'Спрете движението на фона' : 'Pause background motion')
     : (bg ? 'Пуснете движението на фона' : 'Play background motion')
-  const motionControl = ready && active !== 'top' && scrolled && (
-    <button className={styles.motionButton} type="button" aria-label={motionLabel} title={motionLabel} onClick={togglePlaying}>
+  const showMotionControl = ready && active !== 'top' && scrolled
+  const motionControl = (
+    <button className={styles.motionButton} type="button" aria-label={motionLabel} title={motionLabel} onClick={togglePlaying} style={{ visibility: showMotionControl ? undefined : 'hidden' }} tabIndex={showMotionControl ? undefined : -1} aria-hidden={!showMotionControl}>
       <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
         {playing ? <path d="M6 4v12m8-12v12" stroke="currentColor" strokeWidth="2.2" /> : <path d="m6 4 10 6-10 6z" fill="currentColor" />}
       </svg>
