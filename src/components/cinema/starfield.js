@@ -1,5 +1,5 @@
 // Distant gas, unresolved stars and nearby points each occupy a different
-// depth. Only the tiny visible highlights and touch echoes are drawn per frame.
+// depth. Only the tiny visible highlights and touch constellations draw per frame.
 const TAU = Math.PI * 2
 const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v))
 const mod = (v, n) => (v % n + n) % n
@@ -21,6 +21,31 @@ function surface(canvas, w, h) {
 }
 
 const palette = ['203,216,240', '255,227,184', '214,232,251', '245,248,254', '165,207,241']
+const constellationLife = 6.5
+// Each connected figure grows from its first star. Keeping every point in one
+// quadrant lets a tap at a viewport corner unfold inward without moving the tap.
+const constellations = [
+  {
+    points: [[0, 0], [.23, .12], [.48, .04], [.72, .24], [.60, .51], [.84, .68], [1, .47]],
+    edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]],
+  },
+  {
+    points: [[0, 0], [.18, .27], [.49, .18], [.76, .35], [.54, .59], [.23, .52], [.98, .64], [.79, .84]],
+    edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 1], [3, 6], [6, 7]],
+  },
+  {
+    points: [[0, 0], [.15, .28], [.43, .34], [.59, .08], [.76, .39], [1, .50], [.81, .73], [.34, .66]],
+    edges: [[0, 1], [1, 2], [2, 3], [2, 4], [4, 5], [4, 6], [2, 7]],
+  },
+  {
+    points: [[0, 0], [.21, .07], [.31, .31], [.63, .18], [.74, .50], [1, .58], [.50, .68]],
+    edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [4, 6], [6, 2]],
+  },
+  {
+    points: [[0, 0], [.17, .19], [.39, .09], [.58, .30], [.83, .26], [1, .49], [.75, .66], [.48, .64], [.31, .41]],
+    edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 3]],
+  },
+]
 const lattice = new Float32Array(128 * 128)
 const noiseSeed = random(937902)
 for (let i = 0; i < lattice.length; i++) lattice[i] = noiseSeed()
@@ -105,7 +130,7 @@ function skyCoordinates(frame, field, w, h) {
 
 export function createStarfield(canvas) {
   let width = 1, height = 1, density = 1
-  let distant, nebula, near = [], echoes = [], painted = false
+  let distant, nebula, near = [], echoes = [], painted = false, constellationSequence = 0
   const pad = 22
 
   function resize(w, h, dpr = 1) {
@@ -162,15 +187,88 @@ export function createStarfield(canvas) {
   }
 
   function strike(x, y, frame, layout, still = false) {
-    const focus = Math.max(37, Math.min(86, layout.field.w * .19))
-    const rand = random(3013 + Math.round(x * 131 + y * 179))
-    const sparks = Array.from({ length: 16 }, () => {
-      const angle = rand() * TAU, radius = focus * (.12 + .95 * rand())
-      return { x: Math.cos(angle) * radius, y: Math.sin(angle) * radius, r: radius, size: .55 + rand() }
+    const sequence = constellationSequence++
+    const pattern = constellations[sequence % constellations.length]
+    const swap = sequence % 2 === 1
+    x = clamp(x, 0, width)
+    y = clamp(y, 0, height)
+    const margin = Math.min(12, width * .04, height * .04)
+    const directionX = x <= width / 2 ? 1 : -1
+    const directionY = y <= height / 2 ? 1 : -1
+    const availableX = (directionX > 0 ? width - x : x) - margin
+    const availableY = (directionY > 0 ? height - y : y) - margin
+    const extentX = Math.max(...pattern.points.map(p => p[swap ? 1 : 0]))
+    const extentY = Math.max(...pattern.points.map(p => p[swap ? 0 : 1]))
+    const span = Math.max(.001, Math.min(clamp(layout.field.w * .42, 142, 236), availableX / extentX, availableY / extentY))
+    const rand = random(3013 + sequence * 7919 + Math.round(x * 131 + y * 179))
+    const nodes = pattern.points.map((p, i) => ({
+      // Normalized coordinates preserve the touched point and the complete
+      // figure when the phone rotates or its browser toolbar changes height.
+      u: (x + directionX * p[swap ? 1 : 0] * span) / width,
+      v: (y + directionY * p[swap ? 0 : 1] * span) / height,
+      size: i === 0 ? 1.65 : .95 + rand() * .52,
+      phase: rand() * TAU,
+      warm: i % 3 === 0,
+      born: i === 0 ? 0 : Infinity,
+    }))
+    const edges = pattern.edges.map(([a, b], i) => {
+      const start = .12 + i * 1.8 / pattern.edges.length
+      nodes[b].born = Math.min(nodes[b].born, start + .28)
+      return { a, b, start }
     })
     if (echoes.length >= 3) echoes.shift()
-    echoes.push({ x, y, at: frame.time, focus, sparks, still, until: performance.now() + 560 })
+    echoes.push({ nodes, edges, at: frame.time, still, until: performance.now() + 625 })
     return true
+  }
+
+  function drawConstellation(ctx, event, t) {
+    // Paused scenes paint one complete, quiet figure; their normal interaction
+    // repaint clears it using wall time even though the simulation is stopped.
+    const age = event.still ? 3 : Math.max(0, t - event.at)
+    const remaining = clamp((constellationLife - age) / 1.8)
+    const fade = remaining * remaining * (3 - 2 * remaining)
+    const packet = Math.max(0, age - 2.2) * 1.65
+    ctx.lineCap = 'round'
+    for (let i = 0; i < event.edges.length; i++) {
+      const e = event.edges[i], a = event.nodes[e.a], b = event.nodes[e.b]
+      const progress = clamp((age - e.start) / .35)
+      if (!progress) continue
+      const ax = a.u * width, ay = a.v * height
+      const bx = b.u * width, by = b.v * height
+      const endX = ax + (bx - ax) * progress, endY = ay + (by - ay) * progress
+      const color = i % 3 === 0 ? '225,211,172' : '142,211,239'
+      ctx.beginPath()
+      ctx.moveTo(ax, ay)
+      ctx.lineTo(endX, endY)
+      ctx.strokeStyle = 'rgba(' + color + ',' + .055 * fade + ')'
+      ctx.lineWidth = 3.2
+      ctx.stroke()
+      ctx.strokeStyle = 'rgba(' + color + ',' + .48 * fade + ')'
+      ctx.lineWidth = .8
+      ctx.stroke()
+      // One traveling point traces the connections; the later data packet
+      // keeps the assembled figure alive without filling it with moving lines.
+      const tracing = progress < 1
+      if (!event.still && (tracing || (age > 2.2 && Math.floor(packet) % event.edges.length === i))) {
+        const p = tracing ? progress : packet % 1
+        const px = ax + (bx - ax) * p, py = ay + (by - ay) * p
+        const light = fade * (tracing ? .88 : .7 * Math.sin(Math.PI * p))
+        glow(ctx, px, py, 6.2, '167,231,255', light)
+        dot(ctx, px, py, .93, '229,247,255', light)
+      }
+    }
+    for (let i = 0; i < event.nodes.length; i++) {
+      const node = event.nodes[i]
+      const appear = clamp((age - node.born + (i === 0 ? .09 : 0)) / .18)
+      if (!appear) continue
+      const x = node.u * width, y = node.v * height
+      const pulse = .85 + .15 * Math.sin(age * 2.5 + node.phase)
+      const alpha = appear * fade
+      const color = node.warm ? '250,226,176' : '181,228,255'
+      glow(ctx, x, y, (i === 0 ? 10 : 7) * appear, color, .69 * alpha * pulse)
+      dot(ctx, x, y, node.size * (.72 + .28 * appear), color, alpha * pulse)
+      dot(ctx, x, y, node.size * .4, '249,252,255', alpha)
+    }
   }
 
   function draw(ctx, frame, layout) {
@@ -193,7 +291,7 @@ export function createStarfield(canvas) {
     }
     ctx.restore()
     ctx.globalCompositeOperation = 'lighter'
-    echoes = echoes.filter(e => e.still ? performance.now() < e.until : t - e.at < 1.7)
+    echoes = echoes.filter(e => e.still ? performance.now() < e.until : t - e.at < constellationLife)
     const detail = frame.detail ?? 1
     const limit = Math.max(18, Math.ceil(near.length * (.65 + .35 * detail)))
     for (let i = 0; i < limit; i++) {
@@ -203,31 +301,8 @@ export function createStarfield(canvas) {
       const shine = .58 + .38 * (.5 + .5 * Math.sin(t * s.frequency + s.phase))
       if (s.size > .98) glow(ctx, x, y, 6.6 * s.size, s.color, .33 * shine)
       dot(ctx, x, y, s.size, s.color, shine)
-      for (const event of echoes) {
-        const distance = Math.hypot(x - event.x, y - event.y)
-        if (distance > event.focus * 1.14) continue
-        const age = event.still ? .45 : t - event.at
-        const wave = age - distance / (event.focus * 1.15)
-        if (wave < 0 || wave > .58) continue
-        const response = Math.exp(-wave * 5) * (1 - distance / (event.focus * 1.4))
-        glow(ctx, x, y, 4 + response * 11, s.color, response)
-        dot(ctx, x, y, s.size + response * .96, '240,250,255', .82 * response)
-      }
     }
-    for (const event of echoes) {
-      const age = event.still ? .45 : Math.max(.03, t - event.at)
-      const ring = Math.min(1, age / 1.18) * event.focus
-      const fade = clamp(1 - Math.max(0, age - .96) / .74)
-      if (age < .96) glow(ctx, event.x, event.y, 9 + 12 * age, '191,225,255', .90 * (1 - age))
-      for (const s of event.sparks) {
-        const reached = ring >= s.r * .81
-        if (!reached) continue
-        const fire = clamp(1 - Math.abs(s.r - ring) / (event.focus * .39)) * fade
-        const x = event.x + s.x * (1 + age * .026), y = event.y + s.y * (1 + age * .026)
-        glow(ctx, x, y, 5.5 + 3.5 * fire, '134,211,255', fire * .55)
-        dot(ctx, x, y, s.size * (.56 + fire), '224,245,255', (.18 + .78 * fire) * fade)
-      }
-    }
+    for (const event of echoes) drawConstellation(ctx, event, t)
     ctx.restore()
   }
 
