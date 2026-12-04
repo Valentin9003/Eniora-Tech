@@ -2,9 +2,7 @@
 .scrolled { background: #0c0d0e; border-bottom-color: #4f493b; box-shadow: 0 3px 12px #0006; }
 .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; }
 .brand { display: inline-flex; padding-block: 8px; }
-.brandLockup { display: flex; align-items: center; gap: .65rem; color: #f6f1e8; font-size: 1.12rem; font-weight: 650; letter-spacing: .105em; line-height: 1; white-space: nowrap; }
-.brandLogo { flex: none; width: 40px; height: 25px; color: var(--gold); }
-.brandTech { margin-left: .28em; color: var(--gold); font-weight: 400; letter-spacing: .04em; }
+.brandLogo { flex: none; width: auto; height: 54px; color: var(--gold); }
 .desktopLinks, .mobileLinks { list-style: none; padding: 0; }
 .desktopLinks, .actions, .mobileActions { display: flex; align-items: center; gap: clamp(.5rem, 1.6vw, 1.65rem); }
 .link { display: inline-block; position: relative; padding: .6rem .1rem; font-size: .9rem; font-weight: 450; color: var(--text-dim); transition: color .2s; }
@@ -24,18 +22,17 @@
 }
 .motionButton { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--gold); }
 .motionButton:hover, .menuBtn:hover { background: rgb(255 224 162 / .08); }
+@media (max-width: 780px) {
+  .brandLogo { height: 44px; }
+}
 @media (max-width: 540px) {
   .header .nav { width: calc(100% - 2rem); gap: .35rem; }
   .brand { min-width: 0; min-height: 44px; align-items: center; }
-  .brandLockup { gap: .46rem; font-size: 1rem; letter-spacing: .05em; }
-  .brandLogo { width: 28px; height: 22px; }
   .mobileActions { flex: none; gap: .12rem; }
   .menuBtn { color: #e8e6de; }
   .menuBtn svg { width: 22px; height: 22px; }
 }
 @media (max-width: 350px) {
   .header .nav { width: calc(100% - 1.5rem); }
-  .brandLockup { gap: .35rem; font-size: .9rem; letter-spacing: .038em; }
-  .brandLogo { width: 24px; }
   .mobileActions { gap: 0; }
 }

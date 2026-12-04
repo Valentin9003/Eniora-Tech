@@ -20,9 +20,7 @@
   letter-spacing: 0.07em;
   line-height: 1;
 }
-.brandMark { width: 2.3rem; height: 1.8rem; color: #ddc49f; }
-.brand b { font-weight: 450; color: #dfc49e; }
-.registered { font-size: 0.6em; line-height: 0; vertical-align: super; letter-spacing: 0; }
+.brandMark { flex-shrink: 0; width: auto; height: 78px; color: #ddc49f; }
 .tagline { color: #aab1bc; max-width: 32ch; margin-top: 1.15rem; font-size: 1rem; line-height: 1.6; }
 .linkCols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 3rem); }
 .colTitle { font-size: 1rem; color: #eae9e5; letter-spacing: -0.01em; }

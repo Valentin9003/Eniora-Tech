@@ -3,9 +3,13 @@ import styles from './Navbar.module.css'
 
 export function NavBrand() {
   return (
-    <span className={styles.brandLockup} aria-hidden="true">
-      <Logo variant="mark" className={styles.brandLogo} />
-      <span>ENIORA<span className={styles.brandTech}>TECH</span></span>
-    </span>
+    <Logo
+      variant="tech"
+      width={56}
+      height={54}
+      overflow="hidden"
+      className={styles.brandLogo}
+      aria-hidden="true"
+    />
   )
 }
