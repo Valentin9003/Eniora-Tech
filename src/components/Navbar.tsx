@@ -65,7 +65,7 @@ export function Navbar() {
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
       <a className="skip" href="#main">{bg ? 'Към съдържанието' : 'Skip to content'}</a>
       <nav className={`container ${styles.nav}`} aria-label={bg ? 'Основно меню' : 'Main navigation'}>
-        <a href="#top" className={styles.brand} aria-label="Eniora Tech" onClick={() => setOpen(false)}><NavBrand /></a>
+        <a href="#top" className={styles.brand} aria-label="ENIORA Technology" onClick={() => setOpen(false)}><NavBrand /></a>
         <ul className={styles.desktopLinks}>
           {links.map(({ id, label }) => <li key={id}><a href={`#${id}`} aria-current={active === id ? 'location' : undefined} className={`${styles.link} ${active === id ? styles.linkActive : ''}`}>{label}</a></li>)}
         </ul>

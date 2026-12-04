@@ -9,9 +9,8 @@ export function Footer() {
       <div className="container">
         <div className={styles.top}>
           <div>
-            <a href="#top" className={styles.brand} aria-label="Eniora Tech">
-              <Logo variant="mark" className={styles.brandMark} aria-hidden="true" />
-              <span>ENIORA<sup className={styles.registered}>®</sup> <b>TECH</b></span>
+            <a href="#top" className={styles.brand} aria-label="ENIORA Technology">
+              <Logo variant="tech" width={81} height={78} overflow="hidden" className={styles.brandMark} aria-hidden="true" />
             </a>
             <p className={styles.tagline}>{t.footer.tagline}</p>
           </div>
