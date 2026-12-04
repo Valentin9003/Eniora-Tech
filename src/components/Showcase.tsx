@@ -87,6 +87,10 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
             title: 'Банкови и държавни интеграции',
             text: 'Интеграции с банков софтуер, Националната агенция за приходите (НАП) и Националния осигурителен институт (НОИ).',
           },
+          {
+            title: 'Електронни плащания',
+            text: 'Интеграции за електронни плащания, свързани с логиката и работните процеси на приложението.',
+          },
         ],
         from: 'Заявление и данни',
         to: 'Правила и свързани системи',
@@ -177,6 +181,10 @@ const experience: Record<'bg' | 'en', ExperienceCopy> = {
           {
             title: 'Banking and government integrations',
             text: 'Integrations with banking software, Bulgaria’s National Revenue Agency (NRA) and National Social Security Institute (NSSI).',
+          },
+          {
+            title: 'Electronic payments',
+            text: 'Integration of electronic payments with application logic and business workflows.',
           },
         ],
         from: 'Application and data',

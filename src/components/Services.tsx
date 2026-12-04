@@ -16,12 +16,12 @@ const services = {
         details: [
           { title: 'Продуктова разработка', text: 'Интерактивни уеб приложения, клиентски и административни портали, API и сървърни услуги. Проектираме интерфейса и потребителското изживяване, с адаптивен дизайн и техническа оптимизация за търсачки (SEO). Разработваме и самостоятелни сайтове, включително с една страница.' },
           { title: 'Бизнес процеси и продуктови данни', text: 'Финансови и кредитни процеси, ERP функционалност и управление на продуктовите данни през целия жизнен цикъл. Моделираме бизнес правилата, правата за достъп, работните потоци и връзките между данните.' },
-          { title: 'Електронна търговия', text: 'Каталози, продуктови варианти, наличности, цени, промоции и поръчки, с отделни приложения за клиентите, администрацията и съдържанието.' },
+          { title: 'Електронна търговия', text: 'Каталози, продуктови варианти, наличности, цени, промоции, поръчки и електронни плащания, с отделни приложения за клиентите, администрацията и съдържанието.' },
         ],
       },
       {
         name: 'Интеграции, данни и автоматизация',
-        summary: 'Свързваме ERP, банков и производствен софтуер, касови апарати и индустриални принтери. Автоматизираме обмена на данни и печата на етикети с адаптивни шрифтове.',
+        summary: 'Свързваме ERP, банков и производствен софтуер, платежни услуги, касови апарати и индустриални принтери. Автоматизираме обмена на данни и печата на етикети с адаптивни шрифтове.',
         details: [
           { title: 'Системи и устройства', text: 'Роботизирана логистика, касови апарати и индустриални принтери. Интегрираме устройства с бизнес и производствени системи, включително автоматизиран печат на етикети с адаптивни шрифтове.' },
           { title: 'Обработка на данни', text: 'Извличане, преобразуване и синхронизация на данни, обработка на събития и продължителни фонови задачи. Разработваме автоматични обработчици, управляваме повторното изпълнение и проследяваме операциите между системите.' },
@@ -51,12 +51,12 @@ const services = {
         details: [
           { title: 'Product development', text: 'Interactive web applications, customer and administration portals, APIs and server-side services. We design the interface and user experience, with responsive layouts and technical search optimisation (SEO). We also build standalone websites, including single-page sites.' },
           { title: 'Business workflows and product data', text: 'Financial and lending workflows, ERP functionality and product data management throughout the product lifecycle. We model business rules, access permissions, workflows and data relationships.' },
-          { title: 'E-commerce', text: 'Catalogues, product variants, inventory, pricing, promotions and orders, with separate customer, administration and content applications.' },
+          { title: 'E-commerce', text: 'Catalogues, product variants, inventory, pricing, promotions, orders and electronic payments, with separate customer, administration and content applications.' },
         ],
       },
       {
         name: 'Integrations, data and automation',
-        summary: 'We connect ERP, banking and manufacturing software, cash registers and industrial printers. We automate data exchange and label printing with adaptive fonts.',
+        summary: 'We connect ERP, banking and manufacturing software, payment services, cash registers and industrial printers. We automate data exchange and label printing with adaptive fonts.',
         details: [
           { title: 'Systems and devices', text: 'Robotic logistics, cash registers and industrial printers. We integrate devices with business and manufacturing systems, including automated label printing with adaptive fonts.' },
           { title: 'Data processing', text: 'Data extraction, transformation and synchronisation, event processing and long-running background tasks. We develop background workers, manage retries and trace operations across systems.' },
