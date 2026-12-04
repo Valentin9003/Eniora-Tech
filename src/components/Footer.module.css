@@ -22,6 +22,7 @@
 }
 .brandMark { width: 2.3rem; height: 1.8rem; color: #ddc49f; }
 .brand b { font-weight: 450; color: #dfc49e; }
+.registered { font-size: 0.6em; line-height: 0; vertical-align: super; letter-spacing: 0; }
 .tagline { color: #aab1bc; max-width: 32ch; margin-top: 1.15rem; font-size: 1rem; line-height: 1.6; }
 .linkCols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 3rem); }
 .colTitle { font-size: 1rem; color: #eae9e5; letter-spacing: -0.01em; }
@@ -40,7 +41,9 @@
   color: #a7afba;
   font-size: 0.875rem;
 }
-.bottom .link { font-size: inherit; }
+.legal { flex: 1 1 36rem; }
+.trademark { max-width: 80ch; margin-top: 0.4rem; line-height: 1.6; }
+.bottom .link { font-size: inherit; white-space: nowrap; }
 @media (max-width: 680px) {
   .top { grid-template-columns: 1fr; }
   .tagline { max-width: 38ch; }

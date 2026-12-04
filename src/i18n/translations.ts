@@ -48,6 +48,7 @@ export interface Dict {
   }
   footer: {
     tagline: string
+    trademark: string
     columns: { title: string; links: { label: string; href: string }[] }[]
     rights: string
     backToTop: string
@@ -168,6 +169,7 @@ const bg: Dict = {
   },
   footer: {
     tagline: 'Софтуерна архитектура, продуктова разработка и системни интеграции.',
+    trademark: 'ENIORA® е регистрирана в EUIPO търговска марка за услуги по разработка на софтуер с действие в целия ЕС.',
     columns: [
       {
         title: 'Разработка и архитектура',
@@ -305,6 +307,7 @@ const en: Dict = {
   },
   footer: {
     tagline: 'Software architecture, product engineering and systems integration.',
+    trademark: 'ENIORA® is registered with EUIPO as a trade mark for software development services, with protection throughout the EU.',
     columns: [
       {
         title: 'Development and architecture',
