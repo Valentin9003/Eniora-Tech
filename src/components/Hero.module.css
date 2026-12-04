@@ -16,7 +16,6 @@
 }
 .headline { grid-area: headline; min-width: 0; }
 .kicker { display: flex; align-items: center; gap: .75rem; color: #e2c48a; font: 500 .79rem/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: .12em; }
-.kicker::before { content: ''; width: 2.2rem; height: 2px; background: linear-gradient(90deg, #f4d997 65%, transparent 65% 74%, #8f805a 74%); }
 .title { margin: 1.15rem 0 .12em; color: #fbf9f1; font: 550 clamp(4.1rem, 7.65vw, 8.15rem)/.94 var(--font-display); letter-spacing: -.082em; }
 .title em { display: block; color: #f7d78f; font: inherit; letter-spacing: -.082em; }
 .detail { grid-area: detail; padding-top: 1.1rem; min-width: 0; }

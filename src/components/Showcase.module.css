@@ -56,6 +56,37 @@
   letter-spacing: -0.035em;
 }
 .panel p { margin: 0.75rem 0 0; font-size: 1rem; line-height: 1.6; color: #b9bcc3; }
+.evidence {
+  display: grid;
+  gap: 1.15rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.evidence li {
+  min-width: 0;
+  padding-top: 1rem;
+  border-top: 1px solid #313541;
+}
+.evidence h4 {
+  margin: 0;
+  color: #e3ded6;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.evidence p { margin-top: 0.4rem; font-size: 0.94rem; }
+.evidenceStatus {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 0.55rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid #706349;
+  border-radius: 4px;
+  background: #262319;
+  color: #f0d9a7;
+  font: 500 0.72rem/1.5 var(--font-mono);
+}
 .signal {
   display: flex;
   align-items: center;

@@ -18,10 +18,10 @@ export function Navbar() {
   const menuButton = useRef<HTMLButtonElement>(null)
   const active = useActiveSection(sectionIds)
   const links = [
-    { id: 'services', label: bg ? 'Услуги' : 'Services' },
+    { id: 'services', label: bg ? 'Експертиза' : 'Expertise' },
     { id: 'work', label: bg ? 'Опит' : 'Experience' },
-    { id: 'technologies', label: bg ? 'Разработка' : 'Engineering' },
-    { id: 'process', label: bg ? 'Как работим' : 'Process' },
+    { id: 'technologies', label: bg ? 'Архитектура' : 'Architecture' },
+    { id: 'process', label: bg ? 'Подход' : 'Delivery' },
   ]
   const motionLabel = playing
     ? (bg ? 'Спрете движението на фона' : 'Pause background motion')

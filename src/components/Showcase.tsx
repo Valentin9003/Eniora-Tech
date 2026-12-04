@@ -6,41 +6,227 @@ import { IconCart, IconIntegration, IconStore } from './icons'
 import shared from './StudioSections.module.css'
 import styles from './Showcase.module.css'
 
-const experience = {
+type ExperiencePoint = {
+  title: string
+  text: string
+  status?: string
+}
+
+type ExperienceCopy = {
+  kicker: string
+  title: string
+  intro: string
+  tabs: string
+  from: string
+  to: string
+  focus: string
+  example: string
+  steps: Array<{
+    label: string
+    badge: string
+    title: string
+    text: string
+    points: ExperiencePoint[]
+    from: string
+    to: string
+  }>
+}
+
+const experience: Record<'bg' | 'en', ExperienceCopy> = {
   bg: {
-    kicker: 'Практически опит',
-    title: 'Когато софтуерът движи бизнеса',
-    intro: 'Основателят на ENIORA TECH има над 10 години опит в разработката на системи за търговия, производство, финанси и работа под голямо натоварване.',
+    kicker: 'Инженерен опит',
+    title: 'Разработки със сложна бизнес логика',
+    intro: 'Валентин Стоев, основател на ENIORA TECH, има професионален опит с производствени платформи, финансов софтуер, системи за управление на бизнеса и приложения в реално време. Тук са разработки от инженерните му роли и собствената платформа ENIORA.',
     tabs: 'Области на опит',
     from: 'Източник',
     to: 'Получател',
     focus: 'Фокус',
-    example: 'Примерна връзка',
+    example: 'Илюстративна схема за обмен на данни',
     steps: [
-      { label: 'Търговия', badge: 'Свързани процеси', title: 'От поръчката до доставката', text: 'Опит с поръчки, наличности и планиране на снабдяването и доставките. Интеграции със SAP Business One, Plex и други системи за управление на бизнеса (ERP).', from: 'Онлайн магазин', to: 'Склад и управление' },
-      { label: 'Индустрия', badge: 'Автоматизация', title: 'Софтуерът управлява и устройства', text: 'Интеграции с Rockwell Automation и роботика OTTO. Връзки с касови апарати и индустриални принтери, чиито етикети се адаптират към данните за продукта.', from: 'Бизнес система', to: 'Принтер / робот' },
-      { label: 'Финанси', badge: 'Коректни данни', title: 'Банкови и държавни системи', text: 'Интеграции с банков софтуер, НАП и НОИ. Работа по критични приложения, в които всяка операция трябва да е проверима, а данните да останат коректни и при голямо натоварване.', from: 'Приложение', to: 'Банкова система' },
+      {
+        label: 'Индустрия',
+        badge: 'Планиране и интеграции',
+        title: 'Планиране на доставки и производство',
+        text: 'Разработка и развитие на Plex Supply Chain Planning в Innovative Lab. Продуктът е част от платформата Smart Manufacturing на Rockwell Automation.',
+        points: [
+          {
+            title: 'Планиране и производство',
+            text: 'Планиране на веригата за доставки, прогнози и производствени графици. Интеграция с роботизирана логистика.',
+          },
+          {
+            title: 'Разпределени услуги и данни',
+            text: 'Сървърни услуги и интерактивни уеб приложения. Автоматизирано извличане, преобразуване и синхронизация на корпоративни данни. Внедрявания в облачна и локална инфраструктура.',
+          },
+          {
+            title: 'Свързване на бизнес системи',
+            text: 'Допълнителен интеграционен опит със SAP Business One и други системи за управление на бизнеса (ERP).',
+          },
+          {
+            title: 'Хардуер и автоматизация',
+            text: 'Интеграции с роботика OTTO, касови апарати и индустриални принтери с адаптивни шрифтове и етикети.',
+          },
+        ],
+        from: 'Бизнес и производствени данни',
+        to: 'Планиране и изпълнение',
+      },
+      {
+        label: 'Финанси',
+        badge: 'Правила и финансови процеси',
+        title: 'Кредитни процеси и банкови интеграции',
+        text: 'Разработка на корпоративна платформа за кредитиране в Data Solutions. Професионалният опит включва и интеграции с банков и държавен софтуер.',
+        points: [
+          {
+            title: 'Кредитни заявления и бизнес правила',
+            text: 'Процеси за подаване и обработка на кредитни заявления, бизнес правила и интерфейси, свързани с данните по заявленията.',
+          },
+          {
+            title: 'API, данни и потребителски интерфейси',
+            text: 'Реализация и поддръжка на .NET / ASP.NET Core услуги, интеграции и SQL логика за финансови процеси. Разработка на приложни модули в React.',
+          },
+          {
+            title: 'Банкови и държавни интеграции',
+            text: 'Интеграции с банков софтуер, Националната агенция за приходите (НАП) и Националния осигурителен институт (НОИ).',
+          },
+          {
+            title: 'Електронни плащания',
+            text: 'Интеграции за електронни плащания, свързани с логиката и работните процеси на приложението.',
+          },
+        ],
+        from: 'Заявление и данни',
+        to: 'Правила и свързани системи',
+      },
+      {
+        label: 'Продукти',
+        badge: 'Бизнес и продуктови данни',
+        title: 'Бизнес системи, продуктови данни и търговия',
+        text: 'Разработка на системи за управление на бизнеса, процесите по създаване на продукти и данните за тях. Архитектура и разработка на собствена модулна платформа за електронна търговия.',
+        points: [
+          {
+            title: 'Корпоративни системи',
+            text: 'Разработка на ERP система за управление на бизнеса в A1. Система за управление на разработката и жизнения цикъл на продуктите в Inensia. Дигитализация и управление на данни за строителни продукти в CoBuilder.',
+          },
+          {
+            title: 'ENIORA Ecommerce',
+            status: 'СОБСТВЕН ПРОДУКТ В РАЗРАБОТКА',
+            text: '.NET микросървиси с DDD и Clean Architecture. Отделни приложения за магазина, администрацията и съдържанието.',
+          },
+          {
+            title: 'Моделиране на бизнес областите',
+            text: 'Каталог, продуктови варианти, наличности, цени, промоции и поръчки с ясно разделени модели и отговорности.',
+          },
+          {
+            title: 'Обработка на събития и AI',
+            text: 'RabbitMQ, фонови задачи и outbox / inbox за надеждна комуникация. Интеграции с OpenAI и Anthropic за пакетен превод на каталога.',
+          },
+          {
+            title: 'Онлайн магазини и сайт за свещи',
+            text: 'Разработка на онлайн магазини и собствен сайт за свещи и подаръци. Продуктово представяне, удобство при покупка, мобилни интерфейси и техническа оптимизация за търсачки.',
+          },
+        ],
+        from: 'Поръчка или промяна',
+        to: 'Обработка на събитие',
+      },
     ],
   },
   en: {
-    kicker: 'Practical experience',
-    title: 'When software runs the business',
-    intro: 'ENIORA TECH’s founder has over 10 years of experience developing systems for commerce, manufacturing, finance and heavy workloads.',
+    kicker: 'Engineering experience',
+    title: 'Software with complex business logic',
+    intro: 'Valentin Stoev, founder of ENIORA TECH, has professional experience across manufacturing platforms, financial software, business management systems and applications that operate in real time. These examples come from his engineering roles and his own ENIORA platform.',
     tabs: 'Areas of experience',
     from: 'Source',
     to: 'Recipient',
     focus: 'Focus',
-    example: 'Example connection',
+    example: 'Illustrative data flow',
     steps: [
-      { label: 'Commerce', badge: 'Connected operations', title: 'From order to delivery', text: 'Experience with orders, inventory and supply-chain planning. Integrations with SAP Business One, Plex and other enterprise resource planning (ERP) systems.', from: 'Online store', to: 'Warehouse / ERP' },
-      { label: 'Industry', badge: 'Automation', title: 'Software that controls devices', text: 'Integrations with Rockwell Automation and OTTO robotics. Connections to cash registers and industrial printers whose labels adapt to product data.', from: 'Business system', to: 'Printer / robot' },
-      { label: 'Finance', badge: 'Accurate data', title: 'Banking and public systems', text: 'Integrations with banking software and Bulgaria’s revenue and social security authorities, NRA and NSSI. Work on critical applications where operations must be traceable and data must stay accurate under heavy load.', from: 'Application', to: 'Banking system' },
+      {
+        label: 'Industry',
+        badge: 'Planning and integration',
+        title: 'Supply chain and production planning',
+        text: 'Development and enhancement of Plex Supply Chain Planning at Innovative Lab. The product is part of Rockwell Automation’s Smart Manufacturing platform.',
+        points: [
+          {
+            title: 'Planning and manufacturing',
+            text: 'Supply chain planning, forecasting and production scheduling. Integration with robotic logistics.',
+          },
+          {
+            title: 'Distributed services and data',
+            text: 'Server services and interactive web applications. Automated extraction, transformation and synchronisation of enterprise data. Deployments in the cloud and on premises.',
+          },
+          {
+            title: 'Business system integrations',
+            text: 'Further experience integrating SAP Business One and other ERP platforms for managing business operations.',
+          },
+          {
+            title: 'Hardware and automation',
+            text: 'Integrations with OTTO robotics, cash registers and industrial printers with adaptive fonts and labels.',
+          },
+        ],
+        from: 'Business and production data',
+        to: 'Planning and execution',
+      },
+      {
+        label: 'Finance',
+        badge: 'Rules and financial workflows',
+        title: 'Credit workflows and banking integrations',
+        text: 'Development of an enterprise lending platform at Data Solutions. Professional experience also includes banking and government software integrations.',
+        points: [
+          {
+            title: 'Credit applications and business rules',
+            text: 'Workflows for submitting and processing credit applications, business rules and interfaces connected to application data.',
+          },
+          {
+            title: 'APIs, data and user interfaces',
+            text: 'Implementation and maintenance of .NET / ASP.NET Core services, integrations and SQL logic for financial workflows. Application modules built in React.',
+          },
+          {
+            title: 'Banking and government integrations',
+            text: 'Integrations with banking software, Bulgaria’s National Revenue Agency (NRA) and National Social Security Institute (NSSI).',
+          },
+          {
+            title: 'Electronic payments',
+            text: 'Integration of electronic payments with application logic and business workflows.',
+          },
+        ],
+        from: 'Application and data',
+        to: 'Rules and connected systems',
+      },
+      {
+        label: 'Products',
+        badge: 'Business and product data',
+        title: 'Enterprise systems, product data and commerce',
+        text: 'Development of systems for managing business operations, product development and product data. Architecture and development of an independent modular ecommerce platform.',
+        points: [
+          {
+            title: 'Enterprise systems',
+            text: 'Development of an ERP system for managing business operations at A1. A system for managing product development and lifecycles at Inensia. Digitization and management of construction product data at CoBuilder.',
+          },
+          {
+            title: 'ENIORA Ecommerce',
+            status: 'OWN PRODUCT IN DEVELOPMENT',
+            text: '.NET microservices with DDD and Clean Architecture. Separate storefront, administration and content applications.',
+          },
+          {
+            title: 'Business domain modeling',
+            text: 'Catalog, product variants, inventory, pricing, promotions and orders with distinct domain models and responsibilities.',
+          },
+          {
+            title: 'Event processing and AI',
+            text: 'RabbitMQ, background processing and outbox / inbox patterns for reliable communication. OpenAI and Anthropic integrations for catalog translation in batches.',
+          },
+          {
+            title: 'Online stores and a candle website',
+            text: 'Development of online stores and our own candle and gift website. Product presentation, purchasing experience, mobile interfaces and technical search optimisation.',
+          },
+        ],
+        from: 'Order or change',
+        to: 'Event processing',
+      },
     ],
   },
 }
 
-const areas = ['erp', 'industry', 'finance']
-const icons = [IconCart, IconStore, IconIntegration]
+const areas = ['industry', 'finance', 'products']
+const icons = [IconStore, IconIntegration, IconCart]
 
 function EventTrace() {
   const conductor = 'M10 29H115C154 29 160 10 195 10H302C333 10 343 29 378 29H490'
@@ -136,6 +322,15 @@ export function Showcase() {
               </div>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
+              <ul className={styles.evidence}>
+                {step.points.map((point) => (
+                  <li key={point.title}>
+                    <h4>{point.title}</h4>
+                    {point.status && <span className={styles.evidenceStatus}>{point.status}</span>}
+                    <p>{point.text}</p>
+                  </li>
+                ))}
+              </ul>
               <div className={styles.route}>
                 <div className={styles.signal}><span>{copy.example}</span></div>
                 <EventTrace />
