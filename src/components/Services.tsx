@@ -6,70 +6,68 @@ import styles from './Services.module.css'
 const services = {
   bg: {
     label: 'Експертиза',
-    title: 'Продукти, платформи и интеграции',
-    intro: 'Разработваме нови продукти и поемаме техническото развитие на съществуващи платформи. Обхватът включва приложенията, интеграциите, данните и AI функционалността.',
-    more: 'Обхват и възможности',
+    title: 'От уеб продукт до корпоративна система',
+    intro: 'Архитектура, код, интерфейси и внедряване. Поемаме целия продукт или конкретната сложна част от него.',
     items: [
       {
-        name: 'Софтуерни продукти и бизнес системи',
-        summary: 'Разработваме уеб приложения в реално време и платформи със сложни бизнес правила. Финансови платформи, системи за управление на бизнеса, онлайн магазини и сайтове с оптимизация за търсачки.',
-        details: [
-          { title: 'Продуктова разработка', text: 'Интерактивни уеб приложения, клиентски и административни портали, API и сървърни услуги. Проектираме интерфейса и потребителското изживяване, с адаптивен дизайн и техническа оптимизация за търсачки (SEO). Разработваме и самостоятелни сайтове, включително с една страница.' },
-          { title: 'Бизнес процеси и продуктови данни', text: 'Финансови и кредитни процеси, ERP функционалност и управление на продуктовите данни през целия жизнен цикъл. Моделираме бизнес правилата, правата за достъп, работните потоци и връзките между данните.' },
-          { title: 'Електронна търговия', text: 'Каталози, продуктови варианти, наличности, цени, промоции, поръчки и електронни плащания, с отделни приложения за клиентите, администрацията и съдържанието.' },
+        name: 'Продукти и бизнес системи',
+        summary: 'Разработваме сайтове, онлайн магазини и корпоративни платформи със сложни бизнес правила.',
+        capabilities: [
+          'Приложения в реално време, клиентски и административни портали.',
+          'Финансов софтуер, кредитни процеси и управление на продуктови данни.',
+          'Електронни плащания, дизайн на интерфейси (UI/UX) и оптимизация за търсачки (SEO).',
         ],
       },
       {
-        name: 'Интеграции, данни и автоматизация',
-        summary: 'Свързваме ERP, банков и производствен софтуер, платежни услуги, касови апарати и индустриални принтери. Автоматизираме обмена на данни и печата на етикети с адаптивни шрифтове.',
-        details: [
-          { title: 'Системи и устройства', text: 'Роботизирана логистика, касови апарати и индустриални принтери. Интегрираме устройства с бизнес и производствени системи, включително автоматизиран печат на етикети с адаптивни шрифтове.' },
-          { title: 'Обработка на данни', text: 'Извличане, преобразуване и синхронизация на данни, обработка на събития и продължителни фонови задачи. Разработваме автоматични обработчици, управляваме повторното изпълнение и проследяваме операциите между системите.' },
-          { title: 'Бизнес интеграции', text: 'Интеграции със SAP Business One и други системи за управление на бизнеса, банкови и държавни услуги. Свързваме поръчки, наличности, финансови операции и планиране на доставки.' },
+        name: 'Интеграции и индустриален софтуер',
+        summary: 'Свързваме системи, процеси и устройства. Разработваме софтуер за планиране на веригата за доставки, прогнози и производствени графици.',
+        capabilities: [
+          'Системи за управление на бизнеса (ERP), банков и държавен софтуер.',
+          'Роботизирана логистика, касови апарати и индустриални принтери.',
+          'Етикети с адаптивни шрифтове, обмен и синхронизация на данни.',
         ],
       },
       {
-        name: 'AI и интелигентни приложения',
-        summary: 'Вграждаме изкуствен интелект в продуктите: езикови модели, машинно обучение и автоматизирана обработка на данни. Свързваме ги с бизнес процесите и услугите на системата.',
-        details: [
-          { title: 'Езикови модели', text: 'OpenAI и Anthropic, конфигурируеми инструкции, пакетни заявки и поддържаеми интерфейси към доставчиците. Продуктово съдържание и преводи с контрол върху контекста и обработката.' },
-          { title: 'Приложни процеси', text: 'Свързваме моделите с данните и услугите на продукта, управляваме фоновата обработка и добавяме проверки според риска на конкретната операция.' },
-          { title: 'Amazon и машинно обучение', text: 'Интеграции с Amazon и внедряване на машинно обучение с Amazon Web Services (AWS). Свързваме моделите с приложния слой и съществуващите потоци от данни.' },
+        name: 'AI и автоматизация',
+        summary: 'Вграждаме изкуствен интелект в продуктите и го свързваме с данните и процесите на бизнеса.',
+        capabilities: [
+          'Езикови модели за обработка и превод на съдържание.',
+          'Интеграции с Amazon и машинно обучение с облачните услуги на AWS.',
+          'Автоматизирани потоци и фонови задачи с контрол и проверки.',
         ],
       },
     ],
   },
   en: {
     label: 'Expertise',
-    title: 'Products, platforms and integrations',
-    intro: 'We build new products and take on the engineering of existing platforms. Our scope spans applications, integrations, data and AI capabilities.',
-    more: 'Scope and capabilities',
+    title: 'From web products to enterprise systems',
+    intro: 'Architecture, code, interfaces and deployment. We take on the complete product or a specific complex part of it.',
     items: [
       {
-        name: 'Software products and enterprise systems',
-        summary: 'We build real-time web applications and platforms with complex business rules. Financial platforms, business management systems, online stores and websites with search optimisation.',
-        details: [
-          { title: 'Product development', text: 'Interactive web applications, customer and administration portals, APIs and server-side services. We design the interface and user experience, with responsive layouts and technical search optimisation (SEO). We also build standalone websites, including single-page sites.' },
-          { title: 'Business workflows and product data', text: 'Financial and lending workflows, ERP functionality and product data management throughout the product lifecycle. We model business rules, access permissions, workflows and data relationships.' },
-          { title: 'E-commerce', text: 'Catalogues, product variants, inventory, pricing, promotions, orders and electronic payments, with separate customer, administration and content applications.' },
+        name: 'Products and enterprise systems',
+        summary: 'We build websites, online stores and enterprise platforms with complex business rules.',
+        capabilities: [
+          'Real-time applications, customer and administration portals.',
+          'Financial software, lending workflows and product data management.',
+          'Electronic payments, interface design (UI/UX) and search optimisation (SEO).',
         ],
       },
       {
-        name: 'Integrations, data and automation',
-        summary: 'We connect ERP, banking and manufacturing software, payment services, cash registers and industrial printers. We automate data exchange and label printing with adaptive fonts.',
-        details: [
-          { title: 'Systems and devices', text: 'Robotic logistics, cash registers and industrial printers. We integrate devices with business and manufacturing systems, including automated label printing with adaptive fonts.' },
-          { title: 'Data processing', text: 'Data extraction, transformation and synchronisation, event processing and long-running background tasks. We develop background workers, manage retries and trace operations across systems.' },
-          { title: 'Business integrations', text: 'Integrations with SAP Business One and other business management systems, banking and government services. We connect orders, inventory, financial operations and supply chain planning.' },
+        name: 'Integrations and industrial software',
+        summary: 'We connect systems, processes and devices. We develop supply chain planning, forecasting and production scheduling software.',
+        capabilities: [
+          'Business management systems (ERP), banking and government software.',
+          'Robotic logistics, cash registers and industrial printers.',
+          'Labels with adaptive fonts, data exchange and synchronisation.',
         ],
       },
       {
-        name: 'AI-enabled applications',
-        summary: 'We embed artificial intelligence in products: language models, machine learning and automated data processing. We connect them to the system’s business workflows and services.',
-        details: [
-          { title: 'Language models', text: 'OpenAI and Anthropic, configurable prompts, batch requests and maintainable provider interfaces. Product content and translation workflows with control over context and processing.' },
-          { title: 'Application workflows', text: 'We connect models to product data and services, manage background processing and add validation appropriate to the risk of each operation.' },
-          { title: 'Amazon and machine learning', text: 'Amazon integrations and machine learning implementations using Amazon Web Services (AWS). We connect models to the application layer and existing data flows.' },
+        name: 'AI and automation',
+        summary: 'We embed artificial intelligence in products and connect it to business data and workflows.',
+        capabilities: [
+          'Language models for content processing and translation.',
+          'Amazon integrations and machine learning with AWS cloud services.',
+          'Automated workflows and background processing with validation and control.',
         ],
       },
     ],
@@ -193,14 +191,9 @@ export function Services() {
               <div className={styles.body}>
                 <h3>{service.name}</h3>
                 <p>{service.summary}</p>
-                <details className={styles.details}>
-                  <summary aria-label={`${copy.more} · ${service.name}`}>{copy.more}<span aria-hidden="true" /></summary>
-                  <div className={styles.detailCopy}>
-                    {service.details.map(detail => (
-                      <p key={detail.title}><strong>{detail.title}.</strong> {detail.text}</p>
-                    ))}
-                  </div>
-                </details>
+                <ul className={styles.capabilities}>
+                  {service.capabilities.map(capability => <li key={capability}>{capability}</li>)}
+                </ul>
               </div>
             </article>
           ))}

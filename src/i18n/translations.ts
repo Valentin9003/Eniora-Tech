@@ -107,35 +107,19 @@ const bg: Dict = {
     eyebrow: 'Работа с ENIORA',
     titleStart: 'Преди',
     titleHighlight: 'старта.',
-    subtitle: 'Обхват, техническо сътрудничество и отговорност за продукта.',
+    subtitle: 'Обхват, предаване и поддръжка.',
     items: [
       {
-        q: 'Можете ли да поемете съществуващ продукт?',
-        a: 'Да. Анализираме архитектурата, кода, данните и начина на внедряване. Можем да развием отделен модул, да отстраним проблеми с производителността, да добавим интеграции или да планираме поетапна модернизация. Започваме от зависимостите и риска за текущата работа.',
+        q: 'Как определяте бюджета и срока?',
+        a: 'След уточняване на обхвата, интеграциите и критичните изисквания. Получавате конкретни етапи и критерии за приемане.',
       },
       {
-        q: 'Работите ли с вътрешни технически екипи?',
-        a: 'Да. Можем да поемем архитектура, продуктова функционалност, интеграционен слой или конкретна техническа задача. Уточняваме отговорностите, договорите между системите, правилата за преглед на кода и начина на доставка заедно с вашия екип.',
+        q: 'Какво получаваме при предаване?',
+        a: 'Изходния код, техническата документация и договорените достъпи, с описани процедури за внедряване и поддръжка.',
       },
       {
-        q: 'Как избирате архитектурата и технологиите?',
-        a: 'Според бизнес правилата, натоварването, интеграциите и хората, които ще поддържат продукта. Използваме .NET и Node.js за сървърната логика, React, Vue, Angular и JavaScript за интерфейсите, SQL Server и PostgreSQL за данните. Избираме модулна архитектура, отделни услуги и обработка на събития според нуждите на системата.',
-      },
-      {
-        q: 'Как определяте бюджета и сроковете?',
-        a: 'След техническо уточняване на обхвата, интеграциите и критериите за приемане. При сложни системи първият етап може да е анализ или прототип на рисковата част. Така оценката стъпва върху проверени зависимости и конкретни етапи на реализация.',
-      },
-      {
-        q: 'Какво получаваме при предаване на проекта?',
-        a: 'Изходния код, техническата документация и необходимите достъпи според договорения обхват. Уточняваме правата, средите, процеса за внедряване и отговорностите за поддръжка, така че продуктът да може да се развива и след първата версия.',
-      },
-      {
-        q: 'Поемате ли сайтове и по-малки проекти?',
-        a: 'Да. Едностранични сайтове, онлайн магазини, самостоятелни приложения и конкретни интеграции също са част от работата ни. Поемаме дизайна, удобството за потребителя, мобилното представяне, техническата оптимизация за търсачки и внедряването. Архитектурата и обхватът са съобразени с размера на проекта.',
-      },
-      {
-        q: 'Какво следва след внедряването?',
-        a: 'Можем да поемем наблюдение, диагностика, актуализации и следващи версии. Нивото на поддръжка, реакцията при инциденти и отговорностите се договарят според критичността на системата и работата на вашия екип.',
+        q: 'Поемате ли последваща поддръжка?',
+        a: 'Да, по договорен обхват: наблюдение, диагностика, актуализации и следващи версии според нуждите и критичността на системата.',
       },
     ],
   },
@@ -143,7 +127,7 @@ const bg: Dict = {
     eyebrow: 'Технически разговор',
     titleStart: 'Да обсъдим',
     titleHighlight: 'проекта ви.',
-    subtitle: 'Нов продукт, развитие на платформа или конкретна интеграция. Опишете задачата, текущата среда и ограниченията. Ако започвате от идея, посочете целта.',
+    subtitle: 'Опишете целта, текущата система и нужните интеграции. Ще уточним обхвата и следващите стъпки.',
     details: [
       { id: 'phone', label: 'За разговор', value: '0894 434 762', href: 'tel:+359894434762' },
     ],
@@ -175,7 +159,7 @@ const bg: Dict = {
         title: 'Разработка и архитектура',
         links: [
           { label: 'Експертиза', href: '#services' },
-          { label: 'Опит и разработки', href: '#work' },
+          { label: 'Нашият опит', href: '#work' },
           { label: 'Архитектура и качество', href: '#technologies' },
         ],
       },
@@ -245,35 +229,19 @@ const en: Dict = {
     eyebrow: 'Working with ENIORA',
     titleStart: 'Before',
     titleHighlight: 'we start.',
-    subtitle: 'Scope, technical collaboration and product ownership.',
+    subtitle: 'Scope, handover and support.',
     items: [
       {
-        q: 'Can you take over an existing product?',
-        a: 'Yes. We review its architecture, code, data and deployment process. We can develop a module, address performance problems, add integrations or plan gradual modernisation. Dependencies and risks to current operations guide the approach.',
-      },
-      {
-        q: 'Do you work with internal engineering teams?',
-        a: 'Yes. We can take responsibility for architecture, product features, an integration layer or a specific engineering task. Together with your team, we agree on ownership, system contracts, code review standards and delivery practices.',
-      },
-      {
-        q: 'How do you choose the architecture and stack?',
-        a: 'We consider business rules, workloads, integrations and the team maintaining the product. We use .NET and Node.js for server logic, React, Vue, Angular and JavaScript for interfaces, and SQL Server and PostgreSQL for data. Modular architecture, separate services and event processing are selected around the system’s needs.',
-      },
-      {
         q: 'How do you estimate cost and delivery time?',
-        a: 'We first establish the technical scope, integrations and acceptance criteria. For complex systems, discovery or a prototype of a high-risk component may come first. Estimates then reflect verified dependencies and defined delivery stages.',
+        a: 'After defining scope, integrations and critical requirements. We agree on delivery stages and acceptance criteria.',
       },
       {
         q: 'What do we receive at handover?',
-        a: 'Source code, technical documentation and the access required by the agreed scope. We define rights, environments, deployment procedures and support responsibilities so the product can continue to evolve beyond its first release.',
+        a: 'Source code, technical documentation and agreed access, with documented deployment and maintenance procedures.',
       },
       {
-        q: 'Do you also build websites and smaller projects?',
-        a: 'Yes. Single-page websites, online stores, standalone applications and individual integrations are part of our work. We handle design, usability, mobile layouts, technical search optimisation and deployment. Architecture and scope are appropriate to the size of the project.',
-      },
-      {
-        q: 'What happens after deployment?',
-        a: 'We can handle monitoring, diagnostics, updates and subsequent releases. Support levels, incident response and responsibilities are agreed around the criticality of the system and your team’s operations.',
+        q: 'Do you provide ongoing support?',
+        a: 'Yes. We agree on monitoring, diagnostics, updates and future releases around your needs and the system’s criticality.',
       },
     ],
   },
@@ -281,7 +249,7 @@ const en: Dict = {
     eyebrow: 'Technical conversation',
     titleStart: 'Let’s discuss',
     titleHighlight: 'your project.',
-    subtitle: 'A new product, an evolving platform or a specific integration. Describe the task, current environment and constraints. If you are starting with an idea, share the goal.',
+    subtitle: 'Tell us your goal, current system and required integrations. We’ll define the scope and next steps.',
     details: [
       { id: 'phone', label: 'Speak with us', value: '+359 894 434 762', href: 'tel:+359894434762' },
     ],
@@ -313,7 +281,7 @@ const en: Dict = {
         title: 'Development and architecture',
         links: [
           { label: 'Expertise', href: '#services' },
-          { label: 'Engineering experience', href: '#work' },
+          { label: 'Our experience', href: '#work' },
           { label: 'Architecture and quality', href: '#technologies' },
         ],
       },

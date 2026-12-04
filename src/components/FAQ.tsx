@@ -1,11 +1,9 @@
 import shared from './StudioSections.module.css'
-import { useState } from 'react'
 import { useI18n } from '../i18n/I18nContext'
 import styles from './FAQ.module.css'
 
 export function FAQ() {
   const { t } = useI18n()
-  const [open, setOpen] = useState<number | null>(0)
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -25,29 +23,12 @@ export function FAQ() {
           <p className={styles.subtitle}>{t.faq.subtitle}</p>
         </header>
         <div data-signal-ignore className={`${shared.chapterBody} ${shared.reading} ${styles.list}`}>
-          {t.faq.items.map((item, index) => {
-            const isOpen = open === index
-            const answerId = `faq-answer-${index}`
-            return (
-              <div key={answerId} className={styles.item}>
-                <h3>
-                  <button
-                    type="button"
-                    className={styles.question}
-                    aria-expanded={isOpen}
-                    aria-controls={answerId}
-                    onClick={() => setOpen(isOpen ? null : index)}
-                  >
-                    {item.q}
-                    <span className={styles.icon} aria-hidden="true" />
-                  </button>
-                </h3>
-                <div id={answerId} className={styles.panel} aria-hidden={!isOpen}>
-                  <div className={styles.clip}><p className={styles.answer}>{item.a}</p></div>
-                </div>
-              </div>
-            )
-          })}
+          {t.faq.items.map((item, index) => (
+            <article key={item.q} className={styles.item} aria-labelledby={`faq-question-${index}`}>
+              <h3 id={`faq-question-${index}`} className={styles.question}>{item.q}</h3>
+              <p id={`faq-answer-${index}`} className={styles.answer}>{item.a}</p>
+            </article>
+          ))}
         </div>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
