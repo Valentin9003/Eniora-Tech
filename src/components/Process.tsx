@@ -5,22 +5,22 @@ import styles from './Process.module.css'
 const process = {
   bg: {
     kicker: 'Как работим',
-    title: 'От идея до работеща система',
+    title: 'От задача до внедряване',
     items: [
-      { title: 'Обхват', text: 'Уточняваме кой ще използва софтуера, какво трябва да може и как ще приемете първата версия.' },
-      { title: 'Проектиране', text: 'Подреждаме данните, интерфейсите и връзките с другите системи. Преглеждате ключовите екрани преди разработката.' },
-      { title: 'Разработка', text: 'Изграждаме функционалностите на етапи, свързваме външните услуги и проверяваме заедно реалните сценарии.' },
-      { title: 'Пускане и поддръжка', text: 'Подготвяме средата, публикуваме системата и планираме следващите подобрения според начина, по който я използвате.' },
+      { title: 'Ясен обхват', text: 'Уточняваме целта, функциите, бюджета и критериите за приемане.' },
+      { title: 'Дизайн и архитектура', text: 'Проектираме UI/UX, данните и връзките между системите заедно с вас.' },
+      { title: 'Разработка и тестове', text: 'Разработваме на етапи с автоматизирани тестове, проверки на интеграциите и натоварването.' },
+      { title: 'Внедряване и поддръжка', text: 'Внедряваме в Linux и облачни среди, с наблюдение и план за поддръжка.' },
     ],
   },
   en: {
-    kicker: 'Process',
-    title: 'From idea to a working system',
+    kicker: 'How we work',
+    title: 'From brief to deployment',
     items: [
-      { title: 'Scope', text: 'We identify who will use the software, what they need to do and how you will accept the first release.' },
-      { title: 'Design', text: 'We map the data, interfaces and external connections. You review the key screens before development.' },
-      { title: 'Development', text: 'We build in stages, connect external services and test the workflows you will rely on.' },
-      { title: 'Launch and support', text: 'We prepare the environment, release the system and plan improvements around how your team uses it.' },
+      { title: 'Clear scope', text: 'We agree on the goal, features, budget and acceptance criteria.' },
+      { title: 'Design and architecture', text: 'We design the UI/UX, data and system connections with you.' },
+      { title: 'Build and test', text: 'We deliver in stages with automated tests, integration checks and load testing.' },
+      { title: 'Deploy and support', text: 'We deploy to Linux and cloud environments with monitoring and a support plan.' },
     ],
   },
 }

@@ -5,23 +5,24 @@ import styles from './Technologies.module.css'
 const stack = {
   bg: {
     kicker: 'Технологии',
-    title: 'От интерфейса до инфраструктурата',
-    intro: 'Избираме технологиите според задачата, средата и екипа, който ще поддържа системата.',
-    layers: ['Интерфейси', 'Сървърна логика', 'Данни и съобщения', 'Инфраструктура'],
+    title: 'От интерфейс до внедряване',
+    intro: 'Подбираме инструментите според продукта, интеграциите и натоварването.',
+    layers: ['Интерфейс', 'Сървърна логика', 'Архитектура', 'Данни и съобщения', 'Инфраструктура'],
   },
   en: {
     kicker: 'Technology',
-    title: 'From interface to infrastructure',
-    intro: 'We choose technologies around the task, the environment and the team that will maintain the system.',
-    layers: ['Interfaces', 'Application services', 'Data and messaging', 'Infrastructure'],
+    title: 'From interface to deployment',
+    intro: 'We choose tools around the product, its integrations and its workload.',
+    layers: ['Frontend', 'Backend', 'Architecture', 'Data and messaging', 'Infrastructure'],
   },
 }
 
 const layers = [
-  ['Blazor', 'Razor', 'React', 'Vue 3', 'Quasar', 'Angular', 'TypeScript'],
-  ['.NET', 'ASP.NET Core', 'REST API'],
+  ['Vue', 'React', 'Angular', 'Vanilla JS', 'TypeScript'],
+  ['.NET', 'ASP.NET Core', 'Node.js', 'REST API', 'Workers'],
+  ['Microservices', 'DDD', 'Real-time'],
   ['SQL Server', 'PostgreSQL', 'RabbitMQ', 'Redis'],
-  ['Docker', 'Kubernetes', 'CI/CD'],
+  ['Linux', 'AWS', 'Docker', 'CI/CD'],
 ]
 
 export function Technologies() {

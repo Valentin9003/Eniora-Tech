@@ -6,38 +6,40 @@ import { IconCart, IconIntegration, IconStore } from './icons'
 import shared from './StudioSections.module.css'
 import styles from './Showcase.module.css'
 
-const journey = {
+const experience = {
   bg: {
-    kicker: 'Интерактивен пример',
-    title: 'Какво се случва след „Поръчай“?',
-    intro: 'Разгледайте как магазинът, складът и куриерът обменят информация в една примерна интеграция.',
-    tabs: 'Етапи на поръчката',
+    kicker: 'Практически опит',
+    title: 'Опит в сложни системи',
+    intro: 'Основателят на ENIORA TECH има над 10 години професионален full-stack опит с корпоративни приложения, интеграции и системи с високо натоварване.',
+    tabs: 'Области на опит',
     from: 'Източник',
     to: 'Получател',
-    event: 'Събитие',
+    focus: 'Фокус',
+    example: 'Примерна връзка',
     steps: [
-      { label: 'Поръчка', title: 'Магазинът приема поръчката', text: 'При завършване на покупката магазинът записва избраните продукти, количествата и адреса. След това изпраща заявка към склада.', from: 'Магазин', to: 'Склад' },
-      { label: 'Наличност', title: 'Складът заделя стоката', text: 'Складовата система проверява наличностите и запазва заявените количества. Магазинът получава потвърждение, че поръчката може да се подготви.', from: 'Склад', to: 'Магазин' },
-      { label: 'Доставка', title: 'Клиентът получава номер за проследяване', text: 'При готова пратка системата заявява товарителница. Куриерът връща номер за проследяване, който се записва към поръчката.', from: 'Куриер', to: 'Магазин' },
+      { label: 'ERP', badge: 'Планиране', title: 'ERP и вериги на доставки', text: 'Интеграции със SAP Business One, Plex и други ERP системи. Поръчки, наличности и планиране на веригата на доставки.', from: 'Онлайн магазин', to: 'ERP и склад' },
+      { label: 'Индустрия', badge: 'Автоматизация', title: 'Производство и устройства', text: 'Опит с Rockwell Automation и OTTO. Интеграции с роботика, касови апарати и индустриални принтери с адаптивни етикети.', from: 'Бизнес система', to: 'Принтер / робот' },
+      { label: 'Финанси', badge: 'Надеждност', title: 'Банкови и държавни системи', text: 'Интеграции с банков софтуер, НАП и НОИ. Критични приложения, при които коректните данни, проследимостта и устойчивостта при натоварване са ключови.', from: 'Приложение', to: 'Банкова система' },
     ],
   },
   en: {
-    kicker: 'Interactive example',
-    title: 'What happens after checkout?',
-    intro: 'Explore how a store, a warehouse and a courier exchange information in a sample integration.',
-    tabs: 'Order stages',
+    kicker: 'Practical experience',
+    title: 'Experience with complex systems',
+    intro: 'ENIORA TECH’s founder brings over 10 years of professional full-stack experience with enterprise applications, integrations and systems under heavy load.',
+    tabs: 'Areas of experience',
     from: 'Source',
     to: 'Recipient',
-    event: 'Event',
+    focus: 'Focus',
+    example: 'Example connection',
     steps: [
-      { label: 'Order', title: 'The store accepts the order', text: 'At checkout, the store records the items, quantities and delivery address. It then sends a stock request to the warehouse.', from: 'Store', to: 'Warehouse' },
-      { label: 'Stock', title: 'The warehouse reserves the items', text: 'The inventory system checks stock and sets aside the requested quantities. The store receives confirmation that the order can be prepared.', from: 'Warehouse', to: 'Store' },
-      { label: 'Delivery', title: 'The customer gets a tracking number', text: 'Once the parcel is ready, the system requests a shipping label. The courier returns a tracking number and the store attaches it to the order.', from: 'Courier', to: 'Store' },
+      { label: 'ERP', badge: 'Planning', title: 'ERP and supply chains', text: 'Integrations with SAP Business One, Plex and other ERP systems. Orders, inventory and supply-chain planning.', from: 'Online store', to: 'ERP / warehouse' },
+      { label: 'Industry', badge: 'Automation', title: 'Production and devices', text: 'Experience with Rockwell Automation and OTTO. Integrations with robotics, cash registers and industrial printers with adaptive labels.', from: 'Business system', to: 'Printer / robot' },
+      { label: 'Finance', badge: 'Reliability', title: 'Banking and public systems', text: 'Integrations with banking software and Bulgaria’s revenue and social security authorities, NRA and NSSI. Critical applications where data accuracy, traceability and resilience under load matter.', from: 'Application', to: 'Banking system' },
     ],
   },
 }
 
-const events = ['OrderPlaced', 'StockReserved', 'ShipmentCreated']
+const areas = ['erp', 'industry', 'finance']
 const icons = [IconCart, IconStore, IconIntegration]
 
 function EventTrace() {
@@ -63,7 +65,7 @@ function EventTrace() {
 
 export function Showcase() {
   const { lang } = useI18n()
-  const copy = journey[lang]
+  const copy = experience[lang]
   const [selected, setSelected] = useState(0)
   const { ref: consoleRef, visible } = useReveal<HTMLDivElement>()
   const refs = useRef<Array<HTMLButtonElement | null>>([])
@@ -103,10 +105,10 @@ export function Showcase() {
                 <button
                   type="button"
                   role="tab"
-                  id={`order-tab-${index}`}
-                  key={events[index]}
+                  id={`experience-tab-${index}`}
+                  key={areas[index]}
                   aria-selected={selected === index}
-                  aria-controls={`order-panel-${index}`}
+                  aria-controls={`experience-panel-${index}`}
                   tabIndex={selected === index ? 0 : -1}
                   ref={(button) => { refs.current[index] = button }}
                   onClick={() => setSelected(index)}
@@ -120,21 +122,22 @@ export function Showcase() {
           </div>
           {copy.steps.map((step, index) => (
             <div
-              key={events[index]}
-              id={`order-panel-${index}`}
+              key={areas[index]}
+              id={`experience-panel-${index}`}
               role="tabpanel"
-              aria-labelledby={`order-tab-${index}`}
+              aria-labelledby={`experience-tab-${index}`}
               hidden={selected !== index}
               tabIndex={0}
               className={styles.panel}
             >
               <div className={styles.signal}>
-                <span>{copy.event}</span>
-                <code>{events[index]}</code>
+                <span>{copy.focus}</span>
+                <code>{step.badge}</code>
               </div>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
               <div className={styles.route}>
+                <div className={styles.signal}><span>{copy.example}</span></div>
                 <EventTrace />
                 <dl>
                   <div><dt>{copy.from}</dt><dd>{step.from}</dd></div>

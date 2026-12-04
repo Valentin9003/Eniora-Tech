@@ -19,8 +19,8 @@ export function Navbar() {
   const active = useActiveSection(sectionIds)
   const links = [
     { id: 'services', label: bg ? 'Услуги' : 'Services' },
-    { id: 'work', label: bg ? 'Демонстрация' : 'Demo' },
-    { id: 'process', label: bg ? 'Процес' : 'Process' },
+    { id: 'work', label: bg ? 'Опит' : 'Experience' },
+    { id: 'process', label: bg ? 'Как работим' : 'Process' },
     { id: 'technologies', label: bg ? 'Технологии' : 'Technologies' },
   ]
   const motionLabel = playing
@@ -33,7 +33,7 @@ export function Navbar() {
       </svg>
     </button>
   )
-  const contact = bg ? 'Обсъдете проект' : 'Discuss a project'
+  const contact = bg ? 'Контакт' : 'Contact'
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
