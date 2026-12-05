@@ -147,6 +147,12 @@
   .card, .body { display: flex; flex-direction: column; }
   .art { flex: none; }
   .body { flex: 1; }
+  .seoCard {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  .seoCard .art { height: auto; border-bottom: 0; border-right: 1px solid #ffffff13; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .card:hover { border-color: #79726a; transform: translateY(-3px); }
