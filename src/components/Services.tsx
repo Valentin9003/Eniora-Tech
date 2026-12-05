@@ -36,6 +36,15 @@ const services = {
           'Автоматизирани потоци и фонови задачи с контрол и проверки.',
         ],
       },
+      {
+        name: 'Оптимизация за търсачки (SEO)',
+        summary: 'Оптимизираме сайтове и онлайн магазини за търсачките: от техническата основа до структурата и съдържанието.',
+        capabilities: [
+          'Технически SEO одит, индексиране, скорост на зареждане и работа на мобилни устройства.',
+          'Проучване на ключови думи, заглавия, описания и структура на страниците.',
+          'Структурирани данни, вътрешни връзки и проследяване в Google Search Console.',
+        ],
+      },
     ],
   },
   en: {
@@ -68,6 +77,15 @@ const services = {
           'Language models for content processing and translation.',
           'Amazon integrations and machine learning with AWS cloud services.',
           'Automated workflows and background processing with validation and control.',
+        ],
+      },
+      {
+        name: 'Search engine optimisation (SEO)',
+        summary: 'We optimise websites and online stores for search engines, from the technical foundations to site structure and content.',
+        capabilities: [
+          'Technical SEO audits, indexing, loading speed and mobile usability.',
+          'Keyword research, page titles, descriptions and page structure.',
+          'Structured data, internal links and monitoring in Google Search Console.',
         ],
       },
     ],
@@ -165,6 +183,26 @@ function ServiceDiagram({ index }: { index: number }) {
             </g>
           </g>
         )}
+        {index === 3 && (
+          <g transform="translate(140 60)">
+            <g className={styles.backLayer}>
+              <path className={styles.axis} d="M-111-31H104M-111 32H104M-73-46V46M69-46V46" />
+              <path className={styles.fine} d="M-78-30v70h103" />
+            </g>
+            <g className={styles.objectLayer}>
+              <rect className={styles.plate} x="-70" y="-37" width="106" height="71" rx="3" />
+              <path className={styles.fine} d="M-70-23H36M-58-11h55m-55 7h43m-43 14h55m-55 7h35" />
+              <path className={styles.browserDots} d="M-62-30h.1m4.8 0h.1m4.8 0h.1" />
+              <Conductor path="M-110 17h17l14-17h9" />
+            </g>
+            <g className={styles.foreLayer}>
+              <circle className={styles.plate} cx="46" cy="1" r="25" />
+              <circle className={styles.fine} cx="46" cy="1" r="18" />
+              <path className={styles.spark} d="m63 19 25 25m-46-43h8m-4-4v8" />
+              <circle className={styles.light} cx="46" cy="1" r="2" />
+            </g>
+          </g>
+        )}
       </svg>
     </div>
   )
@@ -186,7 +224,7 @@ export function Services() {
         </header>
         <div className={`${shared.chapterBody} ${styles.grid}`}>
           {copy.items.map((service, index) => (
-            <article key={index} data-signal-ignore className={styles.card}>
+            <article key={index} data-signal-ignore className={index === 3 ? `${styles.card} ${styles.seoCard}` : styles.card}>
               <ServiceDiagram index={index} />
               <div className={styles.body}>
                 <h3>{service.name}</h3>
