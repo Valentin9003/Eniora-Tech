@@ -363,9 +363,23 @@ export default defineConfig({ plugins: [react()], base: '/repo-name/' })
 **6. Провери скоростта (Core Web Vitals)**
    - **PageSpeed Insights:** https://pagespeed.web.dev — цел 90+ и на mobile.
 
-**7. Аналитика (по избор, силно препоръчано)**
-   - Google Analytics 4 или по-лек вариант (Plausible / Umami) — да виждаш трафика.
-   - Мога да добавя кода, ако решиш кой инструмент.
+**7. Google Analytics 4**
+   - Сайтът използва отделната GA4 собственост **eniora.tech** (ID `567566542`),
+     с поток **eniora.tech — Web** и публичен Measurement ID `G-7HFJRJE0F8`.
+   - Кодът е в `src/lib/analytics.ts`. Работи само в production build на
+     `https://eniora.tech` или `https://www.eniora.tech`, не в localhost/preview домейни.
+   - Google tag се зарежда след разрешение за аналитични бисквитки. Изборът се
+     променя от **„Настройки за бисквитки“** във footer-а. Отказът спира
+     изпращането и премахва GA бисквитките. Рекламните съгласия остават забранени.
+   - `page_view` се изпраща веднъж за зареждане; `generate_lead` — само след
+     успешен отговор от Web3Forms. `contact_click` отчита само канала (телефон/имейл),
+     а `click` — външен адрес без query/hash, без текст на линка и без формулярни данни.
+   - В GA4 Enhanced measurement е включено **Scrolls**. Изключени са автоматичните
+     **Outbound clicks, Site search, Form interactions, Video engagement, File downloads**
+     и page views при browser-history промени, за да няма дублиране или изпращане
+     на непредвидени стойности. `send_page_view: false` управлява началния page view в кода.
+   - След публикуване: разреши статистиката на сайта и провери **Realtime** в GA4.
+     Отказалите статистика посещения не се измерват.
 
 **8. Bing Webmaster Tools (бонус)** — https://www.bing.com/webmasters
    - Подай същия sitemap (Bing/ChatGPT търсене ползват този индекс).

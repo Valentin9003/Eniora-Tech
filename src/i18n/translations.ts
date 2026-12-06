@@ -1,6 +1,17 @@
 export type Lang = 'bg' | 'en'
 
 export interface Dict {
+  analytics: {
+    title: string
+    description: string
+    details: string
+    accept: string
+    decline: string
+    preferences: string
+    close: string
+    enabled: string
+    disabled: string
+  }
   audience: {
     eyebrow: string
     titleStart: string
@@ -56,6 +67,17 @@ export interface Dict {
 }
 
 const bg: Dict = {
+  analytics: {
+    title: 'Статистика за посещенията',
+    description: 'С ваше съгласие Google Analytics използва аналитични бисквитки, за да измерваме посещенията и действията в сайта. Можете да промените избора си по всяко време от „Настройки за бисквитки“.',
+    details: 'Как Google използва данните',
+    accept: 'Разрешавам статистиката',
+    decline: 'Отказвам',
+    preferences: 'Настройки за бисквитки',
+    close: 'Затвори настройките',
+    enabled: 'Статистиката е разрешена. Можете да оттеглите съгласието си с „Отказвам“.',
+    disabled: 'Статистиката е изключена.',
+  },
   audience: {
     eyebrow: 'За кого',
     titleStart: 'За кого е',
@@ -178,6 +200,17 @@ const bg: Dict = {
 }
 
 const en: Dict = {
+  analytics: {
+    title: 'Visitor statistics',
+    description: 'With your consent, Google Analytics uses analytics cookies to measure visits and activity on this site. You can change your choice at any time using “Cookie settings”.',
+    details: 'How Google uses data',
+    accept: 'Allow analytics',
+    decline: 'Decline',
+    preferences: 'Cookie settings',
+    close: 'Close settings',
+    enabled: 'Analytics is enabled. Choose “Decline” to withdraw your consent.',
+    disabled: 'Analytics is disabled.',
+  },
   audience: {
     eyebrow: 'Who it’s for',
     titleStart: 'Who ENIORA is',

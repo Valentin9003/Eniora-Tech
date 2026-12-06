@@ -9,24 +9,25 @@ import { FAQ } from './components/FAQ'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 import { ScrollProgress } from './components/ScrollProgress'
-import { Analytics } from '@vercel/analytics/react'
+import { AnalyticsConsentProvider } from './components/AnalyticsConsent'
 
 export default function App() {
   return (
-    <CinemaProvider>
-      <Analytics />
-      <ScrollProgress />
-      <Navbar />
-      <main id="main" tabIndex={-1}>
-        <Hero />
-        <Services />
-        <Showcase />
-        <Technologies />
-        <Process />
-        <FAQ />
-        <Contact />
-      </main>
-      <Footer />
-    </CinemaProvider>
+    <AnalyticsConsentProvider>
+      <CinemaProvider>
+        <ScrollProgress />
+        <Navbar />
+        <main id="main" tabIndex={-1}>
+          <Hero />
+          <Services />
+          <Showcase />
+          <Technologies />
+          <Process />
+          <FAQ />
+          <Contact />
+        </main>
+        <Footer />
+      </CinemaProvider>
+    </AnalyticsConsentProvider>
   )
 }

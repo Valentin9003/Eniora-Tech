@@ -27,6 +27,7 @@
 .colList { display: grid; gap: 0.1rem; margin-top: 0.65rem; padding: 0; list-style: none; }
 .link { display: inline-block; padding-block: 0.3rem; color: #b0b7c1; font-size: 0.94rem; text-underline-offset: 0.25em; }
 .link:hover { color: #f1d3aa; text-decoration: underline; }
+.preferences { border: 0; padding-inline: 0; background: transparent; text-align: left; }
 .bottom {
   margin-top: clamp(2rem, 5vw, 4rem);
   padding-top: 1rem;
