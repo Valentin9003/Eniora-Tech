@@ -1,9 +1,11 @@
 import { useI18n } from '../i18n/I18nContext'
 import { Logo } from './Logo'
+import { useAnalyticsPreferences } from './AnalyticsConsent'
 import styles from './Footer.module.css'
 
 export function Footer() {
   const { t } = useI18n()
+  const openAnalyticsPreferences = useAnalyticsPreferences()
   return (
     <footer className={styles.footer}>
       <div className="container">
@@ -32,6 +34,9 @@ export function Footer() {
             <p>© ENIORA®. {t.footer.rights}</p>
             <p className={styles.trademark}>{t.footer.trademark}</p>
           </div>
+          <button type="button" className={`${styles.link} ${styles.preferences}`} onClick={openAnalyticsPreferences}>
+            {t.analytics.preferences}
+          </button>
           <a className={styles.link} href="#top">{t.footer.backToTop}</a>
         </div>
       </div>

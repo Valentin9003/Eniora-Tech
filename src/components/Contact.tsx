@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import { useI18n } from '../i18n/I18nContext'
 import { IconCheck, IconPhone } from './icons'
 import styles from './Contact.module.css'
+import { trackSuccessfulInquiry } from '../lib/analytics'
 
 interface FormState {
   name: string
@@ -141,6 +142,7 @@ export function Contact() {
       })
       const data = (await res.json()) as { success?: boolean }
       if (res.ok && data.success) {
+        trackSuccessfulInquiry()
         recordSubmit()
         setStatus('sent')
         setForm(empty)
